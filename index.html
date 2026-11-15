@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>神戸のWeb顧問｜企画・制作から改善まで｜YNOT ! KOBE</title>
+<title>Web顧問｜企画・制作から改善まで｜YNOT ! KOBE</title>
 <meta name="description" content="YNOT KOBE合同会社は神戸を拠点にWeb顧問サービスを提供します。事業の課題整理からWebサイト・LPの企画制作や文章の執筆、公開後の改善まで代表が一貫して担当します。月額15万円（税別）から。契約範囲内の制作費も顧問料に含まれます。">
 <link rel="canonical" href="https://ynot-kobe.vercel.app/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -11,7 +11,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="YNOT ! KOBE">
-<meta property="og:title" content="神戸のWeb顧問｜企画・制作から改善まで｜YNOT ! KOBE">
+<meta property="og:title" content="Web顧問｜企画・制作から改善まで｜YNOT ! KOBE">
 <meta property="og:description" content="YNOT KOBE合同会社は神戸を拠点にWeb顧問サービスを提供します。事業の課題整理からWebサイト・LPの企画制作や文章の執筆、公開後の改善まで代表が一貫して担当します。月額15万円（税別）から。契約範囲内の制作費も顧問料に含まれます。">
 <meta property="og:url" content="https://ynot-kobe.vercel.app/">
 <meta property="og:image" content="https://ynot-kobe.vercel.app/ogp-v2.png">
@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="YNOT ! KOBE。あなたの事業にWebで新しい価値を。企画から制作・改善まで支えるWeb顧問。">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="神戸のWeb顧問｜企画・制作から改善まで｜YNOT ! KOBE">
+<meta name="twitter:title" content="Web顧問｜企画・制作から改善まで｜YNOT ! KOBE">
 <meta name="twitter:description" content="YNOT KOBE合同会社は神戸を拠点にWeb顧問サービスを提供します。事業の課題整理からWebサイト・LPの企画制作や文章の執筆、公開後の改善まで代表が一貫して担当します。月額15万円（税別）から。契約範囲内の制作費も顧問料に含まれます。">
 <meta name="twitter:image" content="https://ynot-kobe.vercel.app/ogp-v2.png">
 <meta name="twitter:image:alt" content="YNOT ! KOBE。あなたの事業にWebで新しい価値を。企画から制作・改善まで支えるWeb顧問。">
@@ -786,6 +786,13 @@ a:hover{color:inherit}
  .site .faq-scroll-footer{padding:18px 0 0}
 }
 
+
+/* Hero: animated symbol and one wordmark form a single signature. */
+.hero-signature{display:flex;flex-direction:column;align-items:center;gap:30px;flex:none;width:min(100%,400px);--la:#1F4788;--lb:#55A04A}
+.site .hero-signature .kv{--s:min(26vw,38vh,350px)}
+.hero-wordmark{width:100%;max-width:380px}
+.hero-wordmark svg{display:block;width:100%;height:auto}
+@media(max-width:899px){.hero-signature{width:min(100%,300px);gap:24px}.site .hero-signature .kv{--s:clamp(190px,56vw,240px)}.hero-wordmark{width:100%}.site .s0 .side{padding-bottom:40px}}
 </style>
 <script type="application/ld+json">
 {
@@ -846,13 +853,14 @@ a:hover{color:inherit}
 <!-- 1 トップ -->
 <section class="scene s0 is-cur" id="top" data-name="トップ" aria-labelledby="t0">
   <div class="side">
-    <div class="kv"><svg viewBox="0 30 144 144" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg><p class="brand-statement" lang="en"><span class="mv-line">Your Needs,</span><span class="mv-line">Our Thinking,</span><span class="mv-line">from KOBE</span></p></div>
-    <p class="mean"><span>あなたの課題に私たちの考える力を。</span><span>神戸から。</span></p>
+    <div class="hero-signature">
+<div class="kv"><svg viewBox="0 30 144 144" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg><p class="brand-statement" lang="en"><span class="mv-line">Your Needs,</span><span class="mv-line">Our Thinking,</span><span class="mv-line">from KOBE</span></p></div>
+<div class="hero-wordmark" role="img" aria-label="YNOT ! KOBE"><svg viewBox="0 0 684 60" aria-hidden="true" focusable="false"><path class="la" fill-rule="evenodd" transform="translate(0 0)" d="M0 0H23L38 18 53 0H76L47 36V60H29V36Z"></path><path class="la" fill-rule="evenodd" transform="translate(84 0)" d="M0 60V0H18L52 33V0H70V60H52L18 27V60Z"></path><path class="la" fill-rule="evenodd" transform="translate(162 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(246 0)" d="M0 0H70V16H45V60H25V16H0Z"></path><path class="lb" fill-rule="evenodd" transform="translate(336 0)" d="M0 0H18V36H0ZM0 44H18V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(374 0)" d="M0 0H18V23L45 0H71L37 29 73 60H46L18 36V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(454 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(538 0)" d="M0 0H50Q71 0 71 16Q71 25 63 29Q73 33 73 44Q73 60 51 60H0ZM18 14V23H47Q53 23 53 18.5Q53 14 47 14ZM18 37V46H48Q55 46 55 41.5Q55 37 48 37Z"></path><path class="la" fill-rule="evenodd" transform="translate(618 0)" d="M0 0H66V15H18V23H60V37H18V45H66V60H0Z"></path></svg></div></div>
     <button class="hint" type="button" data-step="1" aria-label="次の場面へ"><span class="en" aria-hidden="true">SCROLL</span><span class="ln2" aria-hidden="true"></span></button>
   </div>
   <div class="panel"><div class="txt">
     <h1 id="t0" class="h-top" tabindex="-1"><span class="ln">伝わりにくいものを</span><br><span class="ln">伝わるかたちにする。</span></h1>
-    <p class="lead">あなたの事業でWebを活用し、新しい価値を生み出しませんか。まだ具体的に決まっていなくても、ゼロから一緒に考えます。</p>
+    <p class="lead">YNOT ! KOBEは神戸を拠点に、企業の強みを生かすWeb活用を支援します。何から始めるかを一緒に考え、サイト制作から公開後の改善まで継続して取り組みます。</p>
     <div class="btns">
       <a class="btn btn-solid" href="#contact" data-go="7">相談する</a>
       <a class="btn btn-line" href="#advisor" data-go="1">Web顧問について</a>
@@ -865,11 +873,11 @@ a:hover{color:inherit}
   <div class="side">
     <div class="say">
       <p class="say-a">YNOT KOBE合同会社のWeb顧問は、社外のWeb担当者として事業を支えるサービスです。事業の課題を整理し、必要な制作と改善を進めます。</p>
-      <p class="say-b">何をつくるかを考える段階から公開後の見直しまで、継続して支援します。</p>
+      <p class="say-b">代表が相談から制作・改善まで一貫して担当します。必要なことを話し合い、優先順位を決めて進めます。</p>
     </div>
   </div>
   <div class="panel"><div class="txt">
-    <h2 id="t1" class="h-choice" tabindex="-1"><span class="pre">Web制作会社でも<br>Webコンサルティング会社でもない。</span><span class="main">Web顧問という選択。</span></h2>
+    <h2 id="t1" class="h-choice" tabindex="-1"><span class="pre">Webの相談から制作まで。<br>公開後の改善も一緒に。</span><span class="main">Web顧問という選択。</span></h2>
   </div></div>
 </section>
 
@@ -877,19 +885,19 @@ a:hover{color:inherit}
 <section class="scene s2" id="strengths" data-name="進め方と強み" aria-labelledby="t2">
   <div class="side">
     <ul class="strong">
-      <li><h3><span>サイトも紹介文も</span><span>まとめて制作</span></h3><p>サイトやLPの企画・制作、サービスを伝える文章の執筆・編集に対応します。</p></li>
+      <li><h3><span>サイトも紹介文も</span><span>まとめて制作</span></h3><p>WebサイトやLP（ランディングページ）の制作から、サービス紹介文の執筆・編集まで対応します。</p></li>
       <li><h3><span>必要な制作も</span><span>顧問料の中に</span></h3><p>契約範囲内の制作・修正は月額顧問料に含まれます。予算に合わせて内容と制作量を決めます。</p></li>
       <li><h3><span>公開後の運用も</span><span>継続して支援</span></h3><p>公開後もサイトを更新し、反応を確かめながら改善を続けます。</p></li>
-      <li><h3><span>事業の目標から</span><span>Webを設計</span></h3><p>事業の目標に合わせてWeb施策を考えます。経営やサービス企画の相談にも対応します。</p></li>
+      <li><h3><span>事業の目標から</span><span>Webを設計</span></h3><p>事業の目標からWebの活用方法を考えます。経営の視点も踏まえ、サービスの企画や伝え方を一緒に整理します。</p></li>
     </ul>
   </div>
   <div class="panel"><div class="txt">
     <h2 id="t2" class="h-sm" tabindex="-1">一緒に進める流れ</h2>
     <ol class="flow">
-      <li><span class="ic is-open" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>相談する</h3><p>まだ整理できていないことから聞かせてください。</p></div></li>
+      <li><span class="ic is-open" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>相談する</h3><p>気になっていることや困っていることをお聞かせください。</p></div></li>
       <li><span class="ic is-far" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>一緒に課題を考える</h3><p>現状を整理して取り組む順番を決めます。</p></div></li>
-      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>一緒に目標を持つ</h3><p>目標を共有し、達成度を確かめる方法も決めます。</p></div></li>
-      <li><span class="ic is-done" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>目標に向かって並走する</h3><p>必要なものをつくり、振り返りながら改善します。</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>目標と確かめ方を決める</h3><p>目標を共有し、達成度を確かめる方法も決めます。</p></div></li>
+      <li><span class="ic is-done" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>実行して改善を重ねる</h3><p>必要なものをつくり、振り返りながら改善します。</p></div></li>
     </ol>
   </div></div>
 </section>
@@ -908,7 +916,7 @@ a:hover{color:inherit}
         </ul>
         <button class="tg" type="button" data-tier="0" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-0"><span class="tg-o">支援内容の例を見る</span><span class="tg-x">閉じる</span></button>
       </div>
-      <div class="tier-more" id="tier-more-0"><div class="detail-price">月額 15万円<span>税別・支援例</span></div><p class="detail-lead">いまあるサイトを整える。</p><section><h3>このような場合に</h3><p>既存サイトの内容や問い合わせまでの流れを見直したい企業に向けた支援例です。課題の整理と小さな修正を中心に進めます。</p></section><section><h3>相談できることの例</h3><ul><li>いまのサイトで改善すべき点を知りたい</li><li>会社やサービスの紹介文を整えたい</li><li>既存ページの内容や問い合わせまでの流れを修正したい</li></ul></section><section><h3>一緒に進めること</h3><p>優先して取り組む課題を決め、既存ページの修正や文章の編集を進めます。新しい制作が必要な場合は内容と進め方をご相談します。</p></section><p class="detail-fine">契約範囲内の制作費も顧問料に含まれます。支援の内容や制作量はご予算と目標に合わせて事前に決めます。<br>施策の効果を確かめながら改善を続けるため、初回は3か月からのご契約をお願いしています。1か月のみのご契約は承っていません。</p></div>
+      <div class="tier-more" id="tier-more-0"><div class="detail-price">月額 15万円<span>税別・支援例</span></div><p class="detail-lead">いまあるサイトを整える。</p><section><h3>このような場合に</h3><p>既存サイトの内容や問い合わせまでの流れを見直したい企業に向けた支援例です。課題の整理と小さな修正を中心に進めます。</p></section><section><h3>相談できることの例</h3><ul><li>いまのサイトで改善すべき点を知りたい</li><li>会社やサービスの紹介文を整えたい</li><li>既存ページの内容や問い合わせまでの流れを修正したい</li></ul></section><section><h3>一緒に進めること</h3><p>優先して取り組む課題を決め、既存ページの修正や文章の編集を進めます。新たな制作が必要な場合は、内容と費用を事前に相談します。</p></section><p class="detail-fine">契約範囲内の制作費も顧問料に含まれます。支援の内容や制作量はご予算と目標に合わせて事前に決めます。<br>施策の効果を確かめながら改善を続けるため、初回は3か月からのご契約をお願いしています。1か月のみのご契約は承っていません。</p></div>
       <div class="tier t-b">
         <p class="amt"><span class="u">月額</span><span class="n en">30</span><span class="u">万円の例</span></p>
         <h3><span class="price-phrase">必要なページを</span><span class="price-phrase">新しくつくる。</span></h3>
@@ -919,7 +927,7 @@ a:hover{color:inherit}
         </ul>
         <button class="tg" type="button" data-tier="1" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-1"><span class="tg-o">支援内容の例を見る</span><span class="tg-x">閉じる</span></button>
       </div>
-      <div class="tier-more" id="tier-more-1"><div class="detail-price">月額 30万円<span>税別・支援例</span></div><p class="detail-lead">必要なページを新しくつくる。</p><section><h3>このような場合に</h3><p>新しいサービスページやLPなどをつくりたい企業に向けた支援例です。企画から制作、公開後の改善まで継続して進めます。</p></section><section><h3>相談できることの例</h3><ul><li>自社の強みが伝わるサイトやサービスページをつくりたい</li><li>新しい取り組みを紹介するLPを用意したい</li><li>公開したページの反応を見ながら改善したい</li></ul></section><section><h3>一緒に進めること</h3><p>何を誰に伝えるかを整理し、サイトやLP、紹介文を企画・制作します。公開後は反応を確かめながら改善します。</p></section><p class="detail-fine">契約範囲内の制作費も顧問料に含まれます。支援の内容や制作量はご予算と目標に合わせて事前に決めます。<br>施策の効果を確かめながら改善を続けるため、初回は3か月からのご契約をお願いしています。1か月のみのご契約は承っていません。</p></div>
+      <div class="tier-more" id="tier-more-1"><div class="detail-price">月額 30万円<span>税別・支援例</span></div><p class="detail-lead">必要なページを新しくつくる。</p><section><h3>このような場合に</h3><p>新しいサービスページやLPなどをつくりたい企業に向けた支援例です。企画から制作、公開後の改善まで継続して進めます。</p></section><section><h3>相談できることの例</h3><ul><li>自社の強みが伝わるサイトやサービスページをつくりたい</li><li>新しい取り組みを紹介するLPを用意したい</li><li>公開したページの反応を見ながら改善したい</li></ul></section><section><h3>一緒に進めること</h3><p>誰に何を伝えるかを整理し、サイト・LP・紹介文を企画・制作します。公開後は反応を確かめながら改善します。</p></section><p class="detail-fine">契約範囲内の制作費も顧問料に含まれます。支援の内容や制作量はご予算と目標に合わせて事前に決めます。<br>施策の効果を確かめながら改善を続けるため、初回は3か月からのご契約をお願いしています。1か月のみのご契約は承っていません。</p></div>
       <div class="tier t-c">
         <p class="amt"><span class="u">月額</span><span class="n en">50</span><span class="u">万円〜の例</span></p>
         <h3><span class="price-phrase">複数の施策を</span><span class="price-phrase">まとめて進める。</span></h3>
@@ -930,11 +938,11 @@ a:hover{color:inherit}
         </ul>
         <button class="tg" type="button" data-tier="2" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-2"><span class="tg-o">支援内容の例を見る</span><span class="tg-x">閉じる</span></button>
       </div>
-      <div class="tier-more" id="tier-more-2"><div class="detail-price">月額 50万円〜<span>税別・支援例</span></div><p class="detail-lead">複数の施策をまとめて進める。</p><section><h3>このような場合に</h3><p>サイト制作に加えて集客や情報発信、AI活用なども進めたい企業に向けた支援例です。事業の目標をもとに施策を組み合わせます。</p></section><section><h3>相談できることの例</h3><ul><li>新しいサービスの伝え方と届け方を考えたい</li><li>サイトや情報発信、集客施策をつなげて改善したい</li><li>AIを情報発信や日々の業務に取り入れたい</li></ul></section><section><h3>一緒に進めること</h3><p>事業の目標に合わせて施策全体の優先順位と計画を決めます。制作やマーケティング施策、AI活用を並行して進め、結果を踏まえて計画を見直します。</p></section><p class="detail-fine">契約範囲内の制作費も顧問料に含まれます。支援の内容や制作量はご予算と目標に合わせて事前に決めます。<br>施策の効果を確かめながら改善を続けるため、初回は3か月からのご契約をお願いしています。1か月のみのご契約は承っていません。</p></div>
+      <div class="tier-more" id="tier-more-2"><div class="detail-price">月額 50万円〜<span>税別・支援例</span></div><p class="detail-lead">複数の施策をまとめて進める。</p><section><h3>このような場合に</h3><p>サイト制作に加えて集客や情報発信、AI活用なども進めたい企業に向けた支援例です。事業の目標をもとに施策を組み合わせます。</p></section><section><h3>相談できることの例</h3><ul><li>新しいサービスの伝え方と届け方を考えたい</li><li>サイトや情報発信、集客施策をつなげて改善したい</li><li>AIを情報発信や日々の業務に取り入れたい</li></ul></section><section><h3>一緒に進めること</h3><p>事業の目標に合わせて施策全体の優先順位と計画を決めます。制作・集客・AI活用に取り組み、結果を踏まえて計画を見直します。</p></section><p class="detail-fine">契約範囲内の制作費も顧問料に含まれます。支援の内容や制作量はご予算と目標に合わせて事前に決めます。<br>施策の効果を確かめながら改善を続けるため、初回は3か月からのご契約をお願いしています。1か月のみのご契約は承っていません。</p></div>
     </div>
   </div>
   <div class="panel"><div class="txt">
-    <h2 id="t3" class="h-sm" tabindex="-1">ご予算に合わせて<br>関わり方を考えます。</h2>
+    <h2 id="t3" class="h-sm" tabindex="-1">Web顧問の料金と<br>支援内容の目安。</h2>
     <p class="note-a">表示金額は月額・税別の目安です。顧問料には契約範囲内の制作費も含まれます。</p>
     <p class="note-b contract-note">初回は3か月からのご契約となります。広告費や有料ツール代などの実費は別途かかります。</p>
     <p class="note-b availability-note">ご依頼の内容や時期によってはお受けできない場合があります。</p>
@@ -952,16 +960,16 @@ a:hover{color:inherit}
       </div>
       <div class="mvv-vision">
         <p class="mvv-label"><span class="en" lang="en">VISION</span><span>目指す未来</span></p>
-        <h3>企業の強みにデジタルの知見が加わり、新しい価値が生まれる社会に。</h3>
-        <p class="mvv-description">YNOTの由来は「Why not?」。やってみようという姿勢で、企業の挑戦を一緒に形にします。</p>
+        <h3>企業の強みとデジタルの知見が、新しい価値を生み出す社会に。</h3>
+        <p class="mvv-description">その企業ならではの技術や経験に、Webの知識と実践を掛け合わせます。社内だけでは見つけにくかった可能性を一緒に探し、事業の挑戦につなげます。</p>
       </div>
     </div>
     <div class="mvv-values">
       <p class="mvv-label"><span class="en" lang="en">VALUES</span><span>大切にする行動</span></p>
       <ol>
-        <li><span class="mvv-number en" aria-hidden="true">01</span><h3>事業の課題から考える。</h3><p>事業の背景や目的を理解し、Webをどう活用できるか一緒に考えます。</p></li>
-        <li><span class="mvv-number en" aria-hidden="true">02</span><h3><span class="mvv-phrase">つくった後も</span><span class="mvv-phrase">改善を重ねる。</span></h3><p>公開後の反応や成果を確かめ、次の改善につなげます。つくって終わりにせず、Web顧問として継続して関わりながら一緒に育てていきます。</p></li>
-        <li><span class="mvv-number en" aria-hidden="true">03</span><h3><span class="mvv-phrase">同じ目標を</span><span class="mvv-phrase">判断の軸にする。</span></h3><p>目標を共有し、何をするか、何をしないかを一緒に考えます。</p></li>
+        <li><span class="mvv-number en" aria-hidden="true">01</span><h3>事業の課題から考える。</h3><p>事業の背景や強みを知り、解決したい課題を一緒に整理します。そのうえでWebをどう役立てるかを考えます。</p></li>
+        <li><span class="mvv-number en" aria-hidden="true">02</span><h3><span class="mvv-phrase">つくって終わらず、</span><span class="mvv-phrase">育て続ける。</span></h3><p>小さく試して反応を確かめ、次の改善につなげます。Web顧問として継続して関わり、公開後も計画・実行・振り返りを重ねます。</p></li>
+        <li><span class="mvv-number en" aria-hidden="true">03</span><h3><span class="mvv-phrase">同じ目標を</span><span class="mvv-phrase">判断の軸にする。</span></h3><p>事業で目指すことを共有し、目標に近づくために必要なことを考えます。限られた時間と予算を大切に、取り組む順番や見送ることを一緒に決めます。</p></li>
       </ol>
     </div>
   </div></div></div>
@@ -1022,12 +1030,12 @@ a:hover{color:inherit}
         <img src="/kobe-harbor-daylight.jpg" width="1125" height="750" loading="lazy" decoding="async" alt="青空の下に広がる神戸港。赤いポートタワーと白い海洋博物館が並ぶ風景。">
       </figure>
       <div class="founding-prose">
-        <p>大手IT企業で15年以上、サービスの立ち上げと改善に携わってきました。デザイナーとして入社し、MBA取得後は企画や事業の立ち上げを担当しました。職種が変わっても取り組んできたのは、サービスを育てることでした。</p>
+        <p>大手IT企業で約16年、サービスの立ち上げと改善に携わってきました。デザイナーとして入社し、MBA取得後は企画や事業の立ち上げを担当しました。職種が変わっても取り組んできたのは、サービスを育てることでした。</p>
         <p>企業が本業で培ってきた技術や経験にWebを掛け合わせれば、新しい価値を生み出せるのではないかと考えています。</p>
-        <p>けれどWebは専門外で何から始めればいいかわからない。日々の業務に追われて手が回らない。そうした企業の皆さまに、これまでの経験を生かしてお役に立てないかと思いました。</p>
+        <p>Webは専門外で何から始めればよいか分からない。日々の業務に追われて手が回らない。そうした悩みを持つ企業の皆さまに、これまでの経験を生かしてお役に立てないかと考えました。</p>
         <p>企画やデザインから制作、公開後の改善まで一貫して関わる。AIも活用して費用を抑えながら、その会社の強みを生かせる方法を一緒に考えて実行します。</p>
-        <p>制作会社でもコンサル会社でもない。Webを入口に経営のことまで相談できる身近な存在を目指しています。</p>
-        <p>経営者が一人で抱えている課題を一緒に考え、同じ目標に向かって並走する。私の出身地である神戸で、妻とそんな会社をつくります。</p>
+        <p>YNOTの由来は「Why not?」。やってみようという姿勢を大切にしています。Webを入口に経営のことまで相談できる身近な存在を目指しています。</p>
+        <p>経営者が一人で抱えている課題を一緒に考え、同じ実行して改善を重ねる。私の出身地である神戸で、妻とそんな会社をつくります。</p>
       </div>
     </div>
   </div></div>
@@ -1056,7 +1064,7 @@ a:hover{color:inherit}
        <thead><tr><th scope="col">比較項目</th><th scope="col">Web担当者を採用</th><th scope="col">YNOT ! KOBEのWeb顧問</th></tr></thead>
        <tbody>
         <tr><th scope="row">費用</th><td data-label="Web担当者を採用">給与のほかに採用活動や備品などの費用がかかります。</td><td data-label="YNOT ! KOBEのWeb顧問">月額15万円・30万円・50万円〜（税別）が目安です。契約範囲内の制作費も含みます。</td></tr>
-        <tr><th scope="row">開始までの流れ</th><td data-label="Web担当者を採用">採用活動を行い、入社時期や業務の引き継ぎを調整します。</td><td data-label="YNOT ! KOBEのWeb顧問">依頼内容を伺い、支援の範囲と開始時期を相談して決めます。</td></tr>
+        <tr><th scope="row">開始までの流れ</th><td data-label="Web担当者を採用">採用活動を行い、入社時期や担当業務を調整します。</td><td data-label="YNOT ! KOBEのWeb顧問">依頼内容を伺い、支援の範囲と開始時期を相談して決めます。</td></tr>
         <tr><th scope="row">任せられること</th><td data-label="Web担当者を採用">採用する人の専門分野や経験により異なります。</td><td data-label="YNOT ! KOBEのWeb顧問">代表が課題の整理から企画・制作・公開後の改善まで一貫して担当します。</td></tr>
         <tr><th scope="row">事業への理解</th><td data-label="Web担当者を採用">日々の業務を通じて事業への理解を深めます。</td><td data-label="YNOT ! KOBEのWeb顧問">打ち合わせを通じて事業を理解し、Webの知識や経験を生かして提案します。</td></tr>
        </tbody>
@@ -1066,7 +1074,7 @@ a:hover{color:inherit}
     </details>
     <details class="faq-item" name="faq-answers">
      <summary><span class="faq-q" aria-hidden="true">Q</span><span>Web顧問にはどこまで依頼できますか？</span></summary>
-     <div class="faq-answer"><p>YNOT ! KOBEは、Web活用の相談からサイトやLPの制作・文章の執筆・公開後の改善まで対応します。</p><p>代表が相談から制作まで一貫して担当します。具体的に取り組む内容は事業の課題やご予算に合わせて決めます。</p></div>
+     <div class="faq-answer"><p>YNOT ! KOBEは、Web活用の相談からサイトやLPの制作・文章の執筆・公開後の改善まで対応します。</p><p>具体的な作業内容と制作量は、事業の課題やご予算に合わせて事前に決めます。</p></div>
     </details>
     <details class="faq-item" name="faq-answers">
      <summary><span class="faq-q" aria-hidden="true">Q</span><span>まだ何も決まっていなくても相談できますか？</span></summary>
@@ -1074,11 +1082,11 @@ a:hover{color:inherit}
     </details>
     <details class="faq-item" name="faq-answers">
      <summary><span class="faq-q" aria-hidden="true">Q</span><span>制作費は月額顧問料に含まれますか？</span></summary>
-     <div class="faq-answer"><p>はい。ご契約時に決めた範囲の制作・修正は月額顧問料に含まれます。制作するものと作業範囲は、ご契約前に相談して決めます。</p><p>広告費や有料ツール代などの実費は別途かかります。</p></div>
+     <div class="faq-answer"><p>はい。契約範囲内の制作・修正は月額顧問料に含まれます。制作するものと作業範囲は、ご契約前に相談して決めます。</p><p>広告費や有料ツール代などの実費は別途かかります。</p></div>
     </details>
     <details class="faq-item" name="faq-answers">
-     <summary><span class="faq-q" aria-hidden="true">Q</span><span>何か月から契約できますか？</span></summary>
-     <div class="faq-answer"><p>初回は3か月から承っています。実行した内容を振り返り、改善につなげる時間を確保するためです。</p><p>契約後も事業の状況に合わせて、支援内容を一緒に見直します。</p></div>
+     <summary><span class="faq-q" aria-hidden="true">Q</span><span>契約期間は何か月からですか？</span></summary>
+     <div class="faq-answer"><p>初回の契約期間は3か月からです。実行した内容を振り返り、改善につなげる時間を確保するためです。</p><p>契約後も事業の状況に合わせて、支援内容を一緒に見直します。</p></div>
     </details>
    </div>
    <p class="faq-scroll-footer">ほかに気になることがあれば <a href="#contact" data-go="7">お問い合わせください →</a></p>
@@ -1118,7 +1126,7 @@ a:hover{color:inherit}
     <dl class="co">
       <div><dt>社名</dt><dd>YNOT KOBE合同会社</dd></div>
       <div><dt>拠点</dt><dd>兵庫県神戸市</dd></div>
-      <div><dt>事業内容</dt><dd>Web顧問、Webサイト・LPの企画制作、文章の執筆・編集</dd></div>
+      <div><dt>事業内容</dt><dd>Web顧問／Webサイト・LPの企画制作／文章の執筆・編集</dd></div>
       <div><dt>設立</dt><dd>2027年1月4日（予定）</dd></div>
     </dl>
     <p class="cr"><span class="en">© YNOT ! KOBE</span></p>
