@@ -116,7 +116,8 @@ a:hover{color:inherit}
 /* key visual : the logo symbol, large, with the brand statement inside the frame */
 .kv{position:relative;width:var(--s);flex:none;--s:clamp(184px,50vw,220px)}
 .kv svg{display:block;width:100%;height:auto;overflow:visible}
-.kv .lb{transform:translate(-20px,30px)}
+.kv .lb{transform:none}
+.kv svg{shape-rendering:crispEdges}
 .kv .brand-statement{position:absolute;left:19%;bottom:17.5%;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;letter-spacing:-.012em;line-height:1.35;font-size:clamp(16px,calc(var(--s) * .08),36px);font-kerning:normal;color:var(--bl)}
 .mean{font-size:14px;font-weight:500;text-align:center}
 .mean span{display:inline-block}
@@ -283,7 +284,7 @@ a:hover{color:inherit}
 @keyframes out-down{from{transform:none}to{transform:translateY(var(--vh))}}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes vis-in{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
-@keyframes corner-in{0%{opacity:0;transform:translate(64px,-54px)}30%{opacity:1}100%{opacity:1;transform:translate(-20px,30px)}}
+@keyframes corner-in{0%{opacity:0;transform:translate(84px,-84px)}30%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes knock{0%{transform:none}35%{transform:translate(-3px,3px)}100%{transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes hint{0%{transform:scaleY(0);transform-origin:50% 0}50%{transform:scaleY(1);transform-origin:50% 0}51%{transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
@@ -304,8 +305,8 @@ a:hover{color:inherit}
   .mode-paged .is-cur .side > *{animation:vis-in .55s cubic-bezier(.2,.7,.2,1) .3s both}
   .mode-paged .is-cur .side > *:nth-child(2){animation-delay:.38s}
   .mode-paged .is-cur .side > *:nth-child(3){animation-delay:.46s}
-  .mode-paged .is-cur .kv .lb{animation:corner-in .3s cubic-bezier(.55,0,1,.55) .8s both}
-  .mode-paged .is-cur .kv svg{animation:knock .18s ease-out 1.1s both}
+  .mode-paged .is-cur .kv .lb{animation:corner-in .4s cubic-bezier(.55,0,1,.55) 1.6s both}
+  .mode-paged .is-cur .kv svg{animation:knock .22s ease-out 2s both}
   .hint .ln2{animation:hint 2.2s ease-in-out infinite}
 }
 @media (prefers-reduced-motion: reduce){
@@ -639,17 +640,17 @@ a:hover{color:inherit}
 .site .tier li::before{content:"";display:block;position:absolute;left:1px;top:.78em;width:5px;height:5px;border-radius:50%;background:var(--dg)}
 .brand-statement .mv-line{display:block}
 @keyframes mv-frame{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes mv-mobile-corner{from{opacity:0;transform:translate(20px,-12px)}to{opacity:1;transform:translate(-20px,30px)}}
+@keyframes mv-mobile-corner{from{opacity:0;transform:translate(40px,-42px)}to{opacity:1;transform:none}}
 @keyframes mv-copy{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:899px) and (prefers-reduced-motion:no-preference){
- .site.js .s0 .kv.mv-mobile svg{animation:none}
+ .site.js .s0 .kv.mv-mobile.mv-play svg{animation:knock .22s ease-out 2s both}
  .site.js .s0 .kv.mv-mobile:not(.mv-play) .mv-line{opacity:0}
  .site.js .s0 .kv.mv-mobile.mv-play .la{animation:mv-frame .6s ease-out both}
- .site.js .s0 .kv.mv-mobile.mv-play .lb{animation:mv-mobile-corner .75s cubic-bezier(.2,.7,.2,1) .2s both}
+ .site.js .s0 .kv.mv-mobile.mv-play .lb{animation:mv-mobile-corner .4s cubic-bezier(.55,0,1,.55) 1.6s both}
  .site.js .s0 .kv.mv-mobile.mv-play .mv-line{animation:mv-copy .5s ease-out both}
- .site.js .s0 .kv.mv-mobile.mv-play .mv-line:nth-child(1){animation-delay:.9s}
- .site.js .s0 .kv.mv-mobile.mv-play .mv-line:nth-child(2){animation-delay:1.05s}
- .site.js .s0 .kv.mv-mobile.mv-play .mv-line:nth-child(3){animation-delay:1.2s}
+ .site.js .s0 .kv.mv-mobile.mv-play .mv-line:nth-child(1){animation-delay:.7s}
+ .site.js .s0 .kv.mv-mobile.mv-play .mv-line:nth-child(2){animation-delay:.85s}
+ .site.js .s0 .kv.mv-mobile.mv-play .mv-line:nth-child(3){animation-delay:1s}
  .site.js .s0 .kv.mv-mobile.mv-play+.mean{animation:mv-copy .5s ease-out 1.35s both}
 }
 
@@ -826,6 +827,13 @@ a:hover{color:inherit}
 .site .mobile-scroll-cue{display:flex;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);flex-direction:column;align-items:center;gap:6px;min-height:44px;justify-content:center;color:var(--bl);font-size:11px;font-weight:500;letter-spacing:.08em;white-space:nowrap;text-decoration:none}
 .site #hero-details{scroll-margin-top:64px}
 }
+/* Mobile section boundary: one diagonal between sections. */
+@media(max-width:899px){
+.site .s0{background:#1F4788}
+.site .s1{--slant:0px}
+.site .s1>.panel{clip-path:none}
+.site .s1>.side{margin-top:0}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -887,9 +895,8 @@ a:hover{color:inherit}
 <section class="scene s0 is-cur" id="top" data-name="トップ" aria-labelledby="t0">
   <div class="side">
     <div class="hero-signature">
-<div class="kv"><svg viewBox="0 30 144 144" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg><p class="brand-statement" lang="en"><span class="mv-line">Your Needs,</span><span class="mv-line">Our Thinking,</span><span class="mv-line">from KOBE</span></p></div>
+<div class="kv"><svg viewBox="0 30 144 144" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M80 30H144V90H126V48H80Z"></path></svg><p class="brand-statement" lang="en"><span class="mv-line">Your Needs,</span><span class="mv-line">Our Thinking,</span><span class="mv-line">from KOBE</span></p></div>
 <div class="hero-wordmark" role="img" aria-label="YNOT ! KOBE"><svg viewBox="0 0 684 60" aria-hidden="true" focusable="false"><path class="la" fill-rule="evenodd" transform="translate(0 0)" d="M0 0H23L38 18 53 0H76L47 36V60H29V36Z"></path><path class="la" fill-rule="evenodd" transform="translate(84 0)" d="M0 60V0H18L52 33V0H70V60H52L18 27V60Z"></path><path class="la" fill-rule="evenodd" transform="translate(162 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(246 0)" d="M0 0H70V16H45V60H25V16H0Z"></path><path class="lb" fill-rule="evenodd" transform="translate(336 0)" d="M0 0H18V36H0ZM0 44H18V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(374 0)" d="M0 0H18V23L45 0H71L37 29 73 60H46L18 36V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(454 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(538 0)" d="M0 0H50Q71 0 71 16Q71 25 63 29Q73 33 73 44Q73 60 51 60H0ZM18 14V23H47Q53 23 53 18.5Q53 14 47 14ZM18 37V46H48Q55 46 55 41.5Q55 37 48 37Z"></path><path class="la" fill-rule="evenodd" transform="translate(618 0)" d="M0 0H66V15H18V23H60V37H18V45H66V60H0Z"></path></svg></div><p class="hero-tagline"><span>あなたの課題に私たちの考える力を。</span><span>神戸から。</span></p></div>
-    <a class="mobile-hero-cta" href="#contact" data-go="7">相談する<span aria-hidden="true"> →</span></a>
     <a class="mobile-scroll-cue" href="#hero-details"><span>下へスクロール</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v16m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <button class="hint" type="button" data-step="1" aria-label="次の場面へ"><span class="en" aria-hidden="true">SCROLL</span><span class="ln2" aria-hidden="true"></span></button>
   </div>
