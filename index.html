@@ -801,6 +801,31 @@ a:hover{color:inherit}
 @media(max-width:899px){.site .hero-wordmark{margin-top:22px}.site .hero-tagline{font-size:14px;line-height:1.85;margin-top:18px;letter-spacing:.015em}.hero-tagline span+span{font-size:13px;margin-top:3px}}
 @media(max-width:359px){.site .hero-tagline{font-size:13px}}
 
+
+/* Mobile opening: brand first, explanation on the next screen. */
+.mobile-hero-cta,.mobile-scroll-cue{display:none}
+@media(max-width:899px){
+.site .s0{display:flex;flex-direction:column;overflow:visible}
+.site:not(.mode-paged) .s0>.side{order:0;margin:0;min-height:100svh;box-sizing:border-box;padding:32px max(24px,var(--sr)) 32px max(24px,var(--sl));justify-content:center;gap:28px}
+.site .s0>.panel{order:1;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--slant)),0 100%)}
+.site .s0 .txt{padding-top:64px;padding-bottom:calc(var(--slant) + 48px)}
+.site .s0 .hero-signature{width:min(100%,300px)}
+.site .s0 .hero-signature .kv{--s:min(56vw,30svh,250px)}
+.site .s0 .hero-wordmark{margin-top:24px}
+.site .s0 .hero-tagline{margin-top:22px;font-size:14px;letter-spacing:.015em}
+.site .s0 .hero-tagline span+span{margin-top:5px;font-size:13px}
+.site .mobile-hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:10px 30px;border-radius:999px;background:var(--bl);color:white;font-weight:700;font-size:15px}
+.site.mobile-intro .hd{transform:translateY(-110%);opacity:0;visibility:hidden;pointer-events:none}
+.site .hd{transition:transform .24s ease,opacity .24s ease,visibility .24s}
+@media(max-height:650px){.site:not(.mode-paged) .s0>.side{padding-top:24px;padding-bottom:24px;gap:22px}.site .s0 .hero-wordmark{margin-top:20px}.site .s0 .hero-tagline{margin-top:18px}}
+@media(max-width:359px){.site .s0 .hero-tagline{font-size:13px}}
+}
+@media(prefers-reduced-motion:reduce){.site .hd{transition:none}}
+@media(max-width:899px){
+.site:not(.mode-paged) .s0>.side{position:relative;padding-top:24px;padding-bottom:88px}
+.site .mobile-scroll-cue{display:flex;position:absolute;bottom:18px;left:50%;transform:translateX(-50%);flex-direction:column;align-items:center;gap:6px;min-height:44px;justify-content:center;color:var(--bl);font-size:11px;font-weight:500;letter-spacing:.08em;white-space:nowrap;text-decoration:none}
+.site #hero-details{scroll-margin-top:64px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -864,9 +889,11 @@ a:hover{color:inherit}
     <div class="hero-signature">
 <div class="kv"><svg viewBox="0 30 144 144" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg><p class="brand-statement" lang="en"><span class="mv-line">Your Needs,</span><span class="mv-line">Our Thinking,</span><span class="mv-line">from KOBE</span></p></div>
 <div class="hero-wordmark" role="img" aria-label="YNOT ! KOBE"><svg viewBox="0 0 684 60" aria-hidden="true" focusable="false"><path class="la" fill-rule="evenodd" transform="translate(0 0)" d="M0 0H23L38 18 53 0H76L47 36V60H29V36Z"></path><path class="la" fill-rule="evenodd" transform="translate(84 0)" d="M0 60V0H18L52 33V0H70V60H52L18 27V60Z"></path><path class="la" fill-rule="evenodd" transform="translate(162 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(246 0)" d="M0 0H70V16H45V60H25V16H0Z"></path><path class="lb" fill-rule="evenodd" transform="translate(336 0)" d="M0 0H18V36H0ZM0 44H18V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(374 0)" d="M0 0H18V23L45 0H71L37 29 73 60H46L18 36V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(454 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(538 0)" d="M0 0H50Q71 0 71 16Q71 25 63 29Q73 33 73 44Q73 60 51 60H0ZM18 14V23H47Q53 23 53 18.5Q53 14 47 14ZM18 37V46H48Q55 46 55 41.5Q55 37 48 37Z"></path><path class="la" fill-rule="evenodd" transform="translate(618 0)" d="M0 0H66V15H18V23H60V37H18V45H66V60H0Z"></path></svg></div><p class="hero-tagline"><span>あなたの課題に私たちの考える力を。</span><span>神戸から。</span></p></div>
+    <a class="mobile-hero-cta" href="#contact" data-go="7">相談する<span aria-hidden="true"> →</span></a>
+    <a class="mobile-scroll-cue" href="#hero-details"><span>下へスクロール</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v16m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <button class="hint" type="button" data-step="1" aria-label="次の場面へ"><span class="en" aria-hidden="true">SCROLL</span><span class="ln2" aria-hidden="true"></span></button>
   </div>
-  <div class="panel"><div class="txt">
+  <div class="panel" id="hero-details"><div class="txt">
     <h1 id="t0" class="h-top" tabindex="-1"><span class="ln">伝わりにくいものを</span><br><span class="ln">伝わるかたちにする。</span></h1>
     <p class="lead">YNOT ! KOBEは神戸を拠点に、企業の強みを生かすWeb活用を支援します。何から始めるかを一緒に考え、サイト制作から公開後の改善まで継続して取り組みます。</p>
     <div class="btns">
@@ -1597,6 +1624,15 @@ a:hover{color:inherit}
     win.addEventListener('load', measure);
     setTimeout(measure, 1500);
     
+})();
+</script>
+<script>
+(function(){
+var root=document.querySelector('.site'), header=root.querySelector('.hd'), mark=root.querySelector('.hero-wordmark');
+var pending=false;
+function update(){pending=false;var hide=window.innerWidth<900 && mark.getBoundingClientRect().bottom>0;root.classList.toggle('mobile-intro',hide);header.inert=hide;}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(update);}}
+window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);window.addEventListener('load',update);update();
 })();
 </script>
 </body>
