@@ -1279,6 +1279,20 @@ a:hover{color:inherit}
 .site .work-links a.work-pricing:is(:hover,:focus-visible){background:#edf6e6}
 @media(max-width:899px){.site .work-overview h3{font-size:clamp(19px,5.8vw,26px)}.customer-question{padding:12px 14px;font-size:clamp(14px,4.2vw,18px)}.work-links{margin-top:28px}}
 @media(min-width:900px) and (max-height:760px){.site .work-overview p{margin-top:12px;line-height:1.7;font-size:15px}.customer-question{margin:14px 0 20px;padding:10px 16px}.work-links{margin-top:15px}}
+
+.path-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px}
+.site .say .path-links .next-flow{margin:0}
+.site .path-open{display:inline-flex;align-items:center;gap:14px;border:1px solid currentColor;border-radius:28px;padding:0 18px;min-height:46px;color:var(--bl);background:transparent;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.site .path-open:is(:hover,:focus-visible){background:var(--bl);color:white}
+.journeys .detail-lead+p{margin-top:16px}
+.journeys .journey{display:grid;grid-template-columns:1.13fr auto 1fr auto .77fr;align-items:center;gap:6px;margin:16px 0;color:#193f79;font-size:15px;text-align:center;font-weight:600}
+.journey :is(span,strong){display:grid;place-items:center;min-height:52px;background:#edf5e7;border-radius:5px;line-height:1.4}
+.journey strong{background:#204580;color:white}
+.journey i{font-style:normal}
+.detail-body .journey-end{margin-top:28px;padding-top:22px;border-top:1px solid #ccd9c8}
+@media(max-width:540px){.journeys .journey{font-size:clamp(11px,3.3vw,14px);gap:3px}.journey :is(span,strong){min-height:42px}.path-links{align-items:flex-start;flex-direction:column}}
+@media(min-width:900px){.site .s1 .say .consult-art{max-height:23vh}.site .s1 .say{gap:16px}.site .s1 .say-b{padding:0;margin:0}}
+@media(min-width:900px) and (max-height:760px){.site .s1 .say .consult-art{max-height:19vh}.site .s1 .say{gap:10px}.site .s1 .say-b{line-height:1.7;font-size:15px}}
 </style>
 <script type="application/ld+json">
 {
@@ -2124,8 +2138,10 @@ a:hover{color:inherit}
 <path d="m247 181 0 20m-71-16h53m-57 4h48m-52 4h40" stroke="#70aa9b" stroke-width="1.5"/>
 <path fill="#398453" d="m272 196 54-18 2 3-54 18-8-1z"/>
 </svg>
-      <p class="say-b">私たちは社外のWeb担当者です。サイトの企画や制作を引き受け、公開後も受注の状況を伺いながら改善を続けます。</p>
-      <a class="next-flow" href="#strengths" data-go="2">ご相談の流れを見る　↓</a>
+      <p class="say-b">私たちは社外のWeb担当者です。まず、売上や来店数など、事業の目標を一緒に決めます。</p>
+      <p class="say-b">お客さまはどこで商品を知り、何を見て、どこで買うのか。お店やSNS、サイトでの接点を洗い出し、必要なページを企画・制作します。今あるサイトとSNSのつなぎ方を変えるだけで済むなら、そうご提案します。</p>
+      <div class="path-links"><button class="path-open" type="button" data-story="routes" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog">導線設計の例を見る<span aria-hidden="true">＋</span></button>
+      <a class="next-flow" href="#strengths" data-go="2">ご相談の流れを見る　↓</a></div>
     </div>
   </div>
   <div class="panel"><div class="txt">
@@ -2139,7 +2155,7 @@ a:hover{color:inherit}
     <h2 id="t2" class="h-sm" tabindex="-1">ご相談から公開後まで</h2>
     <p class="flow-owner">ご相談から公開後の改善まで代表が担当します。</p>
     <ol class="advisory-steps" role="list"><li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M26 27h29v19H44v8l-9-8h-9z"/><path fill="white" d="M7 10h36v25H25l-10 8v-8H7z"/><path d="M15 19h20m-20 7h12"/></svg><div><h3>ご相談</h3><p>事業の状況を伺い、目標を一緒に決めます。</p></div></li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M19 12h32v45H19z"/><path fill="white" d="M12 6h33v44H12z"/><path d="M20 17h17M20 24h11M20 38h7"/><path fill="#9bd17a" d="m30 42 2-8 19-19 6 6-19 19z"/><path d="m47 19 6 6"/></svg><div><h3>ご提案とお見積もり</h3><p>制作内容と費用をご提案します。</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M19 12h32v45H19z"/><path fill="white" d="M12 6h33v44H12z"/><path d="M20 17h17M20 24h11M20 38h7"/><path fill="#9bd17a" d="m30 42 2-8 19-19 6 6-19 19z"/><path d="m47 19 6 6"/></svg><div><h3>ご提案とお見積もり</h3><p>必要な制作や改善の内容と費用をご提案します。</p></div></li>
 <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="10" width="52" height="38" rx="3" fill="white"/><path d="M5 20h52M11 15h1m5 0h1M35 28h14m-14 7h8"/><path fill="#d7edd0" d="M11 27h18v14H11z"/><path fill="#9bd17a" d="m40 37 17 9-8 2 4 8-5 2-4-9-5 5z"/></svg><div><h3>制作と公開</h3><p>原稿とデザインの確認後に公開します。</p></div></li>
 <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M7 50V37h9v13m6 0V28h9v22m6 0V17h9v33"/><path d="M5 50h45M8 28l12-10 7 2 12-13m-7 0h7v7"/><circle cx="42" cy="38" r="11" fill="white"/><path stroke-width="5" d="m50 46 9 10"/><path stroke="#398344" d="m37 38 4 4 6-7"/></svg><div><h3>成果の確認と改善</h3><p>受注や継続率を見て、改善を続けます。</p></div></li>
 </ol>
@@ -2176,12 +2192,12 @@ a:hover{color:inherit}
           <button class="tg" type="button" data-tier="0" aria-label="支援例を見る（既存サイトの改善）" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-0"><span class="tg-o">支援例を見る</span><span class="tg-x">閉じる</span></button>
         </div>
         <div class="tier-more" id="tier-more-0">
-<p class="detail-lead"><span>予算に近い施工事例を選んで、</span><span>見積もりを頼めるように。</span></p>
-<section class="sample"><h3>ご相談の例（架空の企業を想定）</h3><p>リフォームの仕事は紹介が中心です。先日も「ホームページを見たけど、うちくらいの予算でもお願いできるの？」と聞かれました。施工写真はたくさん載せているのですが、肝心なことが伝わっていないようです。</p></section>
+<p class="detail-lead"><span>家具店の商品ページから、</span><span>店頭でのソファ選びへ。</span></p>
+<section class="sample"><h3>ご相談の例（架空の家具店を想定）</h3><p>Instagramにソファの写真を載せると、商品ページを見に来てくれる人は増えます。でも、なかなか来店にはつながりません。店では間取り図を見ながら家具の配置もご提案しているのですが、そこまでできると知っている方は少ないようです。</p></section>
 <section class="work"><h3>お手伝いすること</h3><ol>
-<li><h4>依頼を決めた理由を探る</h4><p>最近の商談を振り返り、契約前にお客さまが何に迷っていたのかを伺います。予算が決め手だったのか、住みながら工事ができることが大きかったのか。商談での説明とサイトの内容を照らし合わせ、何が伝わっていないかを探ります。</p></li>
-<li><h4>費用の違いが分かる施工事例をつくる</h4><p>例えば、同じ広さのキッチンでも配管を移すかどうかで費用は変わります。実際の工事明細と写真をもとに、工事の内容と費用の内訳を紹介します。サイトでは予算別に事例を比較できるようにし、気になった事例を指定して見積もりを頼めるようにします。</p></li>
-<li><h4>見積もり依頼と受注の結果を確かめる</h4><p>公開後はどの施工事例から見積もりの依頼があり、何件が受注に至ったかを確かめます。予算は合っても工期が理由で見送られることが多ければ、次は工事中の暮らし方や日程が分かる事例を取材します。</p></li>
+<li><h4>お店でのやり取りを伺う</h4><p>「大きい方がゆったり座れるけれど、食卓との間が狭くなりそう」。そう迷っていた方は、最終的にどのソファを選んだのか。接客を担当した方に、決め手になったことを伺います。</p></li>
+<li><h4>同じ間取りで、ソファを置き比べる</h4><p>幅180cmと210cmのソファを同じ間取りで比べ、食卓との間に何cmの通路が残るかを図で示します。今の商品ページにこの図を載せ、その下に「間取り図をお持ちいただければ、お店で一緒に配置を考えます」と添えて予約方法を案内します。</p></li>
+<li><h4>来店や購入につながったかを確かめる</h4><p>サイトからの予約が何件あり、そのうち何組が来店し、購入したかを確認します。例えば「玄関から搬入できるか心配」という声が多ければ、次は来店前にどこを測っておくとよいかを図で紹介します。</p></li>
 </ol></section>
 <div class="scope"><h3>ご契約について</h3>
 <p>表示金額は税別の目安です。実際の支援内容と顧問料は個別にご提案します。</p>
@@ -2439,6 +2455,21 @@ a:hover{color:inherit}
 
 
 
+<template id="routes-example">
+  <div class="journeys">
+    <p class="detail-lead">「花屋の集客はInstagramだけで十分ですか？」</p>
+    <p>同じ花屋さんでも、今日お店に来てほしいのか、母の日の予約を増やしたいのかで、サイトとInstagramの使い方は変わります。</p>
+    <section><h3>近所の方に来店してほしい</h3>
+      <div class="journey"><span>お店のサイト</span><i aria-hidden="true">→</i><span>Instagram</span><i aria-hidden="true">→</i><strong>来店</strong></div>
+      <p>毎朝Instagramで入荷した花を紹介しているなら、サイトに同じ写真を載せ直す必要はありません。営業時間や地図のそばに「今日の入荷を見る」というリンクを設けます。来店前に、その日に買える花を見てもらうためです。</p>
+    </section>
+    <section><h3>母の日の花束の予約を増やしたい</h3>
+      <div class="journey"><span>Instagram</span><i aria-hidden="true">→</i><span>予約ページ</span><i aria-hidden="true">→</i><strong>予約完了</strong></div>
+      <p>今度はInstagramが入口です。花束の投稿を見た方が迷わず予約できるよう、プロフィールに母の日の予約ページへのリンクを載せます。そこに価格と受け取り日を明記し、その場で申し込めるようにします。</p>
+    </section>
+    <p class="journey-end">店頭の案内やチラシ、検索、SNSなど、お客さまとの接点を一つずつ書き出します。今ある予約の仕組みで足りるなら、新しいサイトは作りません。</p>
+  </div>
+</template>
 <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
  <div class="detail-head"><h2 id="detail-title">支援内容の例</h2><button type="button" class="detail-close">閉じる ×</button></div>
  <div class="detail-body"></div>
@@ -2813,6 +2844,8 @@ a:hover{color:inherit}
         showDetail(t, doc.getElementById('tier-more-' + k), '月額' + labels[k] + 'の支援例', budgets[k]);
       } else if (t.getAttribute('data-career') === 'toggle') {
         showDetail(t, doc.getElementById('career'), '代表の経歴', null);
+      } else if (t.getAttribute('data-story') === 'routes') {
+        showDetail(t, doc.getElementById('routes-example'), '導線設計の例', null);
       } else if (t.getAttribute('data-story') === 'founding') {
         showDetail(t, doc.getElementById('founding-story'), '創業の想いと社名の由来', null);
       }
