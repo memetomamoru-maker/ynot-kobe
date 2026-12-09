@@ -1365,6 +1365,53 @@ a:hover{color:inherit}
  .site .support-stage img{aspect-ratio:3.8}
  .site .support-stage strong{font-size:16px}
 }
+/* Mobile reading rhythm */
+@media(max-width:899px){
+ .site{--section-space:64px;--pane-space:56px}
+ .site .s1 .say,.site .s4 .founding-entry,.site .scene.s4 .prof{gap:24px}
+ .site .path-links{row-gap:16px}
+ .site .work-overview p{margin:22px 0 24px}
+ .site .work-overview .results-example{margin-block:32px}
+ .site .s3 .pricing-lead,.site .s5 .lead{margin-top:24px}
+ .site .tiers .tier{padding-block:28px;row-gap:10px}
+ .site .s3 .pricing-terms{padding-top:26px;gap:10px}
+ .site .prof .hl,.site .prof-act{row-gap:14px}
+ .site .mvv-top{gap:44px}
+ .site .mvv-board .mvv-values{margin-top:44px}
+ .site .mvv-vision,.site .mvv-board .mvv-values{padding-top:40px}
+ .site .mvv-board .mvv-values li{row-gap:14px}
+ .site .mvv-board .mvv-values li+li{margin-top:36px}
+ .site .s5 .cf{row-gap:24px}
+ .site .faq-list .faq-item summary,.site .faq-list .faq-item[open] summary{padding-block:25px}
+ .site .faq-list .faq-answer{padding:30px 24px 38px;margin-bottom:28px;line-height:1.95}
+ .site .faq-list .faq-answer p+p,.site .faq-list .faq-compare+p{margin-top:24px}
+ .site .faq-list .answer-lead{line-height:1.95}
+ .site .support-stage{gap:20px;margin-top:48px}
+ .site .support-stage img{aspect-ratio:4.58}
+ .site .support-stage strong{font-size:clamp(17px,4.65vw,20px);line-height:1.65}
+ .site .support-stage strong span{margin-bottom:8px;font-size:15px}
+ .site .support-stage p{line-height:1.95}
+ .detail-dialog .detail-body,.detail-dialog .detail-body:has(.letter){padding-block:32px 44px}
+ .detail-dialog .detail-body section{margin-top:40px}
+ .detail-dialog .detail-body .sample{margin-top:30px;padding-block:24px}
+ .detail-dialog .detail-body h3:not(.letter-head h3){margin-bottom:16px}
+ .detail-dialog .detail-body .growth h3:not(:first-child){margin-top:44px}
+ .detail-dialog .detail-body :is(.growth,.work,.journeys,.letter-text) p+p:not(.letter-mark p){margin-top:24px}
+ .detail-dialog .detail-body .letter-text h4{margin-block:48px 20px}
+ .detail-dialog .work li+li{margin-top:40px}
+}
+@media(max-width:640px){
+ .site .faq-list{margin-inline:calc(0px - var(--mobile-gutter))}
+ .site .faq-list .faq-item summary,.site .faq-list .faq-item[open] summary{padding-inline:var(--mobile-gutter)}
+ .site .faq-list .faq-answer{padding-inline:var(--mobile-gutter);margin-bottom:0;border-radius:0}
+ .site .faq-list .faq-answer .answer-letter{left:var(--mobile-gutter)}
+ .site .faq-list .answer-lead{padding-left:32px}
+ .site .faq-list .answer-copy>p,.site .faq-list .support-stage p{font-size:16px}
+ .site .support-stage img{aspect-ratio:4}
+}
+.site .pricing-terms .start-note{margin-top:12px}
+.site .start-note a{display:table;padding-block:10px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.site .cf .start-hint{display:block;font-size:14px;font-weight:400;line-height:1.8;margin:4px 0 8px}
 </style>
 <script type="application/ld+json">
 {
@@ -2255,6 +2302,7 @@ a:hover{color:inherit}
     <div class="pricing-terms">
       <p>初回は3か月から。契約範囲内の制作費と修正費は顧問料に含まれます。</p>
       <p>広告費や有料ツールの利用料は別途かかります。</p>
+      <p class="start-note">代表が直接担当するため、同時にお引き受けできる社数には限りがあります。<a href="#contact" data-go="7">着手時期を問い合わせる →</a></p>
 
     </div>
   </div></div>
@@ -2528,12 +2576,12 @@ a:hover{color:inherit}
           <option>50万円以上</option>
           <option>相談して決めたい</option>
         </select></div>
-      <div class="f"><label for="cf-message">ご相談内容<span class="req">必須</span></label><textarea id="cf-message" name="message" rows="4" maxlength="4000" required aria-describedby="e-message"></textarea><p class="err" id="e-message"></p></div>
+      <div class="f"><label for="cf-message">ご相談内容<span class="req">必須</span></label><span class="start-hint" id="start-hint">ご希望の開始時期や公開日があればお知らせください。対応の可否と着手時期の目安をお伝えします。</span><textarea id="cf-message" name="message" rows="4" maxlength="4000" required aria-describedby="start-hint e-message"></textarea><p class="err" id="e-message"></p></div>
       <div class="hp" aria-hidden="true"><label for="cf-nick">この欄には何も入力しないでください</label><input id="cf-nick" name="nickname" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="f f-send">
-        <button class="btn btn-blue" type="submit"><span class="s-send">送信する</span><span class="s-mail">メールアプリを開く</span></button>
+        <p class="mail-note" id="mail-note">入力内容がメールアプリに引き継がれます。内容をご確認のうえ、アプリで送信してください。</p>
+        <button class="btn btn-blue" type="submit" aria-describedby="mail-note"><span class="s-send">送信する</span><span class="s-mail">相談メールを作成する</span></button>
         <p class="purpose">ご入力いただいた内容は、お問い合わせへの返信にのみ使用します。</p>
-        <p class="mail-note">ボタンを押すとメールアプリが開きます。内容をご確認のうえ、メールを送信してください。</p>
         <p class="cf-status" role="status" aria-live="polite"></p>
       </div>
     </form>
@@ -2984,7 +3032,7 @@ a:hover{color:inherit}
       }
       function toMailto() {
         mailto = true; form.classList.add('is-mailto');
-        say('フォームから送信できませんでした。「メールアプリを開く」を押してメールでお問い合わせください。', 'ng');
+        say('フォームから送信できませんでした。「相談メールを作成する」を押してメールでお問い合わせください。', 'ng');
       }
       function openMail(v) {
         var to = ['memetomamoru', 'gmail.com'].join('@');
