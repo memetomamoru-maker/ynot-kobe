@@ -916,9 +916,6 @@ a:hover{color:inherit}
  .site .tier ul{margin-bottom:6px}
  .site .tier .tg{width:100%;max-width:320px}
 }
-@media(max-width:899px){
- .site .scene:not(.s0):not(.s6):not(.s7) .txt{padding-top:calc(96px + var(--st))}
-}
 @media(min-width:900px) and (prefers-reduced-motion:no-preference){
  .site:not(.mode-paged) .kv .lb{animation:corner-in .4s cubic-bezier(.55,0,1,.55) 1.6s both}
  .site:not(.mode-paged) .kv svg{animation:knock .22s ease-out 2s both}
@@ -1067,6 +1064,54 @@ a:hover{color:inherit}
  .detail-dialog .detail-head h2{font-size:clamp(12.5px,4vw,16px)}
 }
 
+
+/* The illustration and the ordered list share the same blue/green palette. */
+.advisory-steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(20px,3.5vh,36px);width:100%;--icon:54px}
+.advisory-steps li{position:relative;display:grid;grid-template-columns:var(--icon) 1fr;align-items:start;gap:20px}
+.advisory-steps svg{width:100%;height:auto}
+.advisory-steps li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--icon) / 2);top:calc(var(--icon) + 6px);bottom:calc(-1 * clamp(20px,3.5vh,36px) + 8px);border-left:1px solid #b8cabc}
+.advisory-steps h3{color:var(--bl);font-size:clamp(18px,1.38vw,22px);line-height:1.5}
+.advisory-steps p{text-wrap:pretty;margin:4px 0 0;font-size:15px;line-height:1.75;line-break:strict}
+.work-overview{width:100%;max-width:510px}
+.work-art{width:min(100%,440px);height:auto;display:block;margin:0 auto 26px}
+.work-overview h3{font-size:clamp(22px,2vw,32px);line-height:1.55;letter-spacing:0}
+.work-overview p{margin:14px 0 0;font-size:16px;line-height:1.95}
+.work-pricing{display:inline-flex;align-items:center;gap:16px;min-height:44px;margin-top:16px;color:white;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:6px}
+.work-pricing:hover{color:#dbf5c7}
+@media(min-width:900px){
+ .site .scene.s2 .txt{gap:clamp(24px,4vh,44px)}
+ .work-art{max-height:28vh}
+}
+@media(max-width:899px){
+ /* Measure space from the middle of a diagonal, which overlaps both panes. */
+ .site{--mobile-gutter:clamp(20px,6vw,32px);--section-space:40px;--pane-space:40px;--content-gap:20px}
+ .site .scene{--edge:calc(var(--pane-space) + var(--slant) / 2)}
+ .site .scene:not(.s6):not(.s7) .txt{padding-block:var(--start,var(--section-space)) var(--edge)}
+ .site:not(.mode-paged) .scene:not(.s0):not(.s6):not(.s7)>.side{padding-block:var(--edge) var(--section-space)}
+ html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+ .site .scene,.site #hero-details{scroll-margin-top:0}
+ .site .hd,.site .mnav{padding-inline:max(var(--mobile-gutter),var(--sl)) max(var(--mobile-gutter),var(--sr))}
+ .site .scene.s1{--start:max(24px,calc(var(--section-space) - 3.5vw))}
+ .site .scene.s6 .txt.mvv-board,.site .scene.s7 .txt.faq-board{padding-block:var(--section-space);padding-inline:max(var(--mobile-gutter),var(--sl)) max(var(--mobile-gutter),var(--sr))}
+ .site:not(.mode-paged) .scene.s5:not(.s0):not(.s6):not(.s7)>.side{padding-bottom:calc(var(--section-space) + var(--sb))}
+ .site .scene.s5 .txt,.site .scene.s7 .txt.faq-board,.site .say,.site .prof{gap:var(--content-gap)}
+ .site .next-flow,.work-pricing{margin:0;align-self:flex-start}
+ .site .say{gap:16px}
+ .site .say .next-flow{margin-top:4px}
+ .site .say-b{padding:0}
+ .site .s5 .company-block{margin-top:0}
+ .site .scene .side>:is(.say,.prof,.pricing-examples,.work-overview,form){max-width:none;width:100%}
+ .site .scene:not(.s0) .txt>:is(.lead,.note-a,.pricing-terms,.founding-entry,.company-block){max-width:none;width:100%}
+ .site .s2 .work-art{max-width:360px}
+ .advisory-steps{--icon:46px;gap:24px}
+ .advisory-steps li{gap:16px}
+ .advisory-steps li:not(:last-child)::after{bottom:-16px}
+ .work-art{width:min(90%,350px);margin-bottom:20px}
+ .work-overview h3{font-size:clamp(18px,5.45vw,25px)}
+ .work-overview p{margin:12px 0 16px;line-height:1.85}
+ .detail-dialog{--inner:clamp(16px,5vw,28px)}
+ .detail-dialog .detail-head,.detail-dialog .detail-body,.detail-dialog .detail-actions{padding-inline:var(--inner)}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -1100,7 +1145,7 @@ a:hover{color:inherit}
 <nav class="mnav" id="mnav" aria-label="メニュー">
   <a class="mi" href="#top" data-go="0" data-on="0" data-focus="1"><span>トップ</span><span class="en" aria-hidden="true">1 / 8</span></a>
   <a class="mi" href="#advisor" data-go="1" data-on="1" data-focus="1"><span>Web顧問という選択</span><span class="en" aria-hidden="true">2 / 8</span></a>
-  <a class="mi" href="#strengths" data-go="2" data-on="2" data-focus="1"><span>進め方と強み</span><span class="en" aria-hidden="true">3 / 8</span></a>
+  <a class="mi" href="#strengths" data-go="2" data-on="2" data-focus="1"><span>ご相談の流れ</span><span class="en" aria-hidden="true">3 / 8</span></a>
   <a class="mi" href="#pricing" data-go="3" data-on="3" data-focus="1"><span>料金の目安</span><span class="en" aria-hidden="true">4 / 8</span></a>
   <a class="mi" href="#about" data-go="4" data-on="4" data-focus="1"><span>代表について</span><span class="en" aria-hidden="true">5 / 8</span></a>
   <a class="mi" href="#principles" data-go="5" data-on="5" data-focus="1"><span>私たちの考え方</span><span class="en" aria-hidden="true">6 / 8</span></a>
@@ -1112,7 +1157,7 @@ a:hover{color:inherit}
   <button class="ar" type="button" data-step="-1" aria-label="前の場面へ"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10 L8 5 L13 10" fill="none" stroke="#242923" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
   <a class="d" href="#top" data-go="0" data-on="0" aria-label="1 / 8 トップ"><span></span></a>
   <a class="d" href="#advisor" data-go="1" data-on="1" aria-label="2 / 8 Web顧問という選択"><span></span></a>
-  <a class="d" href="#strengths" data-go="2" data-on="2" aria-label="3 / 8 進め方と強み"><span></span></a>
+  <a class="d" href="#strengths" data-go="2" data-on="2" aria-label="3 / 8 ご相談の流れ"><span></span></a>
   <a class="d" href="#pricing" data-go="3" data-on="3" aria-label="4 / 8 料金の目安"><span></span></a>
   <a class="d" href="#about" data-go="4" data-on="4" aria-label="5 / 8 代表について"><span></span></a>
   <a class="d" href="#principles" data-go="5" data-on="5" aria-label="6 / 8 私たちの考え方"><span></span></a>
@@ -1150,7 +1195,7 @@ a:hover{color:inherit}
       <p class="say-a">自社のホームページが何のためにあるか、すぐに説明できますか。</p>
       <p class="say-b">会社を知ってもらうためなら、初めて訪れた方に今の事業内容や実績が伝わるでしょうか。販売が目的なら、目標に対してどのくらい売れているでしょうか。</p>
       <p class="say-b">私たちは社外のWeb担当者として、事業の目標を一緒に考えます。サイトの企画や制作も引き受け、公開後は数字を見ながら改善を続けます。</p>
-      <a class="next-flow" href="#strengths" data-go="2">進め方と強みを見る　↓</a>
+      <a class="next-flow" href="#strengths" data-go="2">ご相談の流れを見る　↓</a>
     </div>
   </div>
   <div class="panel"><div class="txt">
@@ -1158,24 +1203,48 @@ a:hover{color:inherit}
   </div></div>
 </section>
 
-<!-- 3 進め方と強み -->
-<section class="scene s2" id="strengths" data-name="進め方と強み" aria-labelledby="t2">
-  <div class="side">
-    <ul class="strong">
-      <li><h3><span>事業の数字から</span><span>考えます</span></h3><p>同じ売上目標でも、新規のお客さまを増やす場合と今のお客さまに長く使っていただく場合では取り組むことが変わります。まずは商談や契約の状況を伺います。</p></li>
-      <li><h3><span>企画した本人が</span><span>制作します</span></h3><p>お客さまは購入を決める前に、どんなことを気にされるのか。営業の方にもお話を伺いながら、代表が原稿を書き、デザインやサイトの制作まで担当します。</p></li>
-      <li><h3><span>公開後は</span><span>受注や継続率も確認</span></h3><p>問い合わせが増えても受注が伸びなければ、商談のどこで話が止まったのかを調べます。月額制のサービスなら、契約後も利用が続いているかを追います。</p></li>
-      <li><h3><span>制作費は</span><span>顧問料に含みます</span></h3><p>ご予算と目標に合わせて、どこまで制作するかを事前に決めます。その範囲内であれば、公開後の修正にも追加費用はかかりません。</p></li>
-    </ul>
-  </div>
+<!-- 3 ご相談の流れ -->
+<section class="scene s2" id="strengths" data-name="ご相談の流れ" aria-labelledby="t2">
   <div class="panel"><div class="txt">
     <h2 id="t2" class="h-sm" tabindex="-1">ご相談から公開後まで</h2>
-    <ol class="flow">
-      <li><span class="ic is-open" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>相談する</h3><p>今お困りのことをお聞かせください。依頼内容が決まっていなくても構いません。</p></div></li>
-      <li><span class="ic is-far" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>目標を決める</h3><p>新しい取引先を増やしたいのか、既存のお客さまに別のサービスも知ってほしいのか。まずは目的を確かめます。</p></div></li>
-      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>制作内容と費用を決める</h3><p>今のサイトや営業資料を拝見し、どこから手を入れるかをご提案します。費用もこの段階でお伝えします。</p></div></li>
-      <li><span class="ic is-done" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>制作し、公開後の反応を見る</h3><p>文章やデザインをご確認いただいてからサイトを公開します。申し込みや受注の実績を目標と照らし合わせ、次に何を試すかを決めます。</p></div></li>
-    </ol>
+    <ol class="advisory-steps" role="list"><li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M26 27h29v19H44v8l-9-8h-9z"/><path fill="white" d="M7 10h36v25H25l-10 8v-8H7z"/><path d="M15 19h20m-20 7h12"/></svg><div><h3>ご相談</h3><p>事業の状況を伺い、目標を決めます。</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M19 12h32v45H19z"/><path fill="white" d="M12 6h33v44H12z"/><path d="M20 17h17M20 24h11M20 38h7"/><path fill="#9bd17a" d="m30 42 2-8 19-19 6 6-19 19z"/><path d="m47 19 6 6"/></svg><div><h3>ご提案とお見積もり</h3><p>制作内容と費用をご提案します。</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="10" width="52" height="38" rx="3" fill="white"/><path d="M5 20h52M11 15h1m5 0h1M35 28h14m-14 7h8"/><path fill="#d7edd0" d="M11 27h18v14H11z"/><path fill="#9bd17a" d="m40 37 17 9-8 2 4 8-5 2-4-9-5 5z"/></svg><div><h3>制作と公開</h3><p>原稿とデザインの確認後に公開します。</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M7 50V37h9v13m6 0V28h9v22m6 0V17h9v33"/><path d="M5 50h45M8 28l12-10 7 2 12-13m-7 0h7v7"/><circle cx="42" cy="38" r="11" fill="white"/><path stroke-width="5" d="m50 46 9 10"/><path stroke="#398344" d="m37 38 4 4 6-7"/></svg><div><h3>成果の確認と改善</h3><p>受注や継続率を見て改善を続けます。</p></div></li>
+</ol>
+  </div></div>
+  <div class="side"><div class="work-overview"><svg class="work-art" viewBox="0 0 480 232" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#96bcde" stroke-width="1.6" stroke-dasharray="4 6"><path d="M17 150V70Q17 52 35 52H310Q444 52 444 143V194H140"/></g>
+<g stroke="#163666" stroke-width="3" stroke-linejoin="round">
+<rect x="60" y="18" width="295" height="180" rx="9" fill="#102f63"/>
+<rect x="53" y="11" width="295" height="180" rx="9" fill="#fcfdf8"/>
+<path d="M54 38h293"/><path d="M69 25h1m10 0h1m10 0h1" stroke-width="5" stroke-linecap="round"/>
+<path fill="#d8edee" stroke="none" d="M72 55h257v91H72z"/>
+<circle cx="270" cy="81" r="17" fill="#ffda76" stroke="none"/>
+<path fill="#99ca8c" stroke="none" d="m72 104 38-23 23 11 28-18 36 26 37-14 54 26 41-19v53H72z"/>
+<path fill="#509965" stroke="none" d="m72 125 53-22 27 8 42-17 33 14 36-9 66 22v25H72z"/>
+<path fill="#fafcf5" stroke-width="2" d="M115 132v-15h21v-15h19v30m41 0v-19h16V99h17v33m-6 0q26-10 35-42 13 24 15 42z"/>
+<path fill="#f7f8df" stroke-width="2" d="M164 132q15-31 3-65h20q-12 34 3 65z"/>
+<path stroke="#265384" stroke-width="1.5" d="m167 68 18 60m2-60-18 60m8-60v62"/>
+<path fill="#265384" d="M166 67v-6h22v6z"/>
+<path fill="#6097be" stroke="none" d="M72 132h257v14H72z"/>
+<path stroke="#fff" stroke-width="2" d="M100 137h21m14 5h20m32-5h30m29 5h25"/>
+<path d="M73 160h99m-99 12h65" stroke-width="5"/>
+<rect x="207" y="155" width="67" height="21" rx="3" fill="#84c765"/>
+<path fill="white" d="m245 165 27 12-12 4 7 14-7 3-7-14-9 9z"/>
+<rect x="299" y="95" width="122" height="112" rx="8" fill="#102f63"/>
+<rect x="293" y="89" width="122" height="112" rx="8" fill="#fcfdf8"/>
+<path d="M309 106h35m-35 75h90"/>
+<path fill="#96cf79" d="M313 180v-18h13v18m10 0v-32h13v32m10 0v-25h13v25m10 0v-44h13v44"/>
+<path d="m311 147 32-18 20 6 30-24m-12 0h12v12" stroke="#317946" stroke-width="4"/>
+<path fill="#c5e7a8" d="M14 101h90v50H66l-15 15v-15H14z"/>
+<path d="M30 119h56m-56 13h37"/>
+</g>
+<g stroke="#b1df83" stroke-width="4" stroke-linecap="round"><path d="m375 54 7-17m5 25 17-12m-12 25 19-2M65 211v15m-8-7h16M450 110v14m-7-7h14"/></g>
+</svg>
+    <h3>公開後も、代表が担当します。</h3>
+    <p>企画や制作を担当した代表が、商談の結果まで伺いながらサイトを改善します。契約範囲内の制作・修正費は顧問料に含まれます。</p>
+    <a class="work-pricing" href="#pricing" data-go="3">料金と支援例を見る<span aria-hidden="true">↓</span></a>
   </div></div>
 </section>
 
