@@ -276,7 +276,7 @@ a:hover{color:inherit}
 .dragging .panel,.dragging .side{will-change:transform}
 .mode-paged .scene.is-cur{pointer-events:auto}
 .mode-paged .side{padding-bottom:calc(64px + var(--sb))}
-.mode-paged.cur-0,.mode-paged.cur-1,.mode-paged.cur-3,.mode-paged.cur-4,.mode-paged.cur-7{--la:#fff;--lb:#B9DFA0;--ui:#fff}
+.mode-paged.cur-0,.mode-paged.cur-1,.mode-paged.cur-3,.mode-paged.cur-5,.mode-paged.cur-7{--la:#fff;--lb:#B9DFA0;--ui:#fff}
 
 @keyframes in-up{from{transform:translateY(var(--vh))}to{transform:none}}
 @keyframes out-up{from{transform:none}to{transform:translateY(calc(var(--vh) * -1))}}
@@ -368,7 +368,7 @@ a:hover{color:inherit}
 }
 @media (min-width:900px){
   .s0{--pw:52vw}.s1{--pw:54vw}.s2{--pw:41vw}.s3{--pw:40vw}.s4{--pw:44vw}.s5{--pw:42vw}
-  .mode-paged.cur-2,.mode-paged.cur-5{--nav:#fff;--cta-bg:#FCFDF8;--cta-fg:#1F4788}
+  .mode-paged.cur-2,.mode-paged.cur-4{--nav:#fff;--cta-bg:#FCFDF8;--cta-fg:#1F4788}
   .h-sm{font-size:clamp(24px,min(2.6vw,5.2vh),40px)}
   .h-choice{gap:clamp(14px,2.6vh,26px)}
   .h-choice .pre{font-size:clamp(17px,min(1.85vw,3.6vh),28px)}
@@ -636,6 +636,14 @@ a:hover{color:inherit}
 /* Pricing lists: quiet green markers and hanging indents keep each item distinct. */
 .site .tier ul{width:100%;gap:10px}
 .price-phrase{display:inline-block;max-width:100%}
+.pricing-examples{width:100%;min-width:0}
+.pricing-caption{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:0 0 14px;color:var(--bl);font-weight:700;line-height:1.5}
+.pricing-caption span{color:var(--ink);font-size:13px;font-weight:400}
+.pricing-lead{max-width:28em;text-wrap:pretty}
+.pricing-terms{display:grid;gap:8px;max-width:30em;padding-top:14px;border-top:1px solid rgba(255,255,255,.48);font-size:14px;line-height:1.7}
+@media(max-width:899px){
+ .pricing-caption{margin-bottom:10px}
+}
 .site .tier li{position:relative;display:block;padding-left:16px;line-height:1.8;letter-spacing:.02em}
 .site .tier li::before{content:"";display:block;position:absolute;left:1px;top:.78em;width:5px;height:5px;border-radius:50%;background:var(--dg)}
 .brand-statement .mv-line{display:block}
@@ -685,7 +693,7 @@ a:hover{color:inherit}
 @supports(grid-template-rows:subgrid){
  .mvv-board .mvv-values li{grid-template-rows:subgrid;grid-row:span 3;row-gap:8px}
 }
-.site.mode-paged.cur-4{--nav:#fff;--cta-bg:#FCFDF8;--cta-fg:#1F4788}
+.site.mode-paged.cur-5{--nav:#fff;--cta-bg:#FCFDF8;--cta-fg:#1F4788}
 @media(min-width:900px) and (max-height:800px){
  .site .scene.s6 .txt.mvv-board{padding-top:104px;padding-bottom:32px}
  .mvv-top{padding:28px}
@@ -861,7 +869,7 @@ a:hover{color:inherit}
       <a class="lk" href="#advisor" data-go="1" data-on="1" data-focus="1">Web顧問</a>
     <a class="lk" href="#strengths" data-go="2" data-on="2" data-focus="1">進め方と強み</a>
     <a class="lk" href="#pricing" data-go="3" data-on="3" data-focus="1">料金</a>
-    <a class="lk" href="#principles" data-go="4" data-on="4" data-focus="1">私たちについて</a>
+    <a class="lk" href="#about" data-go="4" data-on="4 5" data-focus="1">私たちについて</a>
     <a class="lk" href="#faq" data-go="6" data-on="6" data-focus="1">よくあるご質問</a>
     <a class="cta" href="#contact" data-go="7" data-focus="1">相談する</a>
 </nav>
@@ -873,8 +881,8 @@ a:hover{color:inherit}
   <a class="mi" href="#advisor" data-go="1" data-on="1" data-focus="1"><span>Web顧問という選択</span><span class="en" aria-hidden="true">2 / 8</span></a>
   <a class="mi" href="#strengths" data-go="2" data-on="2" data-focus="1"><span>進め方と強み</span><span class="en" aria-hidden="true">3 / 8</span></a>
   <a class="mi" href="#pricing" data-go="3" data-on="3" data-focus="1"><span>料金の目安</span><span class="en" aria-hidden="true">4 / 8</span></a>
-  <a class="mi" href="#principles" data-go="4" data-on="4" data-focus="1"><span>私たちの考え方</span><span class="en" aria-hidden="true">5 / 8</span></a>
-  <a class="mi" href="#about" data-go="5" data-on="5" data-focus="1"><span>代表について</span><span class="en" aria-hidden="true">6 / 8</span></a>
+  <a class="mi" href="#about" data-go="4" data-on="4" data-focus="1"><span>代表について</span><span class="en" aria-hidden="true">5 / 8</span></a>
+  <a class="mi" href="#principles" data-go="5" data-on="5" data-focus="1"><span>私たちの考え方</span><span class="en" aria-hidden="true">6 / 8</span></a>
   <a class="mi" href="#faq" data-go="6" data-on="6" data-focus="1"><span>よくあるご質問</span><span class="en" aria-hidden="true">7 / 8</span></a>
   <a class="mi" href="#contact" data-go="7" data-on="7" data-focus="1"><span>お問い合わせ・会社概要</span><span class="en" aria-hidden="true">8 / 8</span></a>
 </nav>
@@ -885,8 +893,8 @@ a:hover{color:inherit}
   <a class="d" href="#advisor" data-go="1" data-on="1" aria-label="2 / 8 Web顧問という選択"><span></span></a>
   <a class="d" href="#strengths" data-go="2" data-on="2" aria-label="3 / 8 進め方と強み"><span></span></a>
   <a class="d" href="#pricing" data-go="3" data-on="3" aria-label="4 / 8 料金の目安"><span></span></a>
-  <a class="d" href="#principles" data-go="4" data-on="4" aria-label="5 / 8 私たちの考え方"><span></span></a>
-  <a class="d" href="#about" data-go="5" data-on="5" aria-label="6 / 8 代表について"><span></span></a>
+  <a class="d" href="#about" data-go="4" data-on="4" aria-label="5 / 8 代表について"><span></span></a>
+  <a class="d" href="#principles" data-go="5" data-on="5" aria-label="6 / 8 私たちの考え方"><span></span></a>
   <a class="d" href="#faq" data-go="6" data-on="6" aria-label="7 / 8 よくあるご質問"><span></span></a>
   <a class="d" href="#contact" data-go="7" data-on="7" aria-label="8 / 8 お問い合わせ・会社概要"><span></span></a>
   <button class="ar" type="button" data-step="1" aria-label="次の場面へ"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6" fill="none" stroke="#242923" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
@@ -934,7 +942,7 @@ a:hover{color:inherit}
       <li><h3><span>サイトも紹介文も</span><span>まとめて制作</span></h3><p>WebサイトやLP（ランディングページ）の制作から、サービス紹介文の執筆・編集まで対応します。</p></li>
       <li><h3><span>必要な制作も</span><span>顧問料の中に</span></h3><p>契約範囲内の制作・修正は月額顧問料に含まれます。予算に合わせて内容と制作量を決めます。</p></li>
       <li><h3><span>公開後の運用も</span><span>継続して支援</span></h3><p>公開後もサイトを更新し、反応を確かめながら改善を続けます。</p></li>
-      <li><h3><span>事業の目標から</span><span>Webを設計</span></h3><p>事業の目標に合わせてWebの活用方法を考えます。経営の視点も踏まえ、サービスの企画や伝え方を一緒に整理します。</p></li>
+      <li><h3><span>事業の目標から</span><span>Webを設計</span></h3><p>事業の目標と現状を伺い、Webで取り組む課題と優先順位を一緒に整理します。</p></li>
     </ul>
   </div>
   <div class="panel"><div class="txt">
@@ -943,85 +951,65 @@ a:hover{color:inherit}
       <li><span class="ic is-open" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>相談する</h3><p>気になっていることや困っていることをお聞かせください。</p></div></li>
       <li><span class="ic is-far" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>一緒に課題を考える</h3><p>現状を整理して取り組む順番を決めます。</p></div></li>
       <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>目標と確かめ方を決める</h3><p>目標を共有し、達成度を確かめる方法も決めます。</p></div></li>
-      <li><span class="ic is-done" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>実行して改善を重ねる</h3><p>必要なものをつくり、振り返りながら改善します。</p></div></li>
+      <li><span class="ic is-done" aria-hidden="true"><svg viewBox="0 0 164 174" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></svg></span><div><h3>実行して改善を重ねる</h3><p>必要なものをつくり、公開後は問い合わせなどの反応を見て次の改善を考えます。</p></div></li>
     </ol>
   </div></div>
 </section>
 
 <!-- 4 料金の目安 -->
 <section class="scene s3" id="pricing" data-name="料金の目安" aria-labelledby="t3">
-  <div class="side">
-    <div class="tiers">
-      <div class="tier t-a">
-        <p class="amt"><span class="u">月額</span><span class="n en">15</span><span class="u">万円の例</span></p>
-        <h3><span class="price-phrase">いまあるサイトを</span><span class="price-phrase">整える。</span></h3>
-        <ul>
-          <li><span class="price-phrase">課題の整理と</span><span class="price-phrase">優先順位づけ</span></li>
-          <li><span class="price-phrase">既存ページ・</span><span class="price-phrase">紹介文の修正</span></li>
-          <li>更新や情報発信の相談</li>
-        </ul>
-        <button class="tg" type="button" data-tier="0" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-0"><span class="tg-o">支援内容の例を見る</span><span class="tg-x">閉じる</span></button>
-      </div>
-      <div class="tier-more" id="tier-more-0"><div class="detail-price">月額 15万円<span>税別・支援例</span></div><p class="detail-lead">いまあるサイトを整える。</p><section><h3>このような場合に</h3><p>既存サイトの内容や問い合わせまでの流れを見直したい企業に向けた支援例です。課題の整理と小さな修正を中心に進めます。</p></section><section><h3>相談できることの例</h3><ul><li>いまのサイトで改善すべき点を知りたい</li><li>会社やサービスの紹介文を整えたい</li><li>既存ページの内容や問い合わせまでの流れを修正したい</li></ul></section><section><h3>一緒に進めること</h3><p>優先して取り組む課題を決め、既存ページの修正や文章の編集を進めます。契約範囲を超える制作が必要な場合は、内容と費用を事前に相談して決めます。</p></section><p class="detail-fine">契約範囲内の制作費も顧問料に含まれます。支援の内容や制作量はご予算と目標に合わせて事前に決めます。<br>施策の効果を確かめながら改善を続けるため、初回は3か月からのご契約をお願いしています。1か月のみのご契約は承っていません。</p></div>
-      <div class="tier t-b">
-        <p class="amt"><span class="u">月額</span><span class="n en">30</span><span class="u">万円の例</span></p>
-        <h3><span class="price-phrase">必要なページを</span><span class="price-phrase">新しくつくる。</span></h3>
-        <ul>
-          <li>サイト・LPの新規制作</li>
-          <li>紹介文などの情報発信</li>
-          <li>公開後の振り返りと改善</li>
-        </ul>
-        <button class="tg" type="button" data-tier="1" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-1"><span class="tg-o">支援内容の例を見る</span><span class="tg-x">閉じる</span></button>
-      </div>
-      <div class="tier-more" id="tier-more-1"><div class="detail-price">月額 30万円<span>税別・支援例</span></div><p class="detail-lead">必要なページを新しくつくる。</p><section><h3>このような場合に</h3><p>新しいサービスページやLPなどをつくりたい企業に向けた支援例です。企画から制作、公開後の改善まで継続して進めます。</p></section><section><h3>相談できることの例</h3><ul><li>自社の強みが伝わるサイトやサービスページをつくりたい</li><li>新しい取り組みを紹介するLPを用意したい</li><li>公開したページの反応を見ながら改善したい</li></ul></section><section><h3>一緒に進めること</h3><p>誰に何を伝えるかを整理し、サイト・LP・紹介文を企画・制作します。公開後は反応を確かめながら改善します。</p></section><p class="detail-fine">契約範囲内の制作費も顧問料に含まれます。支援の内容や制作量はご予算と目標に合わせて事前に決めます。<br>施策の効果を確かめながら改善を続けるため、初回は3か月からのご契約をお願いしています。1か月のみのご契約は承っていません。</p></div>
-      <div class="tier t-c">
-        <p class="amt"><span class="u">月額</span><span class="n en">50</span><span class="u">万円〜の例</span></p>
-        <h3><span class="price-phrase">複数の施策を</span><span class="price-phrase">まとめて進める。</span></h3>
-        <ul>
-          <li>事業を踏まえたWeb戦略</li>
-          <li><span class="price-phrase">制作・集客施策の</span><span class="price-phrase">計画と推進</span></li>
-          <li>マーケティング・AI活用</li>
-        </ul>
-        <button class="tg" type="button" data-tier="2" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-2"><span class="tg-o">支援内容の例を見る</span><span class="tg-x">閉じる</span></button>
-      </div>
-      <div class="tier-more" id="tier-more-2"><div class="detail-price">月額 50万円〜<span>税別・支援例</span></div><p class="detail-lead">複数の施策をまとめて進める。</p><section><h3>このような場合に</h3><p>サイト制作に加えて集客や情報発信、AI活用なども進めたい企業に向けた支援例です。事業の目標をもとに施策を組み合わせます。</p></section><section><h3>相談できることの例</h3><ul><li>新しいサービスの伝え方と届け方を考えたい</li><li>サイトや情報発信、集客施策をつなげて改善したい</li><li>AIを情報発信や日々の業務に取り入れたい</li></ul></section><section><h3>一緒に進めること</h3><p>事業の目標に合わせて施策全体の優先順位と計画を決めます。制作・集客・AI活用に取り組み、結果を踏まえて計画を見直します。</p></section><p class="detail-fine">契約範囲内の制作費も顧問料に含まれます。支援の内容や制作量はご予算と目標に合わせて事前に決めます。<br>施策の効果を確かめながら改善を続けるため、初回は3か月からのご契約をお願いしています。1か月のみのご契約は承っていません。</p></div>
-    </div>
-  </div>
   <div class="panel"><div class="txt">
     <h2 id="t3" class="h-sm" tabindex="-1">Web顧問の料金と<br>支援内容の目安。</h2>
-    <p class="note-a">表示金額は月額・税別の目安です。顧問料には契約範囲内の制作費も含まれます。</p>
-    <p class="note-b contract-note">初回は3か月からのご契約となります。広告費や有料ツール代などの実費は別途かかります。</p>
-    <p class="note-b availability-note">ご依頼の内容や時期によってはお受けできない場合があります。</p>
+    <p class="note-a pricing-lead">事業の課題やご予算を伺い、取り組む順番を一緒に整理します。そのうえで、支援内容と月額費用をご提案します。</p>
+    <div class="pricing-terms">
+      <p>顧問料には契約範囲内の制作・修正費を含みます。</p>
+      <p>初回契約は3か月から。広告費や有料ツール代などの実費は別途かかります。</p>
+      <p>ご依頼の内容や時期によってはお受けできない場合があります。</p>
+    </div>
   </div></div>
-</section>
-
-<section class="scene s6" id="principles" data-name="私たちの考え方" aria-labelledby="t6">
-  <div class="side mvv-backdrop" aria-hidden="true"></div>
-  <div class="panel"><div class="txt mvv-board"><div class="mvv-sheet">
-    <div class="mvv-top">
-      <div class="mvv-mission">
-        <p class="mvv-label"><span class="en" lang="en">MISSION</span><span>私たちの使命</span></p>
-        <h2 id="t6" tabindex="-1"><span>伝わりにくいものを</span><span>伝わるかたちにする。</span></h2>
-        <p class="mvv-description">企業が培ってきた技術や経験の価値をくみ取り、Webを通じて伝えます。</p>
-      </div>
-      <div class="mvv-vision">
-        <p class="mvv-label"><span class="en" lang="en">VISION</span><span>目指す未来</span></p>
-        <h3>企業の強みとデジタルの知見が、新しい価値を生み出す社会に。</h3>
-        <p class="mvv-description">その企業ならではの技術や経験に、Webの知識と実践を掛け合わせます。社内だけでは見つけにくかった可能性を一緒に探し、事業の挑戦につなげます。</p>
+  <div class="side">
+    <div class="pricing-examples">
+      <p class="pricing-caption" id="pricing-examples">支援内容の例 <span>月額・税別</span></p>
+      <div class="tiers" role="group" aria-labelledby="pricing-examples">
+        <div class="tier t-a">
+          <p class="amt"><span class="u">月額</span><span class="n en">15</span><span class="u">万円</span></p>
+          <h3><span class="price-phrase">いまあるサイトを</span><span class="price-phrase">整える。</span></h3>
+          <ul>
+            <li><span class="price-phrase">課題の整理と</span><span class="price-phrase">優先順位づけ</span></li>
+            <li><span class="price-phrase">既存ページ・</span><span class="price-phrase">紹介文の修正</span></li>
+            <li>更新や情報発信の相談</li>
+          </ul>
+          <button class="tg" type="button" data-tier="0" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-0"><span class="tg-o">支援内容の例を見る</span><span class="tg-x">閉じる</span></button>
+        </div>
+        <div class="tier-more" id="tier-more-0"><div class="detail-price">月額 15万円<span>税別・支援例</span></div><p class="detail-lead">いまあるサイトを整える。</p><section><h3>このような場合に</h3><p>既存サイトの内容や問い合わせまでの流れを見直したい企業に向けた支援例です。課題の整理と小さな修正を中心に進めます。</p></section><section><h3>相談できることの例</h3><ul><li>いまのサイトで改善すべき点を知りたい</li><li>会社やサービスの紹介文を整えたい</li><li>既存ページの内容や問い合わせまでの流れを修正したい</li></ul></section><section><h3>一緒に進めること</h3><p>優先して取り組む課題を決め、既存ページの修正や文章の編集を進めます。契約範囲を超える制作が必要な場合は、内容と費用を事前に相談して決めます。</p></section><p class="detail-fine">契約範囲内の制作・修正費は顧問料に含まれます。支援内容と月額費用は、ご相談をもとにご提案します。<br>施策の効果を確かめながら改善を続けるため、初回契約は3か月からです。</p></div>
+        <div class="tier t-b">
+          <p class="amt"><span class="u">月額</span><span class="n en">30</span><span class="u">万円</span></p>
+          <h3><span class="price-phrase">必要なページを</span><span class="price-phrase">新しくつくる。</span></h3>
+          <ul>
+            <li>サイト・LPの新規制作</li>
+            <li>紹介文などの情報発信</li>
+            <li>公開後の振り返りと改善</li>
+          </ul>
+          <button class="tg" type="button" data-tier="1" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-1"><span class="tg-o">支援内容の例を見る</span><span class="tg-x">閉じる</span></button>
+        </div>
+        <div class="tier-more" id="tier-more-1"><div class="detail-price">月額 30万円<span>税別・支援例</span></div><p class="detail-lead">必要なページを新しくつくる。</p><section><h3>このような場合に</h3><p>新しいサービスページやLPなどをつくりたい企業に向けた支援例です。企画から制作、公開後の改善まで継続して進めます。</p></section><section><h3>相談できることの例</h3><ul><li>自社の強みが伝わるサイトやサービスページをつくりたい</li><li>新しい取り組みを紹介するLPを用意したい</li><li>公開したページの反応を見ながら改善したい</li></ul></section><section><h3>一緒に進めること</h3><p>誰に何を伝えるかを整理し、サイト・LP・紹介文を企画・制作します。公開後は反応を確かめながら改善します。</p></section><p class="detail-fine">契約範囲内の制作・修正費は顧問料に含まれます。支援内容と月額費用は、ご相談をもとにご提案します。<br>施策の効果を確かめながら改善を続けるため、初回契約は3か月からです。</p></div>
+        <div class="tier t-c">
+          <p class="amt"><span class="u">月額</span><span class="n en">50</span><span class="u">万円〜</span></p>
+          <h3><span class="price-phrase">複数の施策を</span><span class="price-phrase">まとめて進める。</span></h3>
+          <ul>
+            <li>事業を踏まえたWeb戦略</li>
+            <li><span class="price-phrase">制作・集客施策の</span><span class="price-phrase">計画と推進</span></li>
+            <li>マーケティング・AI活用</li>
+          </ul>
+          <button class="tg" type="button" data-tier="2" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-2"><span class="tg-o">支援内容の例を見る</span><span class="tg-x">閉じる</span></button>
+        </div>
+        <div class="tier-more" id="tier-more-2"><div class="detail-price">月額 50万円〜<span>税別・支援例</span></div><p class="detail-lead">複数の施策をまとめて進める。</p><section><h3>このような場合に</h3><p>サイト制作に加えて集客や情報発信、AI活用なども進めたい企業に向けた支援例です。事業の目標をもとに施策を組み合わせます。</p></section><section><h3>相談できることの例</h3><ul><li>新しいサービスの伝え方と届け方を考えたい</li><li>サイトや情報発信、集客施策をつなげて改善したい</li><li>AIを情報発信や日々の業務に取り入れたい</li></ul></section><section><h3>一緒に進めること</h3><p>事業の目標に合わせて施策全体の優先順位と計画を決めます。制作・集客・AI活用に取り組み、結果を踏まえて計画を見直します。</p></section><p class="detail-fine">契約範囲内の制作・修正費は顧問料に含まれます。支援内容と月額費用は、ご相談をもとにご提案します。<br>施策の効果を確かめながら改善を続けるため、初回契約は3か月からです。</p></div>
       </div>
     </div>
-    <div class="mvv-values">
-      <p class="mvv-label"><span class="en" lang="en">VALUES</span><span>大切にする行動</span></p>
-      <ol>
-        <li><span class="mvv-number en" aria-hidden="true">01</span><h3>事業の課題から考える。</h3><p>事業の背景や強みを知り、解決したい課題を一緒に整理します。そのうえでWebをどう役立てるかを考えます。</p></li>
-        <li><span class="mvv-number en" aria-hidden="true">02</span><h3><span class="mvv-phrase">つくって終わらず、</span><span class="mvv-phrase">育て続ける。</span></h3><p>小さく試して反応を確かめ、次の改善につなげます。Web顧問として継続して関わり、公開後も計画・実行・振り返りを重ねます。</p></li>
-        <li><span class="mvv-number en" aria-hidden="true">03</span><h3><span class="mvv-phrase">同じ目標を</span><span class="mvv-phrase">判断の軸にする。</span></h3><p>事業で目指すことを共有し、目標に近づくために必要なことを考えます。限られた時間と予算を大切に、取り組む順番や見送ることを一緒に決めます。</p></li>
-      </ol>
-    </div>
-  </div></div></div>
+  </div>
 </section>
 
-<!-- 5 私たちについて -->
+<!-- 5 代表について -->
 <section class="scene s4" id="about" data-name="代表について" aria-labelledby="t4">
   <div class="side">
     <div class="prof">
@@ -1087,7 +1075,32 @@ a:hover{color:inherit}
   </div></div>
 </section>
 
-<!-- 6 お問い合わせ・会社概要 -->
+<!-- 6 私たちの考え方 -->
+<section class="scene s6" id="principles" data-name="私たちの考え方" aria-labelledby="t6">
+  <div class="side mvv-backdrop" aria-hidden="true"></div>
+  <div class="panel"><div class="txt mvv-board"><div class="mvv-sheet">
+    <div class="mvv-top">
+      <div class="mvv-mission">
+        <p class="mvv-label"><span class="en" lang="en">MISSION</span><span>私たちの使命</span></p>
+        <h2 id="t6" tabindex="-1"><span>伝わりにくいものを</span><span>伝わるかたちにする。</span></h2>
+        <p class="mvv-description">企業が培ってきた技術や経験の価値をくみ取り、Webを通じて伝えます。</p>
+      </div>
+      <div class="mvv-vision">
+        <p class="mvv-label"><span class="en" lang="en">VISION</span><span>目指す未来</span></p>
+        <h3>企業の強みとデジタルの知見が、新しい価値を生み出す社会に。</h3>
+        <p class="mvv-description">その企業ならではの技術や経験に、Webの知識と実践を掛け合わせます。社内だけでは見つけにくかった可能性を一緒に探し、事業の挑戦につなげます。</p>
+      </div>
+    </div>
+    <div class="mvv-values">
+      <p class="mvv-label"><span class="en" lang="en">VALUES</span><span>大切にする行動</span></p>
+      <ol>
+        <li><span class="mvv-number en" aria-hidden="true">01</span><h3>事業の課題から考える。</h3><p>事業の背景や強みを知り、解決したい課題を一緒に整理します。そのうえでWebをどう役立てるかを考えます。</p></li>
+        <li><span class="mvv-number en" aria-hidden="true">02</span><h3><span class="mvv-phrase">つくって終わらず、</span><span class="mvv-phrase">育て続ける。</span></h3><p>小さく試して反応を確かめ、次の改善につなげます。Web顧問として継続して関わり、公開後も計画・実行・振り返りを重ねます。</p></li>
+        <li><span class="mvv-number en" aria-hidden="true">03</span><h3><span class="mvv-phrase">同じ目標を</span><span class="mvv-phrase">判断の軸にする。</span></h3><p>事業で目指すことを共有し、目標に近づくために必要なことを考えます。限られた時間と予算を大切に、取り組む順番や見送ることを一緒に決めます。</p></li>
+      </ol>
+    </div>
+  </div></div></div>
+</section>
 
 <!-- FAQ -->
 <section class="scene s7" id="faq" data-name="よくあるご質問" aria-labelledby="t-faq">
@@ -1109,7 +1122,7 @@ a:hover{color:inherit}
        <caption>採用とWeb顧問の比較</caption>
        <thead><tr><th scope="col">比較項目</th><th scope="col">Web担当者を採用</th><th scope="col">YNOT ! KOBEのWeb顧問</th></tr></thead>
        <tbody>
-        <tr><th scope="row">費用</th><td data-label="Web担当者を採用">給与のほかに採用活動や備品などの費用がかかります。</td><td data-label="YNOT ! KOBEのWeb顧問">月額15万円・30万円・50万円〜（税別）が目安です。契約範囲内の制作費も含みます。</td></tr>
+        <tr><th scope="row">費用</th><td data-label="Web担当者を採用">給与のほかに採用活動や備品などの費用がかかります。</td><td data-label="YNOT ! KOBEのWeb顧問">相談内容に応じて月額費用をご提案します。支援例は月額15万円・30万円・50万円〜（税別）です。契約範囲内の制作・修正費も含みます。</td></tr>
         <tr><th scope="row">開始までの流れ</th><td data-label="Web担当者を採用">採用活動を行い、入社時期や担当業務を調整します。</td><td data-label="YNOT ! KOBEのWeb顧問">依頼内容を伺い、支援の範囲と開始時期を相談して決めます。</td></tr>
         <tr><th scope="row">任せられること</th><td data-label="Web担当者を採用">採用する人の専門分野や経験により異なります。</td><td data-label="YNOT ! KOBEのWeb顧問">代表が課題の整理から企画・制作・公開後の改善まで一貫して担当します。</td></tr>
         <tr><th scope="row">事業への理解</th><td data-label="Web担当者を採用">日々の業務を通じて事業への理解を深めます。</td><td data-label="YNOT ! KOBEのWeb顧問">打ち合わせを通じて事業を理解し、Webの知識や経験を生かして提案します。</td></tr>
@@ -1234,7 +1247,7 @@ a:hover{color:inherit}
     function mark(i, announce) {
       root.className = root.className.replace(/\bcur-\d+\b/, 'cur-' + i);
       [].forEach.call(root.querySelectorAll('[data-on]'), function (el) {
-        if (+el.getAttribute('data-on') === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
+        if (el.getAttribute('data-on').split(' ').indexOf(String(i)) !== -1) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
       });
       [].forEach.call(root.querySelectorAll('.dots [data-step]'), function (el) {
         var s = +el.getAttribute('data-step');
