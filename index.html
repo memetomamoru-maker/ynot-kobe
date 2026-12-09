@@ -982,7 +982,9 @@ a:hover{color:inherit}
 .site .faq-q,.answer-letter{font:700 21px/1.35 Arial,sans-serif;padding:0;text-align:center;color:var(--bl)}
 .site .answer-letter{color:var(--dg)}
 .site .faq-answer{border-top:1px solid #dce5dc;padding:24px var(--pad) 30px;display:grid;grid-template-columns:var(--initial) minmax(0,1fr);gap:var(--gap);color:#303a37;line-height:1.95}
-.answer-copy{max-width:40em;padding-right:8px}
+.answer-copy{min-width:0;padding-right:36px}
+.answer-copy>p{max-width:46em;text-wrap:pretty}
+@media(max-width:1199px){.answer-copy{padding-right:0}}
 .site .answer-lead{font-size:16px;line-height:1.8;font-weight:600;color:#1e392c}
 .site .faq-answer p+p,.site .faq-answer .faq-compare+p{margin-top:14px;font-size:15px}
 .site .faq-compare{display:table;width:100%;border-collapse:collapse;margin:24px 0;font-size:14px;line-height:1.7}
