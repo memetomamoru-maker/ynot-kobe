@@ -122,7 +122,7 @@ a:hover{color:inherit}
 .mean{font-size:14px;font-weight:500;text-align:center}
 .mean span{display:inline-block}
 .site .hint{display:none;align-items:center;gap:10px;min-height:44px;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--ink)}
-.hint .ln2{display:block;width:1px;height:28px;background:currentColor}
+.hint .ln2,.mobile-scroll-cue .ln2{display:block;width:1px;height:28px;background:currentColor}
 
 /* service */
 .asks{display:flex;flex-direction:column;gap:6px;margin-top:4px;padding-top:14px;border-top:1px solid rgba(255,255,255,.45);width:100%}
@@ -290,14 +290,14 @@ a:hover{color:inherit}
 @keyframes hint{0%{transform:scaleY(0);transform-origin:50% 0}50%{transform:scaleY(1);transform-origin:50% 0}51%{transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
 
 @media (prefers-reduced-motion: no-preference){
-  .mode-paged.dir-down .is-cur .side{animation:in-up .74s var(--ease) both}
-  .mode-paged.dir-down .is-cur .panel{animation:in-up .74s var(--ease) .07s both}
-  .mode-paged.dir-down .is-prev .side{animation:out-up .74s var(--ease) both}
-  .mode-paged.dir-down .is-prev .panel{animation:out-up .74s var(--ease) .07s both}
-  .mode-paged.dir-up .is-cur .side{animation:in-down .74s var(--ease) both}
-  .mode-paged.dir-up .is-cur .panel{animation:in-down .74s var(--ease) .07s both}
-  .mode-paged.dir-up .is-prev .side{animation:out-down .74s var(--ease) both}
-  .mode-paged.dir-up .is-prev .panel{animation:out-down .74s var(--ease) .07s both}
+  .mode-paged.dir-down .is-cur .side{animation:in-up .46s cubic-bezier(.38,0,.18,1) both}
+  .mode-paged.dir-down .is-cur .panel{animation:in-up .46s cubic-bezier(.38,0,.18,1) .035s both}
+  .mode-paged.dir-down .is-prev .side{animation:out-up .46s cubic-bezier(.38,0,.18,1) both}
+  .mode-paged.dir-down .is-prev .panel{animation:out-up .46s cubic-bezier(.38,0,.18,1) .035s both}
+  .mode-paged.dir-up .is-cur .side{animation:in-down .46s cubic-bezier(.38,0,.18,1) both}
+  .mode-paged.dir-up .is-cur .panel{animation:in-down .46s cubic-bezier(.38,0,.18,1) .035s both}
+  .mode-paged.dir-up .is-prev .side{animation:out-down .46s cubic-bezier(.38,0,.18,1) both}
+  .mode-paged.dir-up .is-prev .panel{animation:out-down .46s cubic-bezier(.38,0,.18,1) .035s both}
   .mode-paged .is-cur .txt > *{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:.3s}
   .mode-paged .is-cur .txt > *:nth-child(2){animation-delay:.35s}
   .mode-paged .is-cur .txt > *:nth-child(3){animation-delay:.4s}
@@ -307,7 +307,7 @@ a:hover{color:inherit}
   .mode-paged .is-cur .side > *:nth-child(3){animation-delay:.46s}
   .mode-paged .is-cur .kv .lb{animation:corner-in .4s cubic-bezier(.55,0,1,.55) 1.6s both}
   .mode-paged .is-cur .kv svg{animation:knock .22s ease-out 2s both}
-  .hint .ln2{animation:hint 2.2s ease-in-out infinite}
+  .hint .ln2,.mobile-scroll-cue .ln2{animation:hint 2.2s ease-in-out infinite}
 }
 @media (prefers-reduced-motion: reduce){
   .mode-paged .is-cur .panel,.mode-paged .is-cur .side{animation:fade .2s both}
@@ -519,11 +519,11 @@ a:hover{color:inherit}
 }
 
 
-/* Keep all four strength headings on two intentional lines. */
+/* Size headings to the available column and keep phrases together on narrow screens. */
 .strong li{container-type:inline-size;min-width:0}
-.strong h3{font-size:clamp(20px,1.7vw,30px);line-height:1.5;letter-spacing:0;min-height:3em}
-.strong h3>span{display:block;white-space:nowrap}
-@supports(font-size:1cqi){.strong h3{font-size:clamp(20px,8.5cqi,30px)}}
+.strong h3{font-size:20px;line-height:1.5;letter-spacing:0;min-height:0}
+.strong h3>span{display:inline-block}
+@supports(font-size:1cqi){.strong h3{font-size:clamp(18px,6.95cqi,26px)}}
 
 
 /* Profile: portrait and name share a row; prose gets the full width. */
@@ -918,6 +918,61 @@ a:hover{color:inherit}
 }
 .detail-fine span{display:block;margin-top:10px}
 
+/* Let the story begin within the first view of the dialog. */
+.founding-photo{width:min(100%,380px);margin:0 auto}
+.founding-photo svg{width:100%;height:auto}
+@media(max-width:599px){.founding-photo{width:min(78%,250px)}}
+@media(max-width:899px){
+ .site .mobile-scroll-cue{font-size:12px;letter-spacing:.18em;color:var(--ink);gap:8px;padding:4px 14px;bottom:max(12px,var(--sb))}
+}
+@media(max-height:530px) and (max-width:899px){
+ .site .mobile-scroll-cue{position:static;transform:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .mode-paged:is(.dir-down,.dir-up) .is-cur .txt>*{animation-duration:.32s;animation-delay:.13s}
+ .mode-paged:is(.dir-down,.dir-up) .is-cur .side>*{animation-duration:.32s;animation-delay:.15s}
+ .mode-paged:is(.dir-down,.dir-up) .is-prev .txt>*,
+ .mode-paged:is(.dir-down,.dir-up) .is-prev .side>*{animation-duration:.16s}
+}
+.site .pricing-lead{font-weight:500;line-height:1.95}
+.site .pricing-caption{margin:0 0 15px;gap:0;font-size:17px}
+.site .pricing-caption span{color:#49554c;font-size:14px}
+.site .tiers{display:flex;flex-direction:column;gap:0;border-bottom:1px solid #ccd6cc}
+.site .tiers .tier{display:grid;grid-template-columns:clamp(130px,11vw,175px) minmax(0,1fr) auto;align-items:center;gap:16px;padding:28px 0;border-top:1px solid #ccd6cc}
+.site .tiers .amt{grid-area:auto;align-self:center;flex-wrap:nowrap;gap:3px;white-space:nowrap}
+.site .tiers .amt .n{font-size:clamp(38px,3.6vw,56px)}
+.site .tiers h3{grid-area:auto;min-height:0;font-size:clamp(16px,1.35vw,21px);line-height:1.6}
+.site .tiers .tg{grid-area:auto;justify-self:end;width:auto;margin:0;white-space:nowrap}
+@media(min-width:900px) and (max-width:1199px){
+ .site .tiers .tier{grid-template-columns:122px 1fr;gap:12px 18px;padding:20px 0}
+ .site .tiers .amt{grid-row:1/3}
+ .site .tiers .tg{justify-self:start}
+}
+@media(max-width:899px){
+ .site .pricing-examples{max-width:680px}
+ .site .tiers .tier{grid-template-columns:118px minmax(0,1fr) auto}
+ .site .pricing-caption{margin-bottom:12px}
+}
+@media(max-width:600px){
+ .site .tiers .tier{grid-template-columns:1fr auto;gap:10px 8px;padding:22px 0}
+ .site .tiers h3{grid-row:1;grid-column:1/-1;font-size:18px}
+ .site .tiers .tg{padding:9px 14px;gap:6px}
+}
+@media(max-width:359px){
+ .site .tiers .amt .n{font-size:32px}
+ .site .tiers .tg{font-size:13px;padding-inline:10px}
+}
+@media(min-width:900px) and (max-width:1149px){
+ .site .strong{grid-template-columns:1fr;gap:24px}
+ .site .strong li{padding:0}
+ .site .strong h3{font-size:21px}
+ .site .strong p{margin-top:7px}
+}
+@media(max-width:899px){
+ .site .mobile-scroll-cue{flex-direction:row;gap:10px}
+ .site .mobile-scroll-cue .en{letter-spacing:.18em}
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -981,7 +1036,7 @@ a:hover{color:inherit}
     <div class="hero-signature">
 <div class="kv"><svg viewBox="0 30 144 144" aria-hidden="true" focusable="false"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M80 30H144V90H126V48H80Z"></path></svg><p class="brand-statement" lang="en"><span class="mv-line">Your Needs,</span><span class="mv-line">Our Thinking,</span><span class="mv-line">from KOBE</span></p></div>
 <div class="hero-wordmark" role="img" aria-label="YNOT ! KOBE"><svg viewBox="0 0 684 60" aria-hidden="true" focusable="false"><path class="la" fill-rule="evenodd" transform="translate(0 0)" d="M0 0H23L38 18 53 0H76L47 36V60H29V36Z"></path><path class="la" fill-rule="evenodd" transform="translate(84 0)" d="M0 60V0H18L52 33V0H70V60H52L18 27V60Z"></path><path class="la" fill-rule="evenodd" transform="translate(162 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(246 0)" d="M0 0H70V16H45V60H25V16H0Z"></path><path class="lb" fill-rule="evenodd" transform="translate(336 0)" d="M0 0H18V36H0ZM0 44H18V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(374 0)" d="M0 0H18V23L45 0H71L37 29 73 60H46L18 36V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(454 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(538 0)" d="M0 0H50Q71 0 71 16Q71 25 63 29Q73 33 73 44Q73 60 51 60H0ZM18 14V23H47Q53 23 53 18.5Q53 14 47 14ZM18 37V46H48Q55 46 55 41.5Q55 37 48 37Z"></path><path class="la" fill-rule="evenodd" transform="translate(618 0)" d="M0 0H66V15H18V23H60V37H18V45H66V60H0Z"></path></svg></div><p class="hero-tagline"><span>あなたの課題に私たちの考える力を。</span><span>神戸から。</span></p></div>
-    <a class="mobile-scroll-cue" href="#hero-details"><span>下へスクロール</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3v16m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="mobile-scroll-cue" href="#hero-details" aria-label="下へスクロール"><span class="en" aria-hidden="true">SCROLL</span><span class="ln2" aria-hidden="true"></span></a>
     <button class="hint" type="button" data-step="1" aria-label="次の場面へ"><span class="en" aria-hidden="true">SCROLL</span><span class="ln2" aria-hidden="true"></span></button>
   </div>
   <div class="panel" id="hero-details"><div class="txt">
@@ -1012,9 +1067,9 @@ a:hover{color:inherit}
 <section class="scene s2" id="strengths" data-name="進め方と強み" aria-labelledby="t2">
   <div class="side">
     <ul class="strong">
-      <li><h3><span>サイトも紹介文も</span><span>まとめて制作</span></h3><p>WebサイトやLP（ランディングページ）の制作から、サービス紹介文の執筆・編集まで対応します。</p></li>
-      <li><h3><span>必要な制作も</span><span>顧問料の中に</span></h3><p>契約範囲内の制作・修正は月額顧問料に含まれます。予算に合わせて内容と制作量を決めます。</p></li>
-      <li><h3><span>公開後の運用も</span><span>継続して支援</span></h3><p>公開後もサイトを更新し、反応を確かめながら改善を続けます。</p></li>
+      <li><h3><span>サイトと紹介文を</span><span>まとめて制作</span></h3><p>WebサイトやLP（ランディングページ）の制作から、サービス紹介文の執筆・編集まで対応します。</p></li>
+      <li><h3><span>制作費も</span><span>顧問料に含みます</span></h3><p>契約範囲内の制作・修正は月額顧問料に含まれます。予算に合わせて内容と制作量を決めます。</p></li>
+      <li><h3><span>公開後の改善も</span><span>継続して支援</span></h3><p>公開後もサイトを更新し、反応を確かめながら改善を続けます。</p></li>
       <li><h3><span>事業の目標から</span><span>Webを設計</span></h3><p>事業の目標と現状を伺い、Webで取り組む課題と優先順位を一緒に整理します。</p></li>
     </ul>
   </div>
@@ -1032,63 +1087,48 @@ a:hover{color:inherit}
 <!-- 4 料金の目安 -->
 <section class="scene s3" id="pricing" data-name="料金の目安" aria-labelledby="t3">
   <div class="panel"><div class="txt">
-    <h2 id="t3" class="h-sm" tabindex="-1">Web顧問の料金と<br>支援内容の目安。</h2>
-    <p class="note-a pricing-lead">事業の課題やご予算を伺い、支援内容と月額費用を一社ごとにご提案します。</p>
+    <h2 id="t3" class="h-sm" tabindex="-1">Web顧問の料金</h2>
+    <p class="note-a pricing-lead">ご相談の内容とご予算に合わせて、支援内容と顧問料を一社ごとにご提案します。</p>
     <div class="pricing-terms">
-      <p>顧問料には契約範囲内の制作・修正費を含みます。</p>
-      <p>初回契約は3か月から。広告費や有料ツール代などの実費は別途かかります。</p>
-      <p>ご依頼の内容や時期によってはお受けできない場合があります。</p>
+      <p>初回契約は3か月から。契約範囲内の制作費を含みます。</p>
+      <p>広告費や有料ツール代などの実費は別途かかります。</p>
+
     </div>
   </div></div>
   <div class="side">
     <div class="pricing-examples">
-      <p class="pricing-caption" id="pricing-examples">支援内容の例 <span>月額・税別</span></p>
+      <p class="pricing-caption" id="pricing-examples">月額の目安<span>（税別）</span></p>
       <div class="tiers" role="group" aria-labelledby="pricing-examples">
         <div class="tier t-a">
-          <p class="amt"><span class="u">月額</span><span class="n en">15</span><span class="u">万円</span></p>
-          <h3><span class="price-phrase">いまあるサイトを</span><span class="price-phrase">整える。</span></h3>
-          <ul>
-            <li><span class="price-phrase">課題の整理と</span><span class="price-phrase">優先順位づけ</span></li>
-            <li><span class="price-phrase">既存ページ・</span><span class="price-phrase">紹介文の修正</span></li>
-            <li>更新や情報発信の相談</li>
-          </ul>
-          <button class="tg" type="button" data-tier="0" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-0"><span class="tg-o">支援例を詳しく見る</span><span class="tg-x">閉じる</span></button>
+          <p class="amt"><span class="n en">15</span><span class="u">万円</span></p>
+          <h3>既存サイトの改善</h3>
+          <button class="tg" type="button" data-tier="0" aria-label="支援例を見る（既存サイトの改善）" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-0"><span class="tg-o">支援例を見る</span><span class="tg-x">閉じる</span></button>
         </div>
         <div class="tier-more" id="tier-more-0">
 <p class="detail-lead">いまあるサイトを整える。</p><section class="sample"><h3>例えば、こんなご相談</h3><p>「技術には自信があるのに、サイトを見た方から、何を頼める会社なのかよく聞かれるんです」</p></section><section class="work"><h3>一緒に進めること</h3><ol><li><h4>伝わりにくい箇所を探す</h4><p>お客さまからよく受ける質問を伺い、今のサイトで答えを見つけられるか確認します。</p></li>
 <li><h4>既存ページを直す</h4><p>対応できる仕事や得意な技術が伝わるように、紹介文や見出しを書き直します。お問い合わせまでの流れも整えます。</p></li>
 <li><h4>次の更新を相談する</h4><p>修正後に寄せられた質問を振り返り、次に追加する情報を決めます。</p></li>
-</ol></section><p class="detail-fine">金額は税別の一例です。ご相談をもとに支援範囲と月額費用を決めます。<span>初回契約は3か月から。契約範囲内の制作・修正費を含み、広告費や有料ツールなどの実費は別途かかります。範囲を超える制作は事前にご相談します。</span></p></div>
+</ol></section><p class="detail-fine">金額は税別の一例です。ご相談をもとに支援範囲と月額費用を決めます。<span>初回契約は3か月から。契約範囲内の制作・修正費を含み、広告費や有料ツールなどの実費は別途かかります。範囲を超える制作は事前にご相談します。</span><span>ご依頼の内容や時期によってはお受けできない場合があります。</span></p></div>
         <div class="tier t-b">
-          <p class="amt"><span class="u">月額</span><span class="n en">30</span><span class="u">万円</span></p>
-          <h3><span class="price-phrase">必要なページを</span><span class="price-phrase">新しくつくる。</span></h3>
-          <ul>
-            <li>サイト・LPの新規制作</li>
-            <li>紹介文などの情報発信</li>
-            <li>公開後の振り返りと改善</li>
-          </ul>
-          <button class="tg" type="button" data-tier="1" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-1"><span class="tg-o">支援例を詳しく見る</span><span class="tg-x">閉じる</span></button>
+          <p class="amt"><span class="n en">30</span><span class="u">万円</span></p>
+          <h3>サイトの新規制作</h3>
+          <button class="tg" type="button" data-tier="1" aria-label="支援例を見る（サイトの新規制作）" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-1"><span class="tg-o">支援例を見る</span><span class="tg-x">閉じる</span></button>
         </div>
         <div class="tier-more" id="tier-more-1">
 <p class="detail-lead">必要なページを新しくつくる。</p><section class="sample"><h3>例えば、こんなご相談</h3><p>「新しいサービスを始めます。営業先で紹介できるページを、何から準備したらいいでしょうか」</p></section><section class="work"><h3>一緒に進めること</h3><ol><li><h4>伝える相手と内容を決める</h4><p>どんな方に使ってほしいかを伺い、サービスの特徴や利用する場面を整理します。</p></li>
 <li><h4>企画から公開まで担当する</h4><p>ページの構成を考え、紹介文の執筆、デザイン、実装を進めます。目的に合わせてサイトや専用の紹介ページをつくります。</p></li>
 <li><h4>公開後の反応を確かめる</h4><p>閲覧状況や営業先での反応をもとに、説明の順番やお問い合わせへの案内を見直します。</p></li>
-</ol></section><p class="detail-fine">金額は税別の一例です。ご相談をもとに支援範囲と月額費用を決めます。<span>初回契約は3か月から。契約範囲内の制作・修正費を含み、広告費や有料ツールなどの実費は別途かかります。範囲を超える制作は事前にご相談します。</span></p></div>
+</ol></section><p class="detail-fine">金額は税別の一例です。ご相談をもとに支援範囲と月額費用を決めます。<span>初回契約は3か月から。契約範囲内の制作・修正費を含み、広告費や有料ツールなどの実費は別途かかります。範囲を超える制作は事前にご相談します。</span><span>ご依頼の内容や時期によってはお受けできない場合があります。</span></p></div>
         <div class="tier t-c">
-          <p class="amt"><span class="u">月額</span><span class="n en">50</span><span class="u">万円〜</span></p>
-          <h3><span class="price-phrase">複数の施策を</span><span class="price-phrase">まとめて進める。</span></h3>
-          <ul>
-            <li>事業を踏まえたWeb戦略</li>
-            <li><span class="price-phrase">制作・集客施策の</span><span class="price-phrase">計画と推進</span></li>
-            <li>マーケティング・AI活用</li>
-          </ul>
-          <button class="tg" type="button" data-tier="2" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-2"><span class="tg-o">支援例を詳しく見る</span><span class="tg-x">閉じる</span></button>
+          <p class="amt"><span class="n en">50</span><span class="u">万円〜</span></p>
+          <h3>制作から集客まで</h3>
+          <button class="tg" type="button" data-tier="2" aria-label="支援例を見る（制作から集客まで）" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog" data-detail-source="tier-more-2"><span class="tg-o">支援例を見る</span><span class="tg-x">閉じる</span></button>
         </div>
         <div class="tier-more" id="tier-more-2">
 <p class="detail-lead">複数の施策をまとめて進める。</p><section class="sample"><h3>例えば、こんなご相談</h3><p>「サイトも広告も情報発信も続けています。次はどこに時間と予算をかけるべきでしょうか」</p></section><section class="work"><h3>一緒に進めること</h3><ol><li><h4>事業の目標から優先順位を決める</h4><p>どんな問い合わせを増やしたいかを伺い、集客から商談までの流れを確認します。</p></li>
 <li><h4>制作と集客を一緒に進める</h4><p>サイトの改善と情報発信を組み合わせて進めます。必要に応じて広告の活用や、記事作成などの業務にAIを取り入れる方法も検討します。</p></li>
 <li><h4>結果を見て計画を見直す</h4><p>問い合わせの件数や内容を振り返り、次に力を入れる施策と予算の配分を相談します。</p></li>
-</ol></section><p class="detail-fine">金額は税別の一例です。ご相談をもとに支援範囲と月額費用を決めます。<span>初回契約は3か月から。契約範囲内の制作・修正費を含み、広告費や有料ツールなどの実費は別途かかります。範囲を超える制作は事前にご相談します。</span></p></div>
+</ol></section><p class="detail-fine">金額は税別の一例です。ご相談をもとに支援範囲と月額費用を決めます。<span>初回契約は3か月から。契約範囲内の制作・修正費を含み、広告費や有料ツールなどの実費は別途かかります。範囲を超える制作は事前にご相談します。</span><span>ご依頼の内容や時期によってはお受けできない場合があります。</span></p></div>
       </div>
     </div>
   </div>
@@ -2028,21 +2068,31 @@ a:hover{color:inherit}
     var n = scenes.length, cur = 0, lock = false, timer = null, mode = null, pending = null;
     var ids = scenes.map(function (s) { return s.id; });
     var names = scenes.map(function (s) { return s.getAttribute('data-name') || ''; });
-    var wheelState = { time: -Infinity, sign: 0, total: 0, fired: false };
+    root.querySelector('.mobile-scroll-cue').addEventListener('click', function (e) {
+      e.preventDefault();
+      var target = doc.getElementById('hero-details');
+      target.scrollIntoView({behavior: mq.matches ? 'auto' : 'smooth', block: 'start'});
+      target.querySelector('h1').focus({preventScroll:true});
+    });
+    var wheelState = { time: -Infinity, sign: 0, total: 0, fired: false, last: 0 };
     // One transition per gesture; accumulate small deltas and suppress its momentum.
     function wheelStep(delta, units, now, pageSize) {
       var dy = delta * (units === 1 ? 16 : units === 2 ? pageSize : 1);
       var amount = Math.abs(dy), sign = dy > 0 ? 1 : -1;
       if (!amount || !isFinite(amount)) return 0;
-      var idle = now - wheelState.time > 220;
+      var idle = now - wheelState.time > 125;
+      // A fresh swipe can start before the tail of the previous swipe stops.
+      var renewed = !lock && wheelState.fired && amount >= 6 &&
+                    amount > wheelState.last * 1.8 && wheelState.last <= 5;
+      wheelState.last = amount;
       var reversed = sign !== wheelState.sign;
-      if (idle || reversed) {
+      if (idle || reversed || renewed) {
         wheelState.total = 0; wheelState.fired = false;
       }
       wheelState.time = now; wheelState.sign = sign;
       if (wheelState.fired) return 0;
       wheelState.total += amount;
-      if (wheelState.total < 36) return 0;
+      if (wheelState.total < 21) return 0;
       wheelState.fired = true;
       return sign;
     }
@@ -2138,7 +2188,7 @@ a:hover{color:inherit}
       timer = setTimeout(function () {
         scenes[prev].classList.remove('is-prev'); lock = false;
         if (pending) { var p = pending; pending = null; go(p[0], p[1]); }
-      }, mq.matches ? 240 : 860);
+      }, mq.matches ? 180 : 510);
     }
     function extent(box) {
       if (box && box.classList.contains("faq-board")) return true;
