@@ -2074,26 +2074,28 @@ a:hover{color:inherit}
       target.scrollIntoView({behavior: mq.matches ? 'auto' : 'smooth', block: 'start'});
       target.querySelector('h1').focus({preventScroll:true});
     });
-    var wheelState = { time: -Infinity, sign: 0, total: 0, fired: false, last: 0 };
-    // One transition per gesture; accumulate small deltas and suppress its momentum.
+    // Keep the gesture latched through momentum, independently of animation speed.
+    var wheelState = { time: -Infinity, sign: 0, total: 0 };
     function wheelStep(delta, units, now, pageSize) {
       var dy = delta * (units === 1 ? 16 : units === 2 ? pageSize : 1);
-      var amount = Math.abs(dy), sign = dy > 0 ? 1 : -1;
-      if (!amount || !isFinite(amount)) return 0;
-      var idle = now - wheelState.time > 125;
-      // A fresh swipe can start before the tail of the previous swipe stops.
-      var renewed = !lock && wheelState.fired && amount >= 6 &&
-                    amount > wheelState.last * 1.8 && wheelState.last <= 5;
-      wheelState.last = amount;
-      var reversed = sign !== wheelState.sign;
-      if (idle || reversed || renewed) {
-        wheelState.total = 0; wheelState.fired = false;
+      if (!dy || !isFinite(dy)) return 0;
+      var sign = dy > 0 ? 1 : -1;
+      if (now - wheelState.time >= 220) {
+        wheelState.sign = 0;
+        wheelState.total = 0;
       }
-      wheelState.time = now; wheelState.sign = sign;
-      if (wheelState.fired) return 0;
-      wheelState.total += amount;
-      if (wheelState.total < 21) return 0;
-      wheelState.fired = true;
+      wheelState.time = now;
+      // Ignore trailing deltas even when they briefly grow or change sign.
+      // A deliberate reversal can still move back without waiting for silence.
+      if (lock || sign === wheelState.sign) {
+        wheelState.total = 0;
+        return 0;
+      }
+      if (wheelState.total * sign < 0) wheelState.total = 0;
+      wheelState.total += dy;
+      if (Math.abs(wheelState.total) < 32) return 0;
+      wheelState.sign = sign;
+      wheelState.total = 0;
       return sign;
     }
     var mq = win.matchMedia ? win.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
@@ -2255,7 +2257,6 @@ a:hover{color:inherit}
       if (e.cancelable) e.preventDefault();
       var step = wheelStep(e.deltaY, e.deltaMode, Date.now(), win.innerHeight);
       // Never queue wheel events: momentum must not advance another scene later.
-      if (lock) { wheelState.total = 0; wheelState.fired = true; return; }
       if (step) go(cur + step);
     }, { passive: false });
     var d = null, stage = root.querySelector('.stage');
