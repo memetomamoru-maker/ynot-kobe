@@ -1130,6 +1130,136 @@ a:hover{color:inherit}
  .advisor-career,.advisor-more{grid-column:1/-1}
  .work-overview .work-pricing{margin-top:10px}
 }
+/* On narrow screens the two desktop panes read as one section. */
+@media(max-width:899px){
+ .site{--mobile-gutter:clamp(20px,6.15vw,36px);--section-space:48px;--pane-space:44px;--reading:var(--ink);--rule:#cbd7d0;--title:clamp(24px,6.9vw,32px)}
+ .site .scene p{line-break:strict;text-wrap:pretty}
+ .site .scene:is(.s1,.s3,.s4,.s5){--slant:0px}
+ .site .scene:is(.s1,.s3,.s4) .panel{clip-path:none}
+ .site .scene:is(.s1,.s3,.s4) .txt{--edge:0px}
+ .site:not(.mode-paged) .scene:is(.s1,.s3,.s4):not(.s0):not(.s6):not(.s7)>.side{padding-top:24px}
+ .site .scene:is(.s2,.s3,.s4,.s5,.s7) h2{font-size:var(--title);line-height:1.52;letter-spacing:.015em;color:var(--bl)}
+ .site .scene.s1{--pc:var(--pg);--pt:var(--ink);--start:32px}
+ .site .h-choice{gap:6px}
+ .site .h-choice .pre{font-size:15px;font-weight:500;color:#355a43}
+ .site .h-choice .pre br{display:none}
+ .site .h-choice .main{font-size:clamp(24px,7.1vw,34px);color:var(--bl);line-height:1.5}
+ .site .say .say-a{font-size:17px;font-weight:600;line-height:1.85}
+ .site .say .say-b,.site .scene:not(.s0) .lead,.site .pricing-lead,.site .founding-entry>p,.site .prof .intro{font-size:16px;line-height:1.9}
+ .site .next-flow,.site .work-pricing,.site .advisor-more,.site .prof-act .tl,.site .faq-scroll-footer a{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:600}
+ .site .advisor-bio{padding-bottom:14px}
+ .site .advisor-more{margin:0}
+ .site .scene.s2 .txt{gap:28px}
+ .site .work-overview h3{font-size:clamp(18px,5.45vw,26px)}
+ .site .scene.s3{--pc:var(--ow);--pt:var(--ink)}
+ .site .scene.s3 .panel,.site .scene.s3 .txt{display:contents}
+ .site .scene.s3{display:flex;flex-direction:column;background:var(--ow);color:var(--ink);padding-block:var(--section-space)}
+ .site .s3 :is(#t3,.pricing-lead,.pricing-terms){padding-inline:max(var(--mobile-gutter),var(--sl)) max(var(--mobile-gutter),var(--sr))}
+ .site .s3 .pricing-lead{margin-top:16px;font-weight:400}
+ .site:not(.mode-paged) .scene.s3:not(.s0):not(.s6):not(.s7)>.side{padding-block:26px 0}
+ .site .s3 .pricing-terms{order:3;border:0;padding-top:18px;gap:4px;color:#45534b;line-height:1.8}
+ .site .pricing-caption{font-size:14px;margin-bottom:10px}
+ .site .tiers .tier{position:relative;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:6px 10px;padding:22px 0;align-items:center}
+ .site .tiers .tier h3{grid-column:1;grid-row:1;font-size:clamp(15px,4.15vw,18px);line-height:1.55}
+ .site .tiers .tier .amt{grid-column:1;grid-row:2;gap:5px}
+ .site .tiers .amt .n{font-size:34px}
+ .site .tiers .tier .tg{position:static;grid-column:2;grid-row:1/3;align-self:center;padding:0 12px;min-height:44px;font-size:13px;gap:6px}
+ .site .tiers .tier .tg::before{content:'';position:absolute;inset:0}
+ .site .tiers .tier:focus-within{outline:2px solid var(--bl);outline-offset:3px}
+ .site .scene.s4{--sc:var(--pg);--st-c:var(--ink)}
+ .site .s4 .founding-entry{gap:20px}
+ .site .scene.s4 .prof{padding-top:28px;border-top:1px solid var(--rule);gap:18px;grid-template-columns:76px minmax(0,1fr);color:var(--ink)}
+ .site .prof .face{width:76px;height:76px;border-radius:12px}
+ .site .prof .who .nm{color:var(--bl);font-size:23px}
+ .site .prof .who .role,.site .prof .who .nm span{color:#47594a}
+ .site .prof .hl{gap:8px;list-style:none;padding:0}
+ .site .prof .hl li{padding-left:16px;position:relative}
+ .site .prof .hl li::before{content:'';position:absolute;left:0;top:.72em;width:5px;height:5px;background:#40814a;border-radius:50%}
+ .site .prof-act{gap:8px 18px}
+ .site .prof-act .btn-white{background:transparent;border:1px solid var(--bl);color:var(--bl)}
+ .site .prof-act .tl{color:var(--bl);border:0;text-decoration:underline;text-underline-offset:5px;font-size:14px}
+ .site .scene.s6,.site .scene.s6 .panel{background:var(--ow)}
+ .site .mvv-sheet{border-radius:0;background:none}
+ .site .mvv-top{padding:0;gap:32px}
+ .site .mvv-vision,.site .mvv-board .mvv-values{border-top:1px solid var(--rule);padding:30px 0 0;background:transparent}
+ .site .mvv-board .mvv-values{margin-top:32px}
+ .site .mvv-label{gap:10px;color:var(--dg)}
+ .site .mvv-label .en{font-size:15px;letter-spacing:.11em}
+ .site .mvv-label>span:last-child{font-size:13px;color:#46594c}
+ .site .mvv-board .mvv-mission h2,.site .mvv-board .mvv-vision h3{font-size:clamp(20px,5.6vw,26px);line-height:1.62}
+ .site .mvv-board .mvv-description,.site .mvv-board .mvv-values li p{font-size:15px;line-height:1.9;max-width:none}
+ .site .mvv-board .mvv-values li{grid-template-columns:24px 1fr;grid-template-rows:auto auto;gap:7px 10px}
+ .site .mvv-board .mvv-values .mvv-number{grid-area:1/1;padding-top:5px;font-size:15px}
+ .site .mvv-board .mvv-values h3{grid-area:1/2;font-size:18px}
+ .site .mvv-board .mvv-values li p{grid-area:2/2}
+ .site .faq-intro .faq-eyebrow{display:none}
+ .site .faq-list{gap:0;border-top:1px solid var(--rule)}
+ .site .faq-list .faq-item,.site .faq-list .faq-item[open]{background:none;border:0;border-bottom:1px solid var(--rule);border-radius:0}
+ .site .faq-list .faq-item summary,.site .faq-list .faq-item[open] summary{background:none;grid-template-columns:20px minmax(0,1fr) 20px;gap:12px;padding:20px 0;align-items:baseline;font-size:16px;line-height:1.65}
+ .site .faq-item summary::after{font-size:21px;line-height:1;color:var(--bl)}
+ .site .faq-list .faq-answer{background:var(--ow);border:0;border-radius:6px;margin:0 0 18px}
+ .site .faq-scroll-footer{margin-top:18px}
+ .site .scene.s5{display:flex;flex-direction:column;color:var(--ink);background:var(--ow);padding-top:var(--section-space)}
+ .site .scene.s5 .panel,.site .scene.s5 .txt{display:contents}
+ .site .s5 #t5,.site .s5 .lead{padding-inline:max(var(--mobile-gutter),var(--sl)) max(var(--mobile-gutter),var(--sr))}
+ .site .s5 #t5{order:-2}
+ .site .s5 .lead{order:-1;margin-top:16px}
+ .site:not(.mode-paged) .scene.s5:not(.s0):not(.s6):not(.s7)>.side{padding-block:26px var(--section-space)}
+ .site .scene.s5 .txt .company-block{order:3;background:var(--bl);color:white;margin:0;padding:36px max(var(--mobile-gutter),var(--sr)) calc(32px + var(--sb)) max(var(--mobile-gutter),var(--sl))!important}
+ .site .company-block .co>div{grid-template-columns:86px 1fr;gap:12px;padding-block:15px}
+ .site .company-block .company-brand{font-size:22px}
+ .site .cf :is(input,select,textarea){border:1px solid #85988b;border-radius:6px;background-color:white}
+ .site .cf [aria-invalid=true]{border:2px solid #b3261e}
+ .site .cf .opt,.site .cf .req{background:transparent;border:0;padding:0;color:#526458;font-size:12px}
+ .site .cf .req{color:#1f4788}
+ .site .cf button[type=submit]{width:100%;min-height:52px}
+ .site .cf :is(.purpose,.mail-note){font-size:13px;line-height:1.8}
+ .site .mi .en{font-size:0}
+ .site .mi .en::after{content:'→';font-size:18px;color:var(--bl)}
+ .site .mi{font-size:17px}
+ .detail-dialog .detail-close{min-height:44px}
+ .detail-dialog .detail-head{padding-block:9px}
+ .detail-dialog .detail-body{padding-block:24px 32px}
+ .detail-dialog .detail-body p{line-break:strict;text-wrap:pretty}
+}
+@media(max-width:359px){
+ .site .tiers .tier .tg{padding-inline:9px;gap:4px}
+ .site .tiers .tier h3{font-size:14px}
+}
+@media(max-width:899px){
+ .site .s0{background:var(--pg)}
+ .site .s5 .lead{color:var(--ink)}
+ .site .scene.s5 .txt .company-block{background:var(--bl)!important}
+ .site .prof .hl li::before{margin-top:0}
+ .site .mnav .mi{font-size:17px}
+ .site .mnav .mi .en::after{font-size:21px;font-weight:400}
+ .site .faq-list .faq-answer{padding:20px 16px 24px}
+ .site .faq-list .faq-answer .answer-letter{left:16px}
+ .site .faq-list .faq-item summary{scroll-margin-top:10px}
+ .site .faq-list .faq-item summary:focus-visible{outline-offset:-3px}
+ .site .faq-scroll-footer a{margin:0}
+ .site .s4 .prof-act .tl{padding-block:8px}
+ .site .s4 .prof-act .btn-white{margin-right:20%}
+ .site .s3 .pricing-terms{font-size:14px}
+ .site .tiers .tier .tg::before{z-index:1}
+ .site .tiers .tier .tg{cursor:pointer}
+ .site .s5 .cf :is(input,textarea,select){scroll-margin-top:16px}
+ .site .s5 .cf label{font-size:15px}
+ .site .s5 .cf .f-send{margin-top:4px}
+}
+.kobe-horizon{display:none}
+@media(max-width:899px){
+ .site .kobe-horizon{display:block;width:100%;max-width:520px;height:auto;align-self:center;margin-top:6px}
+ .site .scene.s4 .prof{border:0;padding-top:4px}
+ .site .company-meaning .origin{display:inline-block}
+ .site .tiers .tier:focus-within{outline:none}
+ .site .tiers .tier .tg:focus-visible{outline:3px solid #327437;outline-offset:3px}
+ .site .prof-act .btn-white{margin-right:0}
+ .site .prof-act{display:grid;grid-template-columns:auto 1fr;justify-items:start}
+ .site .prof-act .btn-white{grid-column:1/-1}
+ .site .prof-act .tl{font-size:clamp(12px,3.55vw,15px)}
+ .site .scene.s5 .txt .company-block{background-color:var(--bl)!important}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -1392,6 +1522,21 @@ a:hover{color:inherit}
     <div class="founding-entry">
       <p>私の生まれ育った神戸で、妻と小さな会社を始めます。社名のYNOTは「Why not?」に由来します。</p>
       <button class="btn btn-blue" type="button" data-story="founding" aria-haspopup="dialog" aria-expanded="false" aria-controls="detail-dialog">創業の想いと社名の由来<span aria-hidden="true">→</span></button>
+      <svg class="kobe-horizon" viewBox="0 0 360 86" fill="none" aria-hidden="true" focusable="false">
+        <path fill="#deecd6" d="M0 55 35 41l15 2 24-12 19 8 38-19 21 8 13-3 38 19 39-12 35 16 34-10 49 17v13H0Z"/>
+        <circle cx="299" cy="21" r="10" fill="#98c978"/>
+        <g stroke="#234a78" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M1 68h358M16 68V57h14v11m6 0V48h17v20m4 0V54h10v14m4 0V44h14v24m4 0V51h13v17m7 0V38h23v30m-19-24h14m-14 6h14m-14 6h14m12 12V53h16v15m52 0V54h16v14m96 0V52h13v16m5 0V44h16v24m7 0V57h10v11" fill="#f3f9ea"/>
+          <path d="M159 68q15-26 3-51h22q-12 25 3 51z" fill="#f3f9ea"/>
+          <path d="m163 18 20 50m0-50-20 50m10-50v50m-8-35h16m-17 23h18m-20 6h22m-11-55V3"/>
+          <path d="M161 10h24v7h-24z" fill="#234a78"/>
+          <path d="M222 65q24-8 40-34 1 23 12 34z" fill="#f3f9ea"/>
+          <path d="m232 64 30-33-20 33 20-33-11 33 11-33-2 33m-35 1 40-14m-30 14 32-9m-39 5 43 4"/>
+          <path d="M277 68q9-4 21-36 15 14 15 36z" fill="#f3f9ea"/>
+          <path d="M298 39q8 10 9 22m-16-6h13m-17 6h19M44 76h30m8 0h7m50 4h21m9-5h15m39 1h39m6 0h8m14 5h15"/>
+          <path d="m48 17 4 3 4-3m9-6 3 2 3-2m148 9 4 3 4-3" stroke="#438347"/>
+        </g>
+      </svg>
     </div>
     <div class="founding-copy" id="founding-story">
       <article class="letter">
@@ -2247,7 +2392,7 @@ a:hover{color:inherit}
   <div class="panel"><div class="txt">
     <h2 id="t5" class="h-sec" tabindex="-1">お問い合わせ</h2>
     <p class="lead">今お困りのことや、これからやってみたいことをお聞かせください。ご予算が決まっていない段階でもご相談いただけます。</p>
-    <div class="foot company-block"><h3 class="company-brand">YNOT ! KOBE</h3><p class="company-meaning">あなたの課題に私たちの考える力を。神戸から。</p>
+    <div class="foot company-block"><h3 class="company-brand">YNOT ! KOBE</h3><p class="company-meaning">あなたの課題に私たちの考える力を。<span class="origin">神戸から。</span></p>
     <dl class="co">
       <div><dt>会社名</dt><dd>YNOT KOBE合同会社</dd></div>
       <div><dt>拠点</dt><dd>兵庫県神戸市</dd></div>
@@ -2381,7 +2526,7 @@ a:hover{color:inherit}
       var moveFocus = o.focus || wasMenu || focusInOther(i);
       if (mode === 'flow') {
         if (moveFocus) focusHeading(i);
-        win.scrollTo({ top: topOf(i), behavior: mq.matches ? 'auto' : 'smooth' });
+        win.scrollTo({ top: topOf(i), behavior: mq.matches || o.instant ? 'auto' : 'smooth' });
         if (!o.noHash) setHash(i, true);
         return;
       }
@@ -2413,6 +2558,9 @@ a:hover{color:inherit}
       return need <= room + 2;
     }
     function measure() {
+      // Stacked mobile sections always scroll naturally. Re-measuring them in
+      // paged mode during anchor navigation interrupts the browser's scroll.
+      if (mode === 'flow' && win.innerWidth < 900) return;
       var y = win.scrollY || 0;
       root.classList.add('mode-paged');
       var fits = scenes.map(function (s) {
@@ -2622,7 +2770,7 @@ a:hover{color:inherit}
       if (detailTrigger) detailTrigger.setAttribute('aria-expanded', 'false');
       if (detailConsult) {
         var budget = root.querySelector('[name="budget"]'); if (budget && detailBudget) budget.value = detailBudget;
-        go(n - 1, { focus: true, queue: true });
+        go(n - 1, { focus: true, queue: true, instant: win.innerWidth < 900 });
       } else {
         win.scrollTo(0, detailScroll);
         if (detailTrigger) detailTrigger.focus({ preventScroll: true });
