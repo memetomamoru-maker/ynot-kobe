@@ -1270,6 +1270,15 @@ a:hover{color:inherit}
 .site .s1 .say .consult-art{width:min(100%,460px)}
 .site .work-overview .work-art{width:min(100%,450px)}
 @media(max-width:899px){.site .s1 .say .consult-art,.site .s2 .work-overview .work-art{width:min(100%,380px)}}
+
+.site .work-overview h3{font-size:clamp(20px,2.15vw,34px);line-height:1.45}
+.site .work-overview p{max-width:none;line-height:1.85;margin:1.25em 0 0}
+.site .scene.s2 .txt{gap:0}.site .s2 .txt .flow-owner{font-size:15px;line-height:1.8;margin:14px 0 24px;max-width:29em}.customer-question{position:relative;margin:20px 0 30px;background:#edf6e6;color:#163c75;padding:14px 20px;width:fit-content;font-weight:700;font-size:clamp(16px,1.35vw,21px);border-radius:9px;line-height:1.6}
+.customer-question:after{content:"";position:absolute;left:26px;top:100%;border:10px solid transparent;border-top-color:#edf6e6;border-left-width:0}
+.site .work-links a.work-pricing{color:#193f79;background:white;padding:0 20px;gap:20px;border-radius:28px;text-decoration:none;min-height:48px}
+.site .work-links a.work-pricing:is(:hover,:focus-visible){background:#edf6e6}
+@media(max-width:899px){.site .work-overview h3{font-size:clamp(19px,5.8vw,26px)}.customer-question{padding:12px 14px;font-size:clamp(14px,4.2vw,18px)}.work-links{margin-top:28px}}
+@media(min-width:900px) and (max-height:760px){.site .work-overview p{margin-top:12px;line-height:1.7;font-size:15px}.customer-question{margin:14px 0 20px;padding:10px 16px}.work-links{margin-top:15px}}
 </style>
 <script type="application/ld+json">
 {
@@ -2128,36 +2137,20 @@ a:hover{color:inherit}
 <section class="scene s2" id="strengths" data-name="ご相談の流れ" aria-labelledby="t2">
   <div class="panel"><div class="txt">
     <h2 id="t2" class="h-sm" tabindex="-1">ご相談から公開後まで</h2>
-    <ol class="advisory-steps" role="list"><li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M26 27h29v19H44v8l-9-8h-9z"/><path fill="white" d="M7 10h36v25H25l-10 8v-8H7z"/><path d="M15 19h20m-20 7h12"/></svg><div><h3>ご相談</h3><p>事業の状況を伺い、目標を決めます。</p></div></li>
+    <p class="flow-owner">ご相談から公開後の改善まで代表が担当します。</p>
+    <ol class="advisory-steps" role="list"><li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M26 27h29v19H44v8l-9-8h-9z"/><path fill="white" d="M7 10h36v25H25l-10 8v-8H7z"/><path d="M15 19h20m-20 7h12"/></svg><div><h3>ご相談</h3><p>事業の状況を伺い、目標を一緒に決めます。</p></div></li>
 <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M19 12h32v45H19z"/><path fill="white" d="M12 6h33v44H12z"/><path d="M20 17h17M20 24h11M20 38h7"/><path fill="#9bd17a" d="m30 42 2-8 19-19 6 6-19 19z"/><path d="m47 19 6 6"/></svg><div><h3>ご提案とお見積もり</h3><p>制作内容と費用をご提案します。</p></div></li>
 <li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="10" width="52" height="38" rx="3" fill="white"/><path d="M5 20h52M11 15h1m5 0h1M35 28h14m-14 7h8"/><path fill="#d7edd0" d="M11 27h18v14H11z"/><path fill="#9bd17a" d="m40 37 17 9-8 2 4 8-5 2-4-9-5 5z"/></svg><div><h3>制作と公開</h3><p>原稿とデザインの確認後に公開します。</p></div></li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M7 50V37h9v13m6 0V28h9v22m6 0V17h9v33"/><path d="M5 50h45M8 28l12-10 7 2 12-13m-7 0h7v7"/><circle cx="42" cy="38" r="11" fill="white"/><path stroke-width="5" d="m50 46 9 10"/><path stroke="#398344" d="m37 38 4 4 6-7"/></svg><div><h3>成果の確認と改善</h3><p>受注や継続率を見て改善を続けます。</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M7 50V37h9v13m6 0V28h9v22m6 0V17h9v33"/><path d="M5 50h45M8 28l12-10 7 2 12-13m-7 0h7v7"/><circle cx="42" cy="38" r="11" fill="white"/><path stroke-width="5" d="m50 46 9 10"/><path stroke="#398344" d="m37 38 4 4 6-7"/></svg><div><h3>成果の確認と改善</h3><p>受注や継続率を見て、改善を続けます。</p></div></li>
 </ol>
   </div></div>
-  <div class="side"><div class="work-overview"><svg class="work-art" viewBox="0 0 480 196" aria-hidden="true" focusable="false">
-<defs><clipPath id="bay-edge"><path d="M12 14H468V167H436V172H387V176H310V181H232V185H174V181H101V176H56V172H12Z"/></clipPath></defs>
-<g clip-path="url(#bay-edge)">
-<path fill="#dff2e9" d="M0 0h480v196H0z"/>
-<circle cx="314" cy="56" r="32" fill="#b4da69"/>
-<path fill="#fffef4" d="M190 64h78q-10-6-18-4-13-13-24-1-17-2-36 5m137-1h77q-7-6-17-4-12-13-24-1-14 0-36 5"/>
-<use href="#gull" transform="translate(256 43) scale(.36)"/><use href="#gull" transform="translate(276 35) scale(.24)"/>
-<path fill="#8cc9ad" d="M0 120 85 77l26 7 43-18 34 18 38-16 34 14 32-5 31 14 44-17 54 17 59-10v52H0z"/>
-<path fill="#398453" d="m0 126 117-40 55 8 31-11 47 11 35-5 43 12 60-15 92 23v19H0z"/>
-<path fill="#fffef4" d="M44 121v-17h20v-9h14v26h12V99h10v22h7V87h15v34h11V71h15v50h9V99h21v22h7V92h11v29h11v-15h18v15h76q30-8 37-45 21 16 21 45h12V93h11v28h5v-18h12v18h6V88h18v33z"/>
-<path fill="#193f79" d="M52 105h11v16H52zm20-8h5v24h-5zm42-8h7v32h-7zm28-16h6v48h-6zm14 32h18v16h-18zm39-9h5v25h-5zm18 14h12v11h-12zm160-15h4v26h-4zm40-4h10v30h-10z"/>
-<path stroke="#193f79" stroke-width="1.6" d="M133 76h9m-9 5h9m-9 5h9m-9 5h9m-9 5h9m-9 5h9m-9 5h9m-9 5h9m191-1h33m-28 4h29m-22-10h19m-15-5h13m-11-5h10m-8-5h6"/>
-<path fill="#357da2" d="M0 121h480v80H0z"/>
-<path fill="#1f4788" d="M0 160h76v3H0zm98 10h73v3H98zm277-9h105v3H375zm-133 9h42v3h-42z"/>
-<path stroke="#fffef4" stroke-width="2" d="M20 122h440M65 140h24m-12 9h40m43 13h51m-79 6h32m75 6h24m51-23h38m-19 12h19m19-28h50m-23 9h41"/>
-<path stroke="#8cc9ad" stroke-width="3" d="M17 153h35m52-22h65m-52 11h33m32 33h44m49-10h50m26-23h28m-12 15h42"/>
-<path stroke="#b4da69" stroke-width="2" d="M300 127h37m-28 7h17m-31 8h15m-10 16h22m-31 17h13"/>
-<use href="#harbor-boat" transform="translate(-53 -160) scale(.54)"/>
-</g></svg>
-    <h3>公開後も、代表が担当します。</h3>
-    <p>大手IT企業で約16年、Webサービスの企画や制作に携わってきました。商談での反応も伺いながら、サイトを改善していきます。</p>
+  <div class="side"><div class="work-overview"><h3>公開後は何をするのか。</h3>
+    <p>例えばリフォーム会社なら、営業の方に商談でよく出る質問を伺います。</p>
+    <blockquote class="customer-question">工事中も家に住めますか？</blockquote>
+    <p>キッチンが使えなかったのは何日か。その間の食事はどうしたか。リフォームを経験したご家族に伺い、施工事例として紹介します。</p>
+    <p>掲載後は、見積もりの依頼や受注につながったかを確かめます。商談で新しい質問が出たら、追加で取材して記事を更新します。</p>
     <div class="work-links">
-      <a class="advisor-bio" href="#about" data-go="4">代表について<span aria-hidden="true">→</span></a>
-      <a class="work-pricing" href="#pricing" data-go="3">料金と支援例<span aria-hidden="true">↓</span></a>
+      <a class="work-pricing" href="#pricing" data-go="3">料金と支援例を見る<span aria-hidden="true">↓</span></a>
     </div>
   </div></div>
 </section>
