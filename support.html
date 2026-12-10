@@ -103,9 +103,71 @@ footer{padding:32px 0;flex-wrap:wrap}
  .subscription{margin-inline:calc(0px - var(--edge));margin-bottom:0;padding:42px var(--edge) 48px;border-radius:0}
  .subscription h2{font-size:clamp(21px,5.7vw,25px)}
 }
+html{scroll-padding-top:96px}
+header{position:sticky;top:0;z-index:5;width:100%;height:84px;background:var(--paper);padding:0 clamp(36px,4vw,80px);box-shadow:0 1px 0 #203a2720;gap:12px}
+header>a,footer a,.actions a,.subscription a{display:inline-flex;align-items:center;min-height:44px}
+header svg{width:232px}
+.gnav{gap:clamp(12px,1.45vw,26px);font-size:14px;font-weight:700}
+.gnav .lk{display:inline-flex;align-items:center;min-height:44px;color:inherit;padding-inline:2px;border-bottom:1px dashed transparent}
+.gnav .lk:is(:hover,[aria-current]){border-color:currentColor;text-decoration:none}
+.menu{display:none}
+.actions .button{line-height:1.65;text-align:center}
+.subscription h2{margin-top:10px}
+footer{padding-block:24px}
+@media(min-width:900px) and (max-width:1199px){header svg{width:210px}}
+@media(min-width:900px) and (max-width:1080px){
+ header svg{width:184px}.gnav{gap:12px;font-size:13px}.gnav .button{padding-inline:18px}
+}
+@media(max-width:899px){
+ :root{--edge:clamp(20px,6.15vw,36px)}
+ html{scroll-padding-top:76px}
+ header{height:calc(64px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) var(--edge) 0}
+ header svg{width:clamp(140px,43vw,180px)}
+ .gnav{display:none}.menu{display:block}
+ summary{display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;min-width:44px;min-height:44px;padding:0 16px;border:2px solid;border-radius:999px;list-style:none;font-size:14px;font-weight:700}
+ summary::-webkit-details-marker{display:none}
+ summary span:first-child{width:16px;height:14px;border-block:2px solid;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat}
+ .close-label,.menu[open] .open-label{display:none}.menu[open] .close-label{display:inline}
+ .menu[open] summary span:first-child{border:0;background:linear-gradient(45deg,transparent 44%,currentColor 45% 55%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 45% 55%,transparent 56%)}
+ .menu nav{display:block;position:absolute;inset:100% 0 auto;height:calc(100dvh - 64px - env(safe-area-inset-top,0px));padding:20px var(--edge) calc(28px + env(safe-area-inset-bottom,0px));background:var(--paper);overflow:auto;overscroll-behavior:contain}
+ .menu nav a{display:flex;align-items:center;justify-content:space-between;min-height:clamp(52px,7.3svh,64px);border-bottom:1px solid #d9dfd6;color:inherit;font-size:17px;font-weight:700;text-decoration:none}
+ .menu nav a[aria-current]{color:var(--green)}
+ .menu nav a span+span{color:var(--blue)}
+ body:has(.menu[open]){overflow:hidden}
+}
+@media(max-width:359px){summary{padding:0}summary .open-label,.menu[open] .close-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media(max-width:760px){
+ .hero{padding-block:44px 28px}
+ .intro{padding-top:52px}
+ .intro h2:not(:first-child){margin-top:48px}
+ .subscription{padding-block:48px}
+ .subscription a{margin-top:18px}
+ .end{padding-block:48px}
+ .actions{gap:14px;margin-top:28px}
+ .actions .button{width:100%;min-height:52px}
+ footer{gap:8px 20px;padding-block:20px calc(20px + env(safe-area-inset-bottom,0px))}
+}
 </style></head>
 <body>
-<header><a href="/" aria-label="YNOT ! KOBE トップへ"><svg viewBox="28 28 882 174" aria-hidden="true" focusable="false"><g transform="translate(28 28)"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></g><g transform="translate(226 98)"><path class="la" fill-rule="evenodd" transform="translate(0 0)" d="M0 0H23L38 18 53 0H76L47 36V60H29V36Z"></path><path class="la" fill-rule="evenodd" transform="translate(84 0)" d="M0 60V0H18L52 33V0H70V60H52L18 27V60Z"></path><path class="la" fill-rule="evenodd" transform="translate(162 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(246 0)" d="M0 0H70V16H45V60H25V16H0Z"></path><path class="lb" fill-rule="evenodd" transform="translate(336 0)" d="M0 0H18V36H0ZM0 44H18V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(374 0)" d="M0 0H18V23L45 0H71L37 29 73 60H46L18 36V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(454 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(538 0)" d="M0 0H50Q71 0 71 16Q71 25 63 29Q73 33 73 44Q73 60 51 60H0ZM18 14V23H47Q53 23 53 18.5Q53 14 47 14ZM18 37V46H48Q55 46 55 41.5Q55 37 48 37Z"></path><path class="la" fill-rule="evenodd" transform="translate(618 0)" d="M0 0H66V15H18V23H60V37H18V45H66V60H0Z"></path></g></svg></a><nav aria-label="サイト内"><a href="/#pricing">料金</a><a href="/#faq">よくあるご質問</a><a class="button" href="/#contact">相談する</a></nav></header>
+<header><a href="/" aria-label="YNOT ! KOBE トップへ"><svg viewBox="28 28 882 174" aria-hidden="true" focusable="false"><g transform="translate(28 28)"><path class="la" d="M0 30H90V48H18V156H126V70H144V174H0Z"></path><path class="lb" d="M100 0H164V60H146V18H100Z"></path></g><g transform="translate(226 98)"><path class="la" fill-rule="evenodd" transform="translate(0 0)" d="M0 0H23L38 18 53 0H76L47 36V60H29V36Z"></path><path class="la" fill-rule="evenodd" transform="translate(84 0)" d="M0 60V0H18L52 33V0H70V60H52L18 27V60Z"></path><path class="la" fill-rule="evenodd" transform="translate(162 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(246 0)" d="M0 0H70V16H45V60H25V16H0Z"></path><path class="lb" fill-rule="evenodd" transform="translate(336 0)" d="M0 0H18V36H0ZM0 44H18V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(374 0)" d="M0 0H18V23L45 0H71L37 29 73 60H46L18 36V60H0Z"></path><path class="la" fill-rule="evenodd" transform="translate(454 0)" d="M20 0H56Q76 0 76 20V40Q76 60 56 60H20Q0 60 0 40V20Q0 0 20 0ZM25 16Q18 16 18 23V37Q18 44 25 44H51Q58 44 58 37V23Q58 16 51 16Z"></path><path class="la" fill-rule="evenodd" transform="translate(538 0)" d="M0 0H50Q71 0 71 16Q71 25 63 29Q73 33 73 44Q73 60 51 60H0ZM18 14V23H47Q53 23 53 18.5Q53 14 47 14ZM18 37V46H48Q55 46 55 41.5Q55 37 48 37Z"></path><path class="la" fill-rule="evenodd" transform="translate(618 0)" d="M0 0H66V15H18V23H60V37H18V45H66V60H0Z"></path></g></svg></a><nav class="gnav" aria-label="メインメニュー">
+      <a class="lk" href="/#advisor">Web顧問</a>
+
+    <a class="lk" href="/#pricing">料金</a>
+    <a class="lk" href="/support" aria-current="page">1年間の支援例</a>
+    <a class="lk" href="/#about">私たちについて</a>
+    <a class="lk" href="/#faq">よくあるご質問</a>
+    <a class="button" href="/#contact">相談する</a>
+</nav><details class="menu"><summary><span aria-hidden="true"></span><span class="open-label">メニュー</span><span class="close-label">閉じる</span></summary><nav class="mnav" id="mnav" aria-label="サイトメニュー">
+  <a class="mi" href="/#top"><span>トップ</span><span aria-hidden="true">→</span></a>
+  <a class="mi" href="/#advisor"><span>Web顧問という選択</span><span aria-hidden="true">→</span></a>
+  <a class="mi" href="/#strengths"><span>ご相談の流れ</span><span aria-hidden="true">→</span></a>
+  <a class="mi" href="/#pricing"><span>料金の目安</span><span aria-hidden="true">→</span></a>
+  <a class="mi" href="/support" aria-current="page"><span>1年間の支援例</span><span aria-hidden="true">→</span></a>
+  <a class="mi" href="/#about"><span>代表について</span><span aria-hidden="true">→</span></a>
+  <a class="mi" href="/#principles"><span>私たちの考え方</span><span aria-hidden="true">→</span></a>
+  <a class="mi" href="/#faq"><span>よくあるご質問</span><span aria-hidden="true">→</span></a>
+  <a class="mi" href="/#contact"><span>お問い合わせ・会社概要</span><span aria-hidden="true">→</span></a>
+</nav></details></header>
 <main>
 <div class="hero"><div class="wrap"><div class="copy"><p class="label">Web顧問の支援例</p><h1>老舗菓子店の<br>家庭用通販を育てる。</h1><p class="note">架空の菓子店を想定した1年間の例です。</p></div><svg class="kobe-horizon" viewBox="0 0 360 86" fill="none" aria-hidden="true" focusable="false">
         <path fill="#deecd6" d="M0 55 35 41l15 2 24-12 19 8 38-19 21 8 13-3 38 19 39-12 35 16 34-10 49 17v13H0Z"/>
@@ -159,4 +221,15 @@ footer{padding:32px 0;flex-wrap:wrap}
 </article>
 <section class="end"><div class="text"><h2>今のサイトのことをお聞かせください</h2><p>ここでご紹介した期間や数字は一例です。貴社の事業やご予算を伺い、今のサイトでできることも含めて最初の3か月の進め方をご提案します。</p><div class="actions"><a class="button" href="/#contact">Web顧問について相談する　→</a><a href="/#pricing">料金と支援内容を見る</a></div></div></section>
 </main><footer><a href="/">← トップページへ</a><a href="/#faq">よくあるご質問</a></footer>
-</body></html>
+<script>
+const menu=document.querySelector('.menu');
+function closeMenu(){menu.open=false}
+menu.addEventListener('toggle',()=>{
+ document.querySelector('main').inert=menu.open;
+ document.querySelector('footer').inert=menu.open;
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){closeMenu();menu.querySelector('summary').focus()}});
+document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('a'))closeMenu()});
+document.addEventListener('focusin',e=>{if(!menu.contains(e.target))closeMenu()});
+window.matchMedia('(min-width:900px)').addEventListener('change',closeMenu);
+</script></body></html>
