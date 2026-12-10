@@ -268,12 +268,12 @@ a:hover{color:inherit}
 /* ---- paged mode : one scene per screen ---- */
 @supports (height:100svh){.site{--vh:100svh}}
 .site.mode-paged{height:100vh;height:100svh;overflow:hidden}
-.mode-paged .stage{position:absolute;inset:0;overflow:hidden}
+.mode-paged .stage{position:absolute;inset:0;overflow:hidden;overflow:clip}
 .mode-paged .scene{position:absolute;inset:0;min-height:0;overflow:visible;visibility:hidden;pointer-events:none}
 .mode-paged .scene.is-cur,.mode-paged .scene.is-prev,.mode-paged .scene.is-drag{visibility:visible}
 .mode-paged:not(.zoomed) .stage{touch-action:pan-x pinch-zoom}
 .dragging .panel,.dragging .side,.dragging .txt > *,.dragging .side > *,.dragging .kv .lb,.dragging .kv svg,.no-intro .panel,.no-intro .side,.no-intro .txt > *,.no-intro .side > *,.no-intro .kv .lb,.no-intro .kv svg{animation:none !important}
-.dragging .panel,.dragging .side{will-change:transform}
+.mode-paged.dragging .scene{animation:none!important}
 .mode-paged .scene.is-cur{pointer-events:auto}
 .mode-paged .side{padding-bottom:calc(64px + var(--sb))}
 .mode-paged.cur-0,.mode-paged.cur-1,.mode-paged.cur-3,.mode-paged.cur-5,.mode-paged.cur-7{--la:#fff;--lb:#B9DFA0;--ui:#fff}
@@ -290,14 +290,21 @@ a:hover{color:inherit}
 @keyframes hint{0%{transform:scaleY(0);transform-origin:50% 0}50%{transform:scaleY(1);transform-origin:50% 0}51%{transform-origin:50% 100%}100%{transform:scaleY(0);transform-origin:50% 100%}}
 
 @media (prefers-reduced-motion: no-preference){
-  .mode-paged.dir-down .is-cur .side{animation:in-up .46s cubic-bezier(.38,0,.18,1) both}
-  .mode-paged.dir-down .is-cur .panel{animation:in-up .46s cubic-bezier(.38,0,.18,1) .035s both}
-  .mode-paged.dir-down .is-prev .side{animation:out-up .46s cubic-bezier(.38,0,.18,1) both}
-  .mode-paged.dir-down .is-prev .panel{animation:out-up .46s cubic-bezier(.38,0,.18,1) .035s both}
-  .mode-paged.dir-up .is-cur .side{animation:in-down .46s cubic-bezier(.38,0,.18,1) both}
-  .mode-paged.dir-up .is-cur .panel{animation:in-down .46s cubic-bezier(.38,0,.18,1) .035s both}
-  .mode-paged.dir-up .is-prev .side{animation:out-down .46s cubic-bezier(.38,0,.18,1) both}
-  .mode-paged.dir-up .is-prev .panel{animation:out-down .46s cubic-bezier(.38,0,.18,1) .035s both}
+  /* Slide both halves together. Compensate for vertical travel at the
+     diagonal so the seam stays on the same viewport line throughout. */
+  .mode-paged{--slide:.46s cubic-bezier(.38,0,.18,1)}
+  .mode-paged.dir-down .is-cur{animation:in-up var(--slide) backwards;--cut-motion:cut-from-bottom}
+  .mode-paged.dir-down .is-prev{animation:out-up var(--slide) forwards;--cut-motion:cut-to-top}
+  .mode-paged.dir-up .is-cur{animation:in-down var(--slide) backwards;--cut-motion:cut-from-top}
+  .mode-paged.dir-up .is-prev{animation:out-down var(--slide) forwards;--cut-motion:cut-to-bottom}
+  .mode-paged:not(.dragging) .scene:not(.s6):not(.s7)>.panel,
+  .mode-paged:not(.dragging) .scene:is(.s6,.s7)>.panel::before{
+    animation:var(--cut-motion,none) var(--slide) both
+  }
+  @keyframes cut-from-bottom{from{clip-path:var(--below)}to{clip-path:var(--center-cut)}}
+  @keyframes cut-to-top{from{clip-path:var(--center-cut)}to{clip-path:var(--above)}}
+  @keyframes cut-from-top{from{clip-path:var(--above)}to{clip-path:var(--center-cut)}}
+  @keyframes cut-to-bottom{from{clip-path:var(--center-cut)}to{clip-path:var(--below)}}
   .mode-paged .is-cur .txt > *{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:.3s}
   .mode-paged .is-cur .txt > *:nth-child(2){animation-delay:.35s}
   .mode-paged .is-cur .txt > *:nth-child(3){animation-delay:.4s}
@@ -1478,7 +1485,16 @@ a:hover{color:inherit}
 }
 /* Keep the same seam as the reader moves between chapters. */
 @media(min-width:900px){
- .site{--split:45%;--tilt:4vw}
+ .site{--split:45%;--tilt:4vw;
+   --center-cut:polygon(0 0,100% 0,calc(100% - var(--tilt)) 100%,0 100%);
+   --above:polygon(0 0,calc(100% + var(--tilt)) 0,100% 100%,0 100%);
+   --below:polygon(0 0,calc(100% - var(--tilt)) 0,calc(100% - 2 * var(--tilt)) 100%,0 100%)
+ }
+ .site.mode-paged.dragging .scene:not(.s6):not(.s7)>.panel,
+ .site.mode-paged.dragging .scene:is(.s6,.s7)>.panel::before{
+   clip-path:polygon(0 0,calc(100% + var(--dx,0px)) 0,calc(100% - var(--tilt) + var(--dx,0px)) 100%,0 100%);
+   transition:var(--cut-transition,none)
+ }
  .site .h-choice .main{font-size:clamp(28px,3.28vw,58px)}
  .site .scene:not(.s6):not(.s7){--pw:var(--split);--slant:var(--tilt)}
  .site .scene:is(.s6,.s7)>.panel::before{
@@ -2964,9 +2980,19 @@ a:hover{color:inherit}
     var d = null, stage = root.querySelector('.stage');
     function zoomed() { return !!(win.visualViewport && win.visualViewport.scale > 1.02); }
     if (win.visualViewport) win.visualViewport.addEventListener('resize', function () { root.classList.toggle('zoomed', zoomed()); });
-    function parts(i) { var s = scenes[i]; return [s.querySelector('.panel'), s.querySelector('.side')]; }
-    function setY(i, y, tr) { parts(i).forEach(function (el) { el.style.transition = tr || 'none'; el.style.transform = 'translate3d(0,' + y + 'px,0)'; }); }
-    function clearY(i) { parts(i).forEach(function (el) { el.style.transition = ''; el.style.transform = ''; }); }
+    function setY(i, y, tr) {
+      var style = scenes[i].style;
+      style.transition = tr || 'none';
+      style.setProperty('--cut-transition', tr ? tr.replace('transform','clip-path') : 'none');
+      style.setProperty('--dx', 'calc(var(--tilt) * ' + (-y / stage.clientHeight) + ')');
+      style.transform = 'translate3d(0,' + y + 'px,0)';
+    }
+    function clearY(i) {
+      var style = scenes[i].style;
+      style.transition = style.transform = '';
+      style.removeProperty('--cut-transition');
+      style.removeProperty('--dx');
+    }
     function tint(i) { root.className = root.className.replace(/\bcur-\d+\b/, 'cur-' + i); }
     function commit(i) {
       scenes.forEach(function (s) { s.classList.remove('is-prev', 'is-cur', 'no-intro'); });
@@ -3012,6 +3038,7 @@ a:hover{color:inherit}
         if (Math.abs(dx) > Math.abs(dy)) { d = null; return; }
         d.on = true; d.dir = dy < 0 ? 1 : -1; d.to = cur + d.dir;
         if (d.to < 0 || d.to >= n) d.to = -1;
+        root.classList.remove('dir-down','dir-up'); root.classList.add('dir-none');
         root.classList.add('dragging');
         if (d.to > -1) scenes[d.to].classList.add('is-drag');
         d.y = t.clientY; dy = 0;
