@@ -1476,6 +1476,50 @@ a:hover{color:inherit}
 @media(min-width:900px) and (max-width:1199px){
  .site.mode-paged .hd{--la:#1f4788;--lb:#55a04a;--nav:#242923;--cta-bg:#1f4788;--cta-fg:white}
 }
+/* Keep the same seam as the reader moves between chapters. */
+@media(min-width:900px){
+ .site{--split:45%;--tilt:4vw}
+ .site .h-choice .main{font-size:clamp(28px,3.28vw,58px)}
+ .site .scene:not(.s6):not(.s7){--pw:var(--split);--slant:var(--tilt)}
+ .site .scene:is(.s6,.s7)>.panel::before{
+   content:"";position:absolute;inset:0 auto 0 0;width:var(--split);pointer-events:none;
+   clip-path:polygon(0 0,100% 0,calc(100% - var(--tilt)) 100%,0 100%);
+ }
+ .site .scene.s6>.panel::before{background:#183b71}
+ .site .scene.s7>.panel::before{background:var(--ow)}
+ .site .scene:is(.s6,.s7)>.panel>.txt{position:relative}
+ .site .scene.s7 .txt.faq-board{
+   grid-template-columns:calc(45vw - var(--page-gutter) - var(--tilt) - 24px) minmax(0,1fr);
+   gap:calc(var(--tilt) + 48px)
+ }
+}
+@media(max-width:899px){
+ .site{--rise:clamp(20px,6vw,48px)}
+ .site .scene:is(.s0,.s2){--slant:var(--rise)}
+ .site .scene:is(.s1,.s2,.s4,.s7){--next:var(--ow)}
+ .site .scene:is(.s3,.s6){--next:var(--pg)}
+ .site .scene:is(.s1,.s2,.s3,.s4,.s6,.s7)::after{
+   content:"";position:absolute;z-index:3;pointer-events:none;inset:auto 0 0;height:var(--rise);
+   background:var(--next);clip-path:polygon(0 100%,100% 0,100% 100%)
+ }
+ .site .scene.s0>.panel::before,.site .scene.s5 .company-block::before{
+   content:"";position:absolute;inset:0 0 auto;height:var(--rise);pointer-events:none;
+   background:var(--ow);clip-path:polygon(0 0,100% 0,0 100%)
+ }
+ .site .scene.s5 .txt .company-block{position:relative!important;max-width:none;padding-top:calc(36px + var(--rise))!important}
+ .site .scene.s0:not(.s6):not(.s7) .txt{padding-top:calc(var(--section-space) + var(--rise))}
+ .site:not(.mode-paged) .scene:is(.s1,.s2,.s4):not(.s0):not(.s6):not(.s7)>.side,
+ .site .scene.s3,.site .scene.s6 .txt.mvv-board,.site .scene.s7 .txt.faq-board{
+   padding-bottom:calc(var(--section-space) + var(--rise) / 2)
+ }
+}
+/* In continuous desktop scrolling, join each lower tip to the next upper tip. */
+@media(min-width:900px){
+ .site:not(.mode-paged) .scene:is(.s1,.s3,.s5)>.panel,
+ .site:not(.mode-paged) .scene.s6>.panel::before{
+   clip-path:polygon(0 0,calc(100% - var(--tilt)) 0,100% 100%,0 100%)
+ }
+}
 </style>
 <script type="application/ld+json">
 {
