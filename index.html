@@ -167,9 +167,6 @@ a:hover{color:inherit}
 [aria-expanded="true"] > .tg-o{display:none}
 [aria-expanded="true"] > .tg-x{display:inline}
 .h-sm{font-size:clamp(24px,7vw,30px)}
-.h-choice{display:flex;flex-direction:column;gap:14px}
-.h-choice .pre{font-size:clamp(15px,4.4vw,20px);font-weight:700;line-height:1.6}
-.h-choice .main{font-size:clamp(27px,8.2vw,36px);line-height:1.3}
 .say{display:flex;flex-direction:column;gap:18px;width:100%;max-width:580px}
 .say-a{font-size:18px;font-weight:500;line-height:1.9}
 .say-b{font-size:16px;line-height:1.85;padding-top:16px;border-top:1px solid rgba(36,41,35,.3)}
@@ -377,9 +374,6 @@ a:hover{color:inherit}
   .s0{--pw:52vw}.s1{--pw:54vw}.s2{--pw:41vw}.s3{--pw:40vw}.s4{--pw:44vw}.s5{--pw:42vw}
   .mode-paged.cur-2,.mode-paged.cur-4{--nav:#fff;--cta-bg:#FCFDF8;--cta-fg:#1F4788}
   .h-sm{font-size:clamp(24px,min(2.6vw,5.2vh),40px)}
-  .h-choice{gap:clamp(14px,2.6vh,26px)}
-  .h-choice .pre{font-size:clamp(17px,min(1.85vw,3.6vh),28px)}
-  .h-choice .main{font-size:clamp(34px,min(3.6vw,7vh),58px)}
   .say{gap:clamp(16px,3vh,28px)}
   .say-a{font-size:clamp(19px,1.55vw,23px);line-height:2}
   .flow{gap:clamp(12px,2.4vh,22px)}
@@ -1140,10 +1134,6 @@ a:hover{color:inherit}
  .site:not(.mode-paged) .scene:is(.s1,.s3,.s4):not(.s0):not(.s6):not(.s7)>.side{padding-top:24px}
  .site .scene:is(.s2,.s3,.s4,.s5,.s7) h2{font-size:var(--title);line-height:1.52;letter-spacing:.015em;color:var(--bl)}
  .site .scene.s1{--pc:var(--pg);--pt:var(--ink);--start:32px}
- .site .h-choice{gap:6px}
- .site .h-choice .pre{font-size:15px;font-weight:500;color:#355a43}
- .site .h-choice .pre br{display:none}
- .site .h-choice .main{font-size:clamp(24px,7.1vw,34px);color:var(--bl);line-height:1.5}
  .site .say .say-a{font-size:17px;font-weight:600;line-height:1.85}
  .site .say .say-b,.site .scene:not(.s0) .lead,.site .pricing-lead,.site .founding-entry>p,.site .prof .intro{font-size:16px;line-height:1.9}
  .site .next-flow,.site .work-pricing,.site .prof-act .tl,.site .faq-scroll-footer a{min-height:44px;display:inline-flex;align-items:center;font-size:15px;font-weight:600}
@@ -1260,7 +1250,6 @@ a:hover{color:inherit}
 }
 .consult-art{display:block;width:min(92%,440px);height:auto;align-self:center;margin-bottom:4px}
 @media(max-width:899px){
- .site .s1 .h-choice .pre{display:none}
  .site .s1 .say{gap:16px}
  .site .s1 .consult-art{width:min(92%,330px);margin:0 auto 2px}
  .site .s1 .say .next-flow{margin:0}
@@ -1495,7 +1484,6 @@ a:hover{color:inherit}
    clip-path:polygon(0 0,calc(100% + var(--dx,0px)) 0,calc(100% - var(--tilt) + var(--dx,0px)) 100%,0 100%);
    transition:var(--cut-transition,none)
  }
- .site .h-choice .main{font-size:clamp(28px,3.28vw,58px)}
  .site .scene:not(.s6):not(.s7){--pw:var(--split);--slant:var(--tilt)}
  .site .scene:is(.s6,.s7)>.panel::before{
    content:"";position:absolute;inset:0 auto 0 0;width:var(--split);pointer-events:none;
@@ -1536,6 +1524,12 @@ a:hover{color:inherit}
    clip-path:polygon(0 0,calc(100% - var(--tilt)) 0,100% 100%,0 100%)
  }
 }
+ .site .advisor-title{font-size:clamp(26px,3.05vw,54px);line-height:1.48;letter-spacing:.01em}
+@media(max-width:899px){
+ .site .advisor-title{font-size:clamp(21px,6.7vw,34px);color:var(--bl)}
+}
+.site:not(.mode-paged) .faq-scroll{max-height:none;overflow:visible;scrollbar-gutter:auto}
+.site.mode-paged .faq-scroll.entering{overflow-y:hidden}
 </style>
 <script type="application/ld+json">
 {
@@ -2299,7 +2293,7 @@ a:hover{color:inherit}
 
 <nav class="mnav" id="mnav" aria-label="メニュー">
   <a class="mi" href="#top" data-go="0" data-on="0" data-focus="1"><span>トップ</span><span class="en" aria-hidden="true">1 / 8</span></a>
-  <a class="mi" href="#advisor" data-go="1" data-on="1" data-focus="1"><span>Web顧問という選択</span><span class="en" aria-hidden="true">2 / 8</span></a>
+  <a class="mi" href="#advisor" data-go="1" data-on="1" data-focus="1"><span>Web顧問について</span><span class="en" aria-hidden="true">2 / 8</span></a>
   <a class="mi" href="#strengths" data-go="2" data-on="2" data-focus="1"><span>ご相談の流れ</span><span class="en" aria-hidden="true">3 / 8</span></a>
   <a class="mi" href="#pricing" data-go="3" data-on="3" data-focus="1"><span>料金の目安</span><span class="en" aria-hidden="true">4 / 8</span></a>
   <a class="mi" href="/support"><span>1年間の支援例</span><span class="en" aria-hidden="true">→</span></a>
@@ -2312,7 +2306,7 @@ a:hover{color:inherit}
 <nav class="dots" aria-label="場面の切り替え（全8場面）">
   <button class="ar" type="button" data-step="-1" aria-label="前の場面へ"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10 L8 5 L13 10" fill="none" stroke="#242923" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
   <a class="d" href="#top" data-go="0" data-on="0" aria-label="1 / 8 トップ"><span></span></a>
-  <a class="d" href="#advisor" data-go="1" data-on="1" aria-label="2 / 8 Web顧問という選択"><span></span></a>
+  <a class="d" href="#advisor" data-go="1" data-on="1" aria-label="2 / 8 Web顧問について"><span></span></a>
   <a class="d" href="#strengths" data-go="2" data-on="2" aria-label="3 / 8 ご相談の流れ"><span></span></a>
   <a class="d" href="#pricing" data-go="3" data-on="3" aria-label="4 / 8 料金の目安"><span></span></a>
   <a class="d" href="#about" data-go="4" data-on="4" aria-label="5 / 8 代表について"><span></span></a>
@@ -2344,8 +2338,8 @@ a:hover{color:inherit}
   </div></div>
 </section>
 
-<!-- 2 Web顧問という選択 -->
-<section class="scene s1" id="advisor" data-name="Web顧問という選択" aria-labelledby="t1">
+<!-- 2 Web顧問について -->
+<section class="scene s1" id="advisor" data-name="Web顧問について" aria-labelledby="t1">
   <div class="side">
     <div class="say">
       <svg class="consult-art" viewBox="0 0 480 210" aria-hidden="true" focusable="false">
@@ -2383,14 +2377,15 @@ a:hover{color:inherit}
 <path d="m247 181 0 20m-71-16h53m-57 4h48m-52 4h40" stroke="#70aa9b" stroke-width="1.5"/>
 <path fill="#398453" d="m272 196 54-18 2 3-54 18-8-1z"/>
 </svg>
-      <p class="say-b">私たちは社外のWeb担当者です。まずは売上や来店数などの目標を一緒に決めます。</p>
-      <p class="say-b">お客さまはどこで商品を知り、何をきっかけに購入するのでしょうか。店頭やWebでの接点を一つずつたどり、必要なページを企画・制作します。今あるサイトとSNSのつなぎ方を変えるだけで済むこともあります。</p>
+      <p class="say-b">「新しい取引先を増やしたい」「通販の売上を伸ばしたい」。まずは貴社の事業について伺い、Webで何に取り組むかを一緒に考えます。</p>
+      <p class="say-b">例えば「実物はどこで見られますか」という問い合わせが多ければ、商品ページから近くの取扱店を探せるようにします。</p>
+      <p class="say-b">こうした企画からサイトの制作まで代表が担当します。公開後は実際に来店につながったかを店頭の方にも伺いながら改善を続けます。</p>
       <div class="path-links"><button class="path-open" type="button" data-story="routes" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog">導線設計の例を見る<span aria-hidden="true">＋</span></button>
       <a class="next-flow" href="#strengths" data-go="2">ご相談の流れを見る　↓</a></div>
     </div>
   </div>
   <div class="panel"><div class="txt">
-    <h2 id="t1" class="h-choice" tabindex="-1"><span class="pre">Webのことを、<br>誰に相談しよう。</span><span class="main">Web顧問という選択。</span></h2>
+    <h2 id="t1" class="advisor-title" tabindex="-1">Web顧問は、<br>社外のWeb担当者です。</h2>
   </div></div>
 </section>
 
@@ -2881,6 +2876,7 @@ a:hover{color:inherit}
         return;
       }
       if (i === cur) { if (moveFocus) focusHeading(i); return; }
+      prepareFAQ(i, o.wheel || 0);
       var prev = cur; cur = i; lock = true;
       root.classList.remove('dir-down', 'dir-up', 'dir-none');
       root.classList.add(i > prev ? 'dir-down' : 'dir-up');
@@ -2945,6 +2941,30 @@ a:hover{color:inherit}
     // Keep the selected question in place. Reveal only the start of the
     // answer if it would otherwise open below the visible area.
     var faqRegion = root.querySelector('.faq-scroll');
+    // One wheel gesture can continue over the newly visible, independently
+    // scrollable FAQ. Keep that gesture outside the list until it goes quiet.
+    var faqTail = 0, faqTimer, faqLast = 0;
+    function releaseFAQ() {
+      clearTimeout(faqTimer);
+      faqTail = 0;
+      faqRegion.classList.remove('entering');
+    }
+    function holdFAQ(sign) {
+      faqTail = sign;
+      faqLast = Date.now();
+      faqRegion.classList.add('entering');
+      clearTimeout(faqTimer);
+      faqTimer = setTimeout(releaseFAQ, 220);
+    }
+    function prepareFAQ(i, sign) {
+      releaseFAQ();
+      if (scenes[i].id !== 'faq') return;
+      faqRegion.scrollTop = 0;
+      if (sign) holdFAQ(sign);
+    }
+    faqRegion.addEventListener('pointerdown', releaseFAQ);
+    faqRegion.addEventListener('keydown', releaseFAQ);
+
     if (faqRegion) faqRegion.addEventListener('click', function (e) {
       var summary = e.target.closest && e.target.closest('.faq-item > summary');
       if (!summary || summary.parentElement.open) return;
@@ -2970,12 +2990,20 @@ a:hover{color:inherit}
       if (e.ctrlKey) return;
       if (menuOpen()) { if (!mnav.contains(e.target)) e.preventDefault(); return; }
       if (mode !== 'paged') return;
+      if (faqTail && e.deltaY) {
+        if (Date.now() - faqLast < 220 && Math.sign(e.deltaY) === faqTail) {
+          holdFAQ(faqTail);
+          if (e.cancelable) e.preventDefault();
+          return;
+        }
+        releaseFAQ();
+      }
       if (e.target.closest && e.target.closest('[data-nopage]')) return;
       if (!e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       if (e.cancelable) e.preventDefault();
       var step = wheelStep(e.deltaY, e.deltaMode, Date.now(), win.innerHeight);
       // Never queue wheel events: momentum must not advance another scene later.
-      if (step) go(cur + step);
+      if (step) go(cur + step, {wheel:step});
     }, { passive: false });
     var d = null, stage = root.querySelector('.stage');
     function zoomed() { return !!(win.visualViewport && win.visualViewport.scale > 1.02); }
@@ -3040,7 +3068,7 @@ a:hover{color:inherit}
         if (d.to < 0 || d.to >= n) d.to = -1;
         root.classList.remove('dir-down','dir-up'); root.classList.add('dir-none');
         root.classList.add('dragging');
-        if (d.to > -1) scenes[d.to].classList.add('is-drag');
+        if (d.to > -1) { prepareFAQ(d.to, 0); scenes[d.to].classList.add('is-drag'); }
         d.y = t.clientY; dy = 0;
       }
       if (e.cancelable) e.preventDefault();
