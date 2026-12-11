@@ -1601,12 +1601,18 @@ a:hover{color:inherit}
  .site .mvv-board .mvv-values{border:0;margin:0;padding:24px clamp(20px,3vw,48px);background:#eaf1e4}
  .site .mvv-board .mvv-values>ol{margin-top:18px}
  .site .mvv-values li{border-left:3px solid #72a55c;padding-left:14px}
- .site .profile-record{grid-column:1/-1;width:100%;display:grid;grid-template-columns:minmax(108px,.76fr) minmax(0,2fr);align-items:center;gap:clamp(16px,2vw,32px);padding:clamp(17px,2vw,28px);color:#213e34;background:#f3f8e9;border-radius:3px 18px 3px 3px}
- .profile-record h3{display:flex;flex-direction:column;gap:5px;align-items:flex-start;color:#204d41}
- .tenure-label{font-size:13px;font-weight:600}.tenure-number{font-size:16px;line-height:1.1;white-space:nowrap}.tenure-number strong{font:600 clamp(44px,4.4vw,66px)/1 Arial,sans-serif;letter-spacing:-.06em;margin-inline:3px}
- .profile-record dl{display:grid;gap:12px;margin:0}.profile-record dl>div{padding-left:13px;border-left:3px solid #a6c08a}
- .profile-record dt{font-size:14px;font-weight:700;color:#294c36}.profile-record dd{margin:2px 0 0;font-size:14px;line-height:1.65}
- @media(max-width:899px){.site .profile-record{grid-template-columns:1fr;gap:16px}.profile-record h3{flex-direction:row;align-items:baseline;justify-content:space-between}.profile-record dl>div{display:grid;grid-template-columns:5.2em 1fr;gap:8px}.profile-record dd{margin:0}}
+ .career-path{--track:#bad697;grid-column:1/-1;width:100%;margin:0;color:inherit}
+ .career-path figcaption{font-size:clamp(17px,1.45vw,21px);line-height:1.5;font-weight:700;margin-bottom:18px}
+ .career-path ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .career-path li{position:relative;padding-right:12px;min-width:0}
+ .career-path time{display:block;font:600 24px/1.2 Arial,sans-serif;letter-spacing:.015em;padding-bottom:19px}
+ .career-path li::before{content:"";position:absolute;left:0;top:35px;width:100%;height:2px;background:var(--track)}
+ .career-path li:last-child::before{display:none}
+ .career-path li::after{content:"";position:absolute;left:0;top:32px;width:8px;height:8px;background:var(--track);transform:rotate(45deg)}
+ .career-path strong{display:block;font-size:15px;line-height:1.6}
+ .career-path p{font-size:14px;line-height:1.65;margin:5px 0 0}
+ @media(max-width:1100px){.career-path ol{grid-template-columns:1fr}.career-path li{display:grid;grid-template-columns:58px 1fr;gap:18px;padding:0 0 14px}.career-path li:last-child{padding-bottom:0}.career-path time{font-size:18px;padding:0;line-height:1.5}.career-path li::before{left:59px;top:12px;height:100%;width:2px}.career-path li::after{left:56px;top:9px}.career-path p{margin:1px 0 0}.career-path figcaption{margin-bottom:14px}}
+ @media(max-width:899px){.career-path{--track:#538348}}
  .site .review-spread{width:100%;background:#fcfdf8;color:#1c4277;padding:14px 20px;margin:0;border-radius:8px}
  .review-spread figcaption{font-weight:700}.review-months{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
  .review-months>div{padding-inline:12px}.review-months>div+div{border-left:1px solid #c6d4c3}
@@ -2623,11 +2629,13 @@ a:hover{color:inherit}
         <p class="role">代表（筆名）</p>
         <p class="nm">芽芽斗 守<span>めめと・まもる</span></p>
       </div>
-      <div class="profile-record"><h3><span class="tenure-label">大手IT企業での経験</span><span class="tenure-number">約<strong>16</strong>年</span></h3><dl>
-      <div><dt>デザイン</dt><dd>会員向けサービスの画面を設計。</dd></div>
-      <div><dt>経営</dt><dd>働きながら夜間の大学院でMBAを取得。</dd></div>
-      <div><dt>事業づくり</dt><dd>通販サイトの立ち上げや会員サービスの継続利用を促す施策を担当。</dd></div>
-      </dl></div>
+      <figure class="career-path"><figcaption>大手IT企業で歩んだ約16年</figcaption>
+       <ol>
+        <li><time>2010</time><div><strong>デザイナーとして入社</strong><p>会員向けサービスの画面を設計。</p></div></li>
+        <li><time>2016</time><div><strong>働きながらMBAを取得</strong><p>夜間の大学院で経営を学ぶ。</p></div></li>
+        <li><time>2023</time><div><strong>新サービスの立ち上げへ</strong><p>マーケティング計画を立案。開始後は広告出稿を担当。</p></div></li>
+       </ol>
+      </figure>
       <div class="prof-act">
         <button class="btn btn-white" type="button" data-career="toggle" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog"><span class="tg-o">詳しい経歴を見る</span><span class="tg-x">経歴を閉じる</span></button>
         <a class="tl" href="https://memetomamoru.vercel.app/" target="_blank" rel="noopener">個人の制作・活動を見る<span class="ext" aria-hidden="true">↗</span></a>
