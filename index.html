@@ -1511,6 +1511,20 @@ a:hover{color:inherit}
 .webmail .mail-address{user-select:all}
 .webmail button{color:var(--bl);background:transparent;border:1px solid currentColor;border-radius:24px;font:inherit;font-weight:600;padding:6px 14px;min-height:44px;margin:12px 6px 8px 0;cursor:pointer}
 .webmail textarea[hidden]{display:none}
+/* Keep the principles spread within a laptop viewport. */
+@media (min-width:900px) and (max-height:820px){
+ .site .scene.s6 .txt.mvv-board{padding-block:82px 24px}
+ .site .mvv-top{padding:20px 28px}
+ .site .mvv-mission,.site .mvv-vision{gap:10px}
+ .site .mvv-board .mvv-values{padding:18px 28px 20px}
+ .site .mvv-board .mvv-values>ol{margin-top:12px}
+ .site .mvv-board .mvv-values li{row-gap:6px}
+}
+/* When a spread needs extra height, let the reader finish it before snapping. */
+@media (min-width:900px) and (prefers-reduced-motion:no-preference){
+ html:has(.site.js:not(.mode-paged)){scroll-snap-type:y proximity}
+ .site.js:not(.mode-paged) .scene{scroll-snap-align:start;scroll-snap-stop:always}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -3123,7 +3137,7 @@ a:hover{color:inherit}
         var w = win.innerWidth, h = win.innerHeight;
         var ae = doc.activeElement;
         if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
-        if (mode === 'flow' && w === lastW && Math.abs(h - lastH) < 130) return;
+        if (w < 900 && mode === 'flow' && w === lastW && Math.abs(h - lastH) < 130) return;
         lastW = w; lastH = h; measure();
       }, 120);
     });
