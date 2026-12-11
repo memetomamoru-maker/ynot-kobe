@@ -1587,6 +1587,44 @@ a:hover{color:inherit}
  .site .mvv-vision::before{content:"→";display:grid;place-items:center;border:0;top:50%;bottom:auto;width:32px;height:32px;transform:translate(-50%,-50%);border-radius:50%;background:#e9f2e3;color:var(--dg);font-size:19px}
  }
  @media(max-width:899px){.site .mvv-board .mvv-values>ol{gap:18px}.site .mvv-board .mvv-values li+li{border-top:1px solid var(--rule);padding-top:16px}.deal-chart th,.deal-chart td{font-size:14px}}
+ 
+ /* The two corners repeat the company's mark: the client's business and our contribution. */
+ .site .mvv-top{gap:0;padding:0;align-items:stretch}
+ .site .mvv-mission,.site .mvv-vision{position:relative;padding:clamp(24px,3vw,48px);margin:0;justify-content:center}
+ .site .mvv-mission{isolation:isolate;background:#fbfcf6;overflow:hidden}
+ .mission-sign{position:absolute;right:6%;top:14%;width:35%;max-width:145px;aspect-ratio:1;z-index:-1}
+ .mission-sign i,.mission-sign b{position:absolute;border:solid #e1e9ec;border-width:9px;inset:16% 12% 0 0;clip-path:polygon(0 0,60% 0,60% 18%,82% 18%,82% 33%,100% 33%,100% 100%,0 100%)}
+ .mission-sign b{inset:1% 0 auto auto;width:32%;height:32%;border:solid #c7deb3;border-width:8px 8px 0 0;clip-path:none}
+ .site .mvv-vision{background:#193e72;border:0}
+ .site .mvv-vision::before{content:none}
+ .site .mvv-vision .mvv-label,.site .mvv-vision .mvv-label span,.site .mvv-board .mvv-vision h3{color:white}
+ .site .mvv-board .mvv-values{border:0;margin:0;padding:24px clamp(20px,3vw,48px);background:#eaf1e4}
+ .site .mvv-board .mvv-values>ol{margin-top:18px}
+ .site .mvv-values li{border-left:3px solid #72a55c;padding-left:14px}
+ .site .profile-record{grid-column:1/-1;width:100%;border-block:1px solid currentColor;padding-block:12px}
+ .profile-record h3{font-size:16px;display:flex;align-items:baseline;gap:10px}.profile-record h3 strong{font:650 40px/1.1 Arial,sans-serif}
+ .profile-record dl{margin:8px 0 0}.profile-record dl>div{display:grid;grid-template-columns:6em 1fr;gap:10px;padding-block:5px;line-height:1.6;font-size:15px}.profile-record dt{font-weight:bold}.profile-record dd{margin:0}
+ .site .review-spread{width:100%;background:#fcfdf8;color:#1c4277;padding:14px 20px;margin:0;border-radius:8px}
+ .review-spread figcaption{font-weight:700}.review-months{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+ .review-months>div{padding-inline:12px}.review-months>div+div{border-left:1px solid #c6d4c3}
+ .site .work-overview .review-months h4{font-size:14px;color:#456148;margin:0 0 4px}
+ .site .work-overview .review-months p{font-size:14px;color:#253a49;margin:0;line-height:1.55}
+ .review-months strong{font:700 30px/1.2 Arial,sans-serif;color:#214778}
+ .review-cycle{display:grid;gap:10px;list-style:none;padding:0;margin:0}.review-cycle li{display:grid;grid-template-columns:5em 1fr;gap:12px;align-items:baseline;font-size:15px;line-height:1.65}
+ .review-cycle b{color:#dbf3c8;border-bottom:1px solid #94b79c}
+ @media(max-width:899px){
+ .site .mvv-mission,.site .mvv-vision,.site .mvv-board .mvv-values{padding:22px 18px}
+ .site .mvv-board .mvv-values li+li{border-top:0;padding-top:0}
+ .site .mvv-top{gap:0}.site .mvv-board .mvv-vision{margin:0}
+ .review-cycle li{grid-template-columns:4.5em 1fr;gap:8px}
+ .site .review-spread{padding:14px}.review-months>div{padding-inline:6px}
+ }
+ .site #strengths .review-spread{margin-block:16px 18px}
+ .site #strengths .review-months p{margin:0;line-height:1.6;font-size:15px}
+ .site #strengths .review-months>div{display:grid;gap:2px}
+ .site #strengths .review-months p:last-child{border-top:1px solid #d4ddcf;margin-top:4px;padding-top:4px}
+ .site #strengths .review-months p:last-child strong{padding-left:6px}
+ .site .mvv-board .mvv-values li h3{margin:0}
 </style>
 <script type="application/ld+json">
 {
@@ -2471,13 +2509,12 @@ a:hover{color:inherit}
 </ol>
   </div></div>
   <div class="side"><div class="work-overview"><h3>公開後の改善（PDCA）</h3>
-    <p>代表がアクセス解析と営業の記録を照らし合わせ、改善の優先順位を決めます。</p>
-    <figure class="deal-chart"><figcaption>広告から月10件の商談を目指す例</figcaption>
-     <table><thead><tr><td></td><th scope="col">前月</th><th scope="col">今月</th></tr></thead><tbody>
-      <tr><th scope="row">問い合わせ</th><td>20件<i style="--length:62.5%"></i></td><td>32件<i style="--length:100%"></i></td></tr>
-      <tr><th scope="row">商談</th><td>5件<i style="--length:15.625%"></i></td><td>5件<i style="--length:15.625%"></i></td></tr>
-     </tbody></table></figure>
-    <p>商談は5件のまま。営業の方に理由を聞き、対応地域外からの相談が多ければ、代表も広告代理店との打ち合わせに同席します。配信地域を見直し、翌月の商談数で効果を確かめます。</p>
+    <figure class="review-spread"><figcaption>広告から月10件の商談を目指す例</figcaption>
+    <div class="review-months"><div><h4>前月</h4><p>問い合わせ <b>20</b>件</p><p>商談 <strong>5</strong>件</p></div><div><h4>今月</h4><p>問い合わせ <b>32</b>件</p><p>商談 <strong>5</strong>件</p></div></div>
+    </figure>
+    <ol class="review-cycle"><li><b>調べる</b><span>商談に進まなかった理由を、アクセス解析と営業の記録から探ります。</span></li>
+    <li><b>見直す</b><span>対応地域外からの相談が多ければ、代表も代理店との打ち合わせに同席し、配信地域を見直します。</span></li>
+    <li><b>確かめる</b><span>翌月の商談数が目標の10件に近づいたかを確かめます。</span></li></ol>
     <div class="work-links">
       <a class="work-pricing" href="#pricing" data-go="3">料金と支援例を見る<span aria-hidden="true">↓</span></a>
     </div>
@@ -2572,12 +2609,11 @@ a:hover{color:inherit}
         <p class="role">代表（筆名）</p>
         <p class="nm">芽芽斗 守<span>めめと・まもる</span></p>
       </div>
-      <p class="intro">大手IT企業で約16年。デザイナーを経て、プロジェクトマネージャーとしてWebサービスの企画・制作を統括。</p>
-      <ul class="hl">
-        <li>オンラインストアの立ち上げ</li>
-        <li>会員サービスの新規入会促進と継続率の改善</li>
-        <li>MBA（経営管理修士）取得</li>
-      </ul>
+      <div class="profile-record"><h3>大手IT企業での経験<span>約<strong>16</strong>年</span></h3><dl>
+      <div><dt>デザイン</dt><dd>会員向けサービスの画面を設計。</dd></div>
+      <div><dt>経営</dt><dd>働きながら夜間の大学院でMBAを取得。</dd></div>
+      <div><dt>事業づくり</dt><dd>通販サイトの立ち上げや会員サービスの継続利用を促す施策を担当。</dd></div>
+      </dl></div>
       <div class="prof-act">
         <button class="btn btn-white" type="button" data-career="toggle" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog"><span class="tg-o">詳しい経歴を見る</span><span class="tg-x">経歴を閉じる</span></button>
         <a class="tl" href="https://memetomamoru.vercel.app/" target="_blank" rel="noopener">個人の制作・活動を見る<span class="ext" aria-hidden="true">↗</span></a>
@@ -2654,7 +2690,7 @@ a:hover{color:inherit}
   <div class="side mvv-backdrop" aria-hidden="true"></div>
   <div class="panel"><div class="txt mvv-board"><div class="mvv-sheet">
     <div class="mvv-top">
-      <div class="mvv-mission">
+      <div class="mvv-mission"><div class="mission-sign" aria-hidden="true"><i></i><b></b></div>
         <p class="mvv-label"><span class="en" lang="en">MISSION</span><span>私たちの使命</span></p>
         <h2 id="t6" tabindex="-1"><span>伝わりにくいものを</span><span>伝わるかたちにする。</span></h2>
       </div>
