@@ -1572,6 +1572,10 @@ a:hover{color:inherit}
   .faq-topics svg{width:25px;height:25px;flex-shrink:0}
   .faq-topics button[aria-pressed=true]::after{font-size:10px;top:4px;right:5px}
  }
+ .site .s1 .say .advisor-summary{width:min(100%,32rem);max-width:none;text-wrap:pretty;margin-inline:auto}
+ .site .s1 .say .path-links{width:min(100%,32rem);margin:4px auto 0;gap:8px 22px}
+ @media(min-width:900px){.site .scene.s1 .say .consult-art{width:min(100%,480px);max-height:clamp(150px,27vh,240px)}}
+ @media(max-width:540px){.site .s1 .say .path-links{flex-direction:row;align-items:center;gap:4px 16px}}
 </style>
 <script type="application/ld+json">
 {
@@ -2434,11 +2438,9 @@ a:hover{color:inherit}
 <path d="m247 181 0 20m-71-16h53m-57 4h48m-52 4h40" stroke="#70aa9b" stroke-width="1.5"/>
 <path fill="#398453" d="m272 196 54-18 2 3-54 18-8-1z"/>
 </svg>
-      <p class="say-b">「新しい取引先を増やしたい」「通販の売上を伸ばしたい」。まずは貴社の事業について伺い、Webで何に取り組むかを一緒に考えます。</p>
-      <p class="say-b">例えば「実物はどこで見られますか」という問い合わせが多ければ、商品ページから近くの取扱店を探せるようにします。</p>
-      <p class="say-b">Web顧問として、こうした企画からサイトの制作まで代表が担当します。公開後も店頭の方にお話を伺い、実際に来店につながったかを確かめながら改善を続けます。</p>
-      <div class="path-links"><button class="path-open" type="button" data-story="routes" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog">導線設計の例を見る<span aria-hidden="true">＋</span></button>
-      <a class="next-flow" href="#strengths" data-go="2">ご相談の流れを見る　↓</a></div>
+      <p class="say-b advisor-summary">事業の目標を伺い、代表がWebサイトの企画から制作まで担当します。公開後も売上や問い合わせを見ながら改善を続けます。</p>
+      <div class="path-links"><button class="path-open" type="button" data-story="routes" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog">導線設計の例<span aria-hidden="true">＋</span></button>
+      <a class="next-flow" href="#strengths" data-go="2">ご相談の流れ　↓</a></div>
     </div>
   </div>
   <div class="panel"><div class="txt">
@@ -2758,8 +2760,8 @@ a:hover{color:inherit}
 
 <template id="routes-example">
   <div class="journeys">
-    <p class="detail-lead">「花屋の集客はSNSだけで十分ですか？」</p>
-    <p>今日お店に来てほしいのか、母の日の予約を増やしたいのか。同じ花屋さんでも目的によってサイトとSNSの使い方は変わります。</p>
+    <p class="detail-lead">お客さまが来店・予約するまで</p>
+    <p>例えば花屋さんなら、今日お店に来てほしいのか、母の日の予約を増やしたいのかで案内先が変わります。</p>
     <section><h3>近所の方に来店してほしい</h3>
       <div class="journey"><span>お店のサイト</span><i aria-hidden="true">→</i><span>SNS</span><i aria-hidden="true">→</i><strong>来店</strong></div>
       <p>その日に入荷した花をお店の方がSNSで紹介しているなら、サイトの営業時間や地図のそばに「今日の入荷を見る」というリンクを設けます。お店に出かける前にどんな花が並んでいるかを確認できます。</p>
@@ -2767,6 +2769,10 @@ a:hover{color:inherit}
     <section><h3>母の日の花束の予約を増やしたい</h3>
       <div class="journey"><span>SNS</span><i aria-hidden="true">→</i><span>予約ページ</span><i aria-hidden="true">→</i><strong>予約完了</strong></div>
       <p>母の日の花束を紹介するSNSの投稿から、お店の予約ページに直接案内します。花束の写真や価格を見ながら受け取り日を選び、その場で予約できるようにします。</p>
+    </section>
+    <section><h3>商品を見た方に取扱店を案内したい</h3>
+      <div class="journey"><span>商品ページ</span><i aria-hidden="true">→</i><span>取扱店の地図</span><i aria-hidden="true">→</i><strong>来店</strong></div>
+      <p>「実物はどこで見られますか」という問い合わせが多ければ、商品ページから近くの取扱店を探せるようにします。公開後は店頭の方に、サイトを見て来店したお客さまがいたかを伺います。</p>
     </section>
     <p class="journey-end">店頭の案内やチラシも含めてお客さまとの接点を一つずつ書き出します。今ある予約の仕組みで足りるなら新しいサイトはつくりません。</p>
   </div>
