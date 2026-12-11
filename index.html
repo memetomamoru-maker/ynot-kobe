@@ -1601,9 +1601,12 @@ a:hover{color:inherit}
  .site .mvv-board .mvv-values{border:0;margin:0;padding:24px clamp(20px,3vw,48px);background:#eaf1e4}
  .site .mvv-board .mvv-values>ol{margin-top:18px}
  .site .mvv-values li{border-left:3px solid #72a55c;padding-left:14px}
- .site .profile-record{grid-column:1/-1;width:100%;border-block:1px solid currentColor;padding-block:12px}
- .profile-record h3{font-size:16px;display:flex;align-items:baseline;gap:10px}.profile-record h3 strong{font:650 40px/1.1 Arial,sans-serif}
- .profile-record dl{margin:8px 0 0}.profile-record dl>div{display:grid;grid-template-columns:6em 1fr;gap:10px;padding-block:5px;line-height:1.6;font-size:15px}.profile-record dt{font-weight:bold}.profile-record dd{margin:0}
+ .site .profile-record{grid-column:1/-1;width:100%;display:grid;grid-template-columns:minmax(108px,.76fr) minmax(0,2fr);align-items:center;gap:clamp(16px,2vw,32px);padding:clamp(17px,2vw,28px);color:#213e34;background:#f3f8e9;border-radius:3px 18px 3px 3px}
+ .profile-record h3{display:flex;flex-direction:column;gap:5px;align-items:flex-start;color:#204d41}
+ .tenure-label{font-size:13px;font-weight:600}.tenure-number{font-size:16px;line-height:1.1;white-space:nowrap}.tenure-number strong{font:600 clamp(44px,4.4vw,66px)/1 Arial,sans-serif;letter-spacing:-.06em;margin-inline:3px}
+ .profile-record dl{display:grid;gap:12px;margin:0}.profile-record dl>div{padding-left:13px;border-left:3px solid #a6c08a}
+ .profile-record dt{font-size:14px;font-weight:700;color:#294c36}.profile-record dd{margin:2px 0 0;font-size:14px;line-height:1.65}
+ @media(max-width:899px){.site .profile-record{grid-template-columns:1fr;gap:16px}.profile-record h3{flex-direction:row;align-items:baseline;justify-content:space-between}.profile-record dl>div{display:grid;grid-template-columns:5.2em 1fr;gap:8px}.profile-record dd{margin:0}}
  .site .review-spread{width:100%;background:#fcfdf8;color:#1c4277;padding:14px 20px;margin:0;border-radius:8px}
  .review-spread figcaption{font-weight:700}.review-months{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
  .review-months>div{padding-inline:12px}.review-months>div+div{border-left:1px solid #c6d4c3}
@@ -1625,6 +1628,18 @@ a:hover{color:inherit}
  .site #strengths .review-months p:last-child{border-top:1px solid #d4ddcf;margin-top:4px;padding-top:4px}
  .site #strengths .review-months p:last-child strong{padding-left:6px}
  .site .mvv-board .mvv-values li h3{margin:0}
+ .site #strengths .inquiry-figure{width:100%;margin:14px 0 18px;padding:clamp(14px,1.5vw,23px);background:#fafcf5;color:#193f79;border-radius:9px}
+ .inquiry-figure figcaption small{display:block;font-size:13px;line-height:1.5;color:#46594f}
+ .inquiry-figure figcaption strong{display:block;margin:8px 0 14px;font-size:clamp(22px,2vw,32px);line-height:1.4;letter-spacing:.01em}
+ .inquiry-figure em{font-style:normal;background:linear-gradient(transparent 72%,#cce7ad 72%)}
+ .month-plot{display:grid;gap:10px}.month-caption{display:flex;align-items:baseline;gap:12px;color:#3b4f49;font-size:13px;margin-bottom:4px}
+ .unit-strip{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:2px}
+ .unit-strip i{height:13px;border-radius:2px;background:#cedbd2}.unit-strip i.converted,.plot-key i{background:#21477e}
+ .plot-key{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:10px;color:#42534c;font-size:12px;line-height:1.5}
+ .plot-key i{display:inline-block;width:9px;height:9px;margin-right:4px}
+ .inquiry-decision h4{font-size:clamp(16px,1.35vw,21px);line-height:1.55;color:white}
+ .site #strengths .inquiry-decision p{margin:7px 0 0;font-size:15px;line-height:1.75}
+ @media(max-width:899px){.site #strengths .inquiry-figure{margin-block:16px 22px}.unit-strip{gap:1px}}
 </style>
 <script type="application/ld+json">
 {
@@ -2509,12 +2524,11 @@ a:hover{color:inherit}
 </ol>
   </div></div>
   <div class="side"><div class="work-overview"><h3>公開後の改善（PDCA）</h3>
-    <figure class="review-spread"><figcaption>広告から月10件の商談を目指す例</figcaption>
-    <div class="review-months"><div><h4>前月</h4><p>問い合わせ <b>20</b>件</p><p>商談 <strong>5</strong>件</p></div><div><h4>今月</h4><p>問い合わせ <b>32</b>件</p><p>商談 <strong>5</strong>件</p></div></div>
+    <figure class="inquiry-figure">
+     <figcaption><small>広告から月10件の商談を目指す例</small><strong>問い合わせは12件増。<br>商談は<em>5件のまま。</em></strong></figcaption>
+     <div class="month-plot"><div class="month-line"><div class="month-caption"><b>前月</b><span>問い合わせ20件 · 商談5件</span></div><div class="unit-strip" aria-hidden="true"><i class="converted"></i><i class="converted"></i><i class="converted"></i><i class="converted"></i><i class="converted"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="month-line"><div class="month-caption"><b>今月</b><span>問い合わせ32件 · 商談5件</span></div><div class="unit-strip" aria-hidden="true"><i class="converted"></i><i class="converted"></i><i class="converted"></i><i class="converted"></i><i class="converted"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="plot-key"><span>1マス＝問い合わせ1件</span><span><i></i>うち商談に進んだ件数</span></div>
     </figure>
-    <ol class="review-cycle"><li><b>調べる</b><span>商談に進まなかった理由を、アクセス解析と営業の記録から探ります。</span></li>
-    <li><b>見直す</b><span>対応地域外からの相談が多ければ、代表も代理店との打ち合わせに同席し、配信地域を見直します。</span></li>
-    <li><b>確かめる</b><span>翌月の商談数が目標の10件に近づいたかを確かめます。</span></li></ol>
+    <div class="inquiry-decision"><h4>広告費を増やす前に、商談に進まなかった理由を探ります。</h4><p>代表がアクセス解析と営業の記録を確認。対応地域外の相談が多ければ、代理店との打ち合わせに同席して配信地域を見直します。効果は翌月の商談数で確かめます。</p></div>
     <div class="work-links">
       <a class="work-pricing" href="#pricing" data-go="3">料金と支援例を見る<span aria-hidden="true">↓</span></a>
     </div>
@@ -2609,7 +2623,7 @@ a:hover{color:inherit}
         <p class="role">代表（筆名）</p>
         <p class="nm">芽芽斗 守<span>めめと・まもる</span></p>
       </div>
-      <div class="profile-record"><h3>大手IT企業での経験<span>約<strong>16</strong>年</span></h3><dl>
+      <div class="profile-record"><h3><span class="tenure-label">大手IT企業での経験</span><span class="tenure-number">約<strong>16</strong>年</span></h3><dl>
       <div><dt>デザイン</dt><dd>会員向けサービスの画面を設計。</dd></div>
       <div><dt>経営</dt><dd>働きながら夜間の大学院でMBAを取得。</dd></div>
       <div><dt>事業づくり</dt><dd>通販サイトの立ち上げや会員サービスの継続利用を促す施策を担当。</dd></div>
