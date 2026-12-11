@@ -1525,6 +1525,10 @@ a:hover{color:inherit}
  html:has(.site.js:not(.mode-paged)){scroll-snap-type:y proximity}
  .site.js:not(.mode-paged) .scene{scroll-snap-align:start;scroll-snap-stop:always}
 }
+ .contact-invite{width:100%;display:grid;justify-items:start;gap:14px}
+ .contact-invite p{font-size:14px;line-height:1.75}
+ @media(min-width:900px){.site .scene.s5>.side{justify-content:center}}
+ @media(max-width:899px){.contact-invite .btn{width:100%;min-height:52px}}
 </style>
 <script type="application/ld+json">
 {
@@ -2684,38 +2688,11 @@ a:hover{color:inherit}
 </section>
 
 <section class="scene s5" id="contact" data-name="お問い合わせ・会社概要" aria-labelledby="t5">
-  <div class="side" data-nopage="1">
-    <form class="cf" novalidate data-nopage="1" data-delivery="mailto" data-endpoint="/api/contact" aria-labelledby="t5">
-      <div class="f f-half"><label for="cf-company">会社名・屋号<span class="opt">任意</span></label><input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="100"></div>
-      <div class="f f-half"><label for="cf-name">お名前<span class="req">必須</span></label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
-      <div class="f f-half"><label for="cf-email">メールアドレス<span class="req">必須</span></label><input id="cf-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
-      <div class="f f-half"><label for="cf-url">WebサイトのURL<span class="opt">任意</span></label><input id="cf-url" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://" aria-describedby="e-url"><p class="err" id="e-url"></p></div>
-      <div class="f"><label for="cf-budget">月額のご予算（税別）<span class="opt">任意</span></label>
-        <select id="cf-budget" name="budget">
-          <option value="">選択しない</option>
-          <option>15万円程度</option>
-          <option>30万円程度</option>
-          <option>50万円以上</option>
-          <option>相談して決めたい</option>
-        </select></div>
-      <div class="f"><label for="cf-message">ご相談内容<span class="req">必須</span></label><span class="start-hint" id="start-hint">ご希望の開始時期や公開日があればお知らせください。対応の可否と着手時期の目安をお伝えします。</span><textarea id="cf-message" name="message" rows="4" maxlength="4000" required aria-describedby="start-hint e-message"></textarea><p class="err" id="e-message"></p></div>
-      <div class="hp" aria-hidden="true"><label for="cf-nick">この欄には何も入力しないでください</label><input id="cf-nick" name="nickname" type="text" tabindex="-1" autocomplete="off"></div>
-      <div class="f f-send">
-        <p class="mail-note" id="mail-note">メールの下書きが開きます。内容をご確認のうえ、メールアプリで送信してください。</p>
-        <button class="btn btn-blue" type="submit" aria-describedby="mail-note"><span class="s-send">送信する</span><span class="s-mail">相談メールを作成する</span></button>
-        <details class="webmail">
-          <summary>メールアプリが開かない方へ</summary>
-          <p>普段お使いのメールで下の宛先にお送りください。上の入力内容をコピーして本文に貼り付けられます。</p>
-          <p>宛先　<strong class="mail-address"></strong></p>
-          <button type="button" data-copy="address">宛先をコピー</button>
-          <button type="button" data-copy="body">入力内容をコピー</button>
-          <p role="status" class="copy-status"></p>
-          <textarea hidden readonly rows="6" aria-label="コピー用の文章"></textarea>
-        </details>
-        <p class="purpose">ご入力いただいた内容は、お問い合わせへの返信にのみ使用します。</p>
-        <p class="cf-status" role="status" aria-live="polite"></p>
-      </div>
-    </form>
+  <div class="side">
+    <div class="contact-invite">
+      <a class="btn btn-blue" href="https://docs.google.com/forms/d/e/1FAIpQLSfydMc0Tq2JBdXHc_dDASVfqUgLstg2t5ojQ6c7nKNZBH0WqQ/viewform">相談フォームを開く <span aria-hidden="true">↗</span></a>
+      <p>Googleフォームが開きます。ログインは不要です。</p>
+    </div>
   </div>
   <div class="panel"><div class="txt">
     <h2 id="t5" class="h-sec" tabindex="-1">お問い合わせ</h2>
@@ -3162,7 +3139,6 @@ a:hover{color:inherit}
       doc.documentElement.style.overflow = detailOverflow;
       if (detailTrigger) detailTrigger.setAttribute('aria-expanded', 'false');
       if (detailConsult) {
-        var budget = root.querySelector('[name="budget"]'); if (budget && detailBudget) budget.value = detailBudget;
         go(n - 1, { focus: true, queue: true, instant: win.innerWidth < 900 });
       } else {
         win.scrollTo(0, detailScroll);
@@ -3230,102 +3206,6 @@ a:hover{color:inherit}
       },{once:true});
     }
 
-    /* contact form */
-    var form = root.querySelector('.cf');
-    if (form) (function () {
-      var started = Date.now(), sending = false, mailto = form.getAttribute('data-delivery') !== 'api', hold = false;
-      if (mailto) form.classList.add('is-mailto');
-      var btn = form.querySelector('button[type="submit"]'), status = form.querySelector('.cf-status');
-      var F = function (n) { return form.elements[n]; };
-      var MSG = { name: 'お名前を入力してください。', email: 'メールアドレスを入力してください。', email2: 'メールアドレスの形式を確認してください。', url: 'URLの形式を確認してください。', message: 'ご相談内容を入力してください。' };
-      function setErr(n, msg) {
-        var el = F(n), p = doc.getElementById('e-' + n);
-        if (p) p.textContent = msg || '';
-        if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
-      }
-      function say(text, cls) { status.className = 'cf-status' + (cls ? ' ' + cls : ''); status.textContent = text || ''; }
-      function values() {
-        return { company: F('company').value.trim(), name: F('name').value.trim(), email: F('email').value.trim(), url: F('url').value.trim(), budget: F('budget').value, message: F('message').value.trim() };
-      }
-      function validate(v) {
-        var bad = [];
-        setErr('name', v.name ? '' : MSG.name); if (!v.name) bad.push('name');
-        var em = !v.email ? MSG.email : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email) ? '' : MSG.email2);
-        setErr('email', em); if (em) bad.push('email');
-        var u = v.url && !/^(https?:\/\/)?[^\s.]+\.[^\s]+$/i.test(v.url) ? MSG.url : '';
-        setErr('url', u); if (u) bad.push('url');
-        setErr('message', v.message ? '' : MSG.message); if (!v.message) bad.push('message');
-        return bad;
-      }
-      function toMailto() {
-        mailto = true; form.classList.add('is-mailto');
-        say('フォームから送信できませんでした。「相談メールを作成する」を押してメールでお問い合わせください。', 'ng');
-      }
-      var to = ['ynotkobe.llc', 'gmail.com'].join('@');
-      function mailBody(v) {
-        return ['会社名・屋号：' + (v.company || '（未記入）'), 'お名前：' + v.name, 'メールアドレス：' + v.email, 'WebサイトのURL：' + (v.url || '（未記入）'), '月額のご予算：' + (v.budget || '（未選択）'), '', 'ご相談内容：', v.message].join('\n');
-      }
-      var webmail = form.querySelector('.webmail');
-      var copyStatus = webmail.querySelector('.copy-status');
-      var manual = webmail.querySelector('textarea');
-      webmail.querySelector('.mail-address').textContent = to;
-      webmail.addEventListener('click', async function(e) {
-        var button = e.target.closest('[data-copy]');
-        if (!button) return;
-        var address = button.dataset.copy === 'address';
-        var text = address ? to : mailBody(values());
-        manual.hidden = true;
-        try {
-          await win.navigator.clipboard.writeText(text);
-          copyStatus.textContent = address ? '宛先をコピーしました。' : '入力内容をコピーしました。メールの本文に貼り付けて送信してください。';
-        } catch (_) {
-          manual.value = text;
-          manual.hidden = false;
-          manual.focus();
-          manual.select();
-          copyStatus.textContent = '下の文章を選択してコピーしてください。';
-        }
-      });
-      function openMail(v) {
-        var body = mailBody(v);
-        win.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('YNOT ! KOBE へのご相談') + '&body=' + encodeURIComponent(body);
-      }
-      ['name', 'email', 'url', 'message'].forEach(function (n) {
-        F(n).addEventListener('input', function () { if (F(n).getAttribute('aria-invalid')) setErr(n, ''); });
-      });
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (sending || hold) return;
-        var v = values(), bad = validate(v);
-        if (bad.length) { say('入力内容を確認してください。', 'ng'); F(bad[0]).focus(); measure(); return; }
-        if (mailto) { say(''); openMail(v); return; }
-        sending = true; btn.disabled = true; say('送信しています…');
-        var payload = { company: v.company, name: v.name, email: v.email, url: v.url, budget: v.budget, message: v.message, nickname: F('nickname').value, elapsed: Date.now() - started };
-        var done = function () { sending = false; btn.disabled = false; measure(); };
-        var req;
-        try { req = win.fetch(form.getAttribute('data-endpoint'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); }
-        catch (err) { toMailto(); done(); return; }
-        req.then(function (r) {
-          return r.json().catch(function () { return {}; }).then(function (j) { return { s: r.status, j: j || {} }; });
-        }).then(function (o) {
-          if (o.s === 200 && o.j.ok === true) {
-            form.reset(); started = Date.now(); hold = true;
-            setTimeout(function () { hold = false; }, 1500);
-            say('送信しました。内容を確認してご連絡します。', 'ok');
-          } else if (o.s === 400 && o.j.fields) {
-            var first = null;
-            Object.keys(o.j.fields).forEach(function (n) { if (F(n) && doc.getElementById('e-' + n)) { setErr(n, MSG[n] || '入力内容を確認してください。'); first = first || n; } });
-            say('入力内容を確認してください。', 'ng'); if (first) F(first).focus();
-          } else if (o.s === 429) {
-            say('送信回数が上限に達しました。少し時間をおいてからお試しください。', 'ng');
-          } else if (o.s === 404 || o.s === 501 || o.s === 503) {
-            toMailto();
-          } else {
-            say('送信できませんでした。入力内容はそのままです。時間をおいて再度お試しください。', 'ng');
-          }
-        }).catch(function () { say('送信できませんでした。入力内容はそのまま残っています。通信状況を確認して、もう一度お試しください。', 'ng'); }).then(done);
-      });
-    })();
     measure();
     var mobileMvStarted = false;
     function initMobileMv() {
