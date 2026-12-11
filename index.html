@@ -1547,6 +1547,15 @@ a:hover{color:inherit}
   .site:not(.mode-paged) .scene.s5:not(.s0):not(.s6):not(.s7)>.side{order:1;padding-block:36px var(--section-space);margin:0}
   .contact-company h3{margin-bottom:20px}
  }
+
+ .site .faq-intro{padding-top:0}
+ .faq-waterfront{display:block;width:min(100%,340px);height:auto;margin-top:clamp(24px,4vh,44px)}
+ @media(max-width:899px){
+  .site .scene.s7 .txt.faq-board{gap:20px}
+  .site .faq-intro{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .site .faq-intro h2{font-size:clamp(24px,5.8vw,30px);line-height:1.4}
+  .faq-waterfront{width:clamp(80px,27vw,160px);margin:0}
+ }
 </style>
 <script type="application/ld+json">
 {
@@ -1580,6 +1589,21 @@ a:hover{color:inherit}
 <rect x="481" y="524" width="52" height="7" fill="#193f79"/>
 <path fill="none" stroke="#fffef4" stroke-width="3" d="M429 590H610M391 597H554"/>
 </g>
+<g id="kobe-waterfront">
+        <path fill="#deecd6" d="M0 55 35 41l15 2 24-12 19 8 38-19 21 8 13-3 38 19 39-12 35 16 34-10 49 17v13H0Z"/>
+        <circle cx="299" cy="21" r="10" fill="#98c978"/>
+        <g stroke="#234a78" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M1 68h358M16 68V57h14v11m6 0V48h17v20m4 0V54h10v14m4 0V44h14v24m4 0V51h13v17m7 0V38h23v30m-19-24h14m-14 6h14m-14 6h14m12 12V53h16v15m52 0V54h16v14m96 0V52h13v16m5 0V44h16v24m7 0V57h10v11" fill="#f3f9ea"/>
+          <path d="M159 68q15-26 3-51h22q-12 25 3 51z" fill="#f3f9ea"/>
+          <path d="m163 18 20 50m0-50-20 50m10-50v50m-8-35h16m-17 23h18m-20 6h22m-11-55V3"/>
+          <path d="M161 10h24v7h-24z" fill="#234a78"/>
+          <path d="M222 65q24-8 40-34 1 23 12 34z" fill="#f3f9ea"/>
+          <path d="m232 64 30-33-20 33 20-33-11 33 11-33-2 33m-35 1 40-14m-30 14 32-9m-39 5 43 4"/>
+          <path d="M277 68q9-4 21-36 15 14 15 36z" fill="#f3f9ea"/>
+          <path d="M298 39q8 10 9 22m-16-6h13m-17 6h19M44 76h30m8 0h7m50 4h21m9-5h15m39 1h39m6 0h8m14 5h15"/>
+          <path d="m48 17 4 3 4-3m9-6 3 2 3-2m148 9 4 3 4-3" stroke="#438347"/>
+        </g>
+      </g>
 <g id="kobe-original">
 <rect x="0" y="0" width="800" height="680" fill="#dff2e9"/>
 <circle cx="583" cy="173" r="98" fill="#b4da69"/>
@@ -2561,21 +2585,7 @@ a:hover{color:inherit}
     <div class="founding-entry">
       <p>生まれ育った神戸で妻と小さな会社を始めます。社名のYNOTは「Why not?」に由来します。</p>
       <button class="btn btn-blue" type="button" data-story="founding" aria-haspopup="dialog" aria-expanded="false" aria-controls="detail-dialog">創業の想いと社名の由来<span aria-hidden="true">→</span></button>
-      <svg class="kobe-horizon" viewBox="0 0 360 86" fill="none" aria-hidden="true" focusable="false">
-        <path fill="#deecd6" d="M0 55 35 41l15 2 24-12 19 8 38-19 21 8 13-3 38 19 39-12 35 16 34-10 49 17v13H0Z"/>
-        <circle cx="299" cy="21" r="10" fill="#98c978"/>
-        <g stroke="#234a78" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M1 68h358M16 68V57h14v11m6 0V48h17v20m4 0V54h10v14m4 0V44h14v24m4 0V51h13v17m7 0V38h23v30m-19-24h14m-14 6h14m-14 6h14m12 12V53h16v15m52 0V54h16v14m96 0V52h13v16m5 0V44h16v24m7 0V57h10v11" fill="#f3f9ea"/>
-          <path d="M159 68q15-26 3-51h22q-12 25 3 51z" fill="#f3f9ea"/>
-          <path d="m163 18 20 50m0-50-20 50m10-50v50m-8-35h16m-17 23h18m-20 6h22m-11-55V3"/>
-          <path d="M161 10h24v7h-24z" fill="#234a78"/>
-          <path d="M222 65q24-8 40-34 1 23 12 34z" fill="#f3f9ea"/>
-          <path d="m232 64 30-33-20 33 20-33-11 33 11-33-2 33m-35 1 40-14m-30 14 32-9m-39 5 43 4"/>
-          <path d="M277 68q9-4 21-36 15 14 15 36z" fill="#f3f9ea"/>
-          <path d="M298 39q8 10 9 22m-16-6h13m-17 6h19M44 76h30m8 0h7m50 4h21m9-5h15m39 1h39m6 0h8m14 5h15"/>
-          <path d="m48 17 4 3 4-3m9-6 3 2 3-2m148 9 4 3 4-3" stroke="#438347"/>
-        </g>
-      </svg>
+      <svg class="kobe-horizon" viewBox="0 0 360 86" fill="none" aria-hidden="true" focusable="false"><use href="#kobe-waterfront"/> </svg>
     </div>
     <div class="founding-copy" id="founding-story">
       <article class="letter">
@@ -2645,10 +2655,8 @@ a:hover{color:inherit}
  <div class="side" aria-hidden="true"></div>
  <div class="panel"><div class="txt faq-board">
   <div class="faq-intro">
-   <p class="faq-eyebrow en" lang="en">FAQ</p>
    <h2 id="t-faq" tabindex="-1">よくあるご質問</h2>
-   
-   <a class="btn" href="#contact" data-go="7">相談する</a>
+   <svg class="faq-waterfront" fill="none" viewBox="0 0 360 86" aria-hidden="true" focusable="false"><use href="#kobe-waterfront"/></svg>
   </div>
   <div class="faq-scroll" data-nopage="1" role="region" aria-label="よくあるご質問と回答" tabindex="0">
    <div class="faq-list">
