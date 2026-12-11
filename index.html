@@ -1642,6 +1642,15 @@ a:hover{color:inherit}
  .inquiry-decision h4{font-size:clamp(16px,1.35vw,21px);line-height:1.55;color:white}
  .site #strengths .inquiry-decision p{margin:7px 0 0;font-size:15px;line-height:1.75}
  @media(max-width:899px){.site #strengths .inquiry-figure{margin-block:16px 22px}.unit-strip{gap:1px}}
+ .site #strengths .deal-results{width:100%;border-collapse:collapse;table-layout:fixed;color:inherit;font-variant-numeric:tabular-nums;margin:0}
+ .deal-results caption{text-align:left;font-size:15px;padding:0 0 12px}
+ .deal-results th,.deal-results td{padding:9px 12px;text-align:right;border:0;color:inherit}
+ .deal-results thead th{font-size:14px;font-weight:500}
+ .deal-results thead td,.deal-results tbody th{width:44%;text-align:left}
+ .deal-results tbody tr{border-top:1px solid rgba(255,255,255,.35)}
+ .deal-results tbody td{font-size:19px}.deal-results tbody th{font-size:16px;font-weight:500}
+ .deal-results tbody tr:last-child{background:#edf4e7;color:#1d406c}.deal-results tbody tr:last-child>*{font-weight:700}
+ .deal-followup h4{font-size:clamp(18px,1.55vw,25px);line-height:1.5}.site #strengths .deal-followup p{margin:8px 0 0;font-size:16px;line-height:1.8}
 </style>
 <script type="application/ld+json">
 {
@@ -2526,11 +2535,17 @@ a:hover{color:inherit}
 </ol>
   </div></div>
   <div class="side"><div class="work-overview"><h3>公開後の改善（PDCA）</h3>
-    <figure class="inquiry-figure">
-     <figcaption><small>広告から月10件の商談を目指す例</small><strong>問い合わせは12件増。<br>商談は<em>5件のまま。</em></strong></figcaption>
-     <div class="month-plot"><div class="month-line"><div class="month-caption"><b>前月</b><span>問い合わせ20件 · 商談5件</span></div><div class="unit-strip" aria-hidden="true"><i class="converted"></i><i class="converted"></i><i class="converted"></i><i class="converted"></i><i class="converted"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="month-line"><div class="month-caption"><b>今月</b><span>問い合わせ32件 · 商談5件</span></div><div class="unit-strip" aria-hidden="true"><i class="converted"></i><i class="converted"></i><i class="converted"></i><i class="converted"></i><i class="converted"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="plot-key"><span>1マス＝問い合わせ1件</span><span><i></i>うち商談に進んだ件数</span></div>
-    </figure>
-    <div class="inquiry-decision"><p>まず営業の方と問い合わせの内訳を調べます。対応地域外からの相談が多いと分かれば、代表も広告代理店との打ち合わせに同席します。配信地域を見直し、翌月の商談数で効果を確かめます。</p></div>
+    <table class="deal-results">
+      <caption>広告から月10件の商談を目指す例</caption>
+      <thead><tr><td></td><th scope="col">前月</th><th scope="col">今月</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">問い合わせ</th><td>20件</td><td>32件</td></tr>
+        <tr><th scope="row">商談</th><td>5件</td><td>5件</td></tr>
+      </tbody>
+    </table>
+    <div class="deal-followup"><h4>なぜ商談が増えなかったのか。</h4>
+      <p>代表がアクセス解析と営業の記録を照らし合わせます。対応地域外の相談が多ければ、広告代理店と配信地域を見直します。翌月は商談につながった件数で効果を確かめます。</p>
+    </div>
     <div class="work-links">
       <a class="work-pricing" href="#pricing" data-go="3">料金と支援例を見る<span aria-hidden="true">↓</span></a>
     </div>
