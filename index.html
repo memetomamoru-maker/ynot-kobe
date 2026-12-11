@@ -1576,6 +1576,17 @@ a:hover{color:inherit}
  .site .s1 .say .path-links{width:min(100%,32rem);margin:4px auto 0;gap:8px 22px}
  @media(min-width:900px){.site .scene.s1 .say .consult-art{width:min(100%,480px);max-height:clamp(150px,27vh,240px)}}
  @media(max-width:540px){.site .s1 .say .path-links{flex-direction:row;align-items:center;gap:4px 16px}}
+ .site .deal-chart{width:100%;margin:0;padding:14px 18px 16px;background:#163a70;border-radius:8px}
+ .deal-chart figcaption{font-weight:650;margin-bottom:10px}.deal-chart table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
+ .deal-chart th,.deal-chart td{text-align:left;padding:4px 8px 4px 0;vertical-align:middle}.deal-chart thead th{font-size:13px;font-weight:500}
+ .deal-chart tbody td{font-weight:700}.deal-chart i{display:block;height:5px;width:var(--length);margin-top:4px;background:#bad5e6;border-radius:2px}.deal-chart tr:last-child i{background:#b6dd97}
+ .site .mvv-board .mvv-label .en{font-size:14px;letter-spacing:.09em}
+ .site .mvv-board .mvv-values li{display:flex;flex-direction:column;gap:6px;grid-row:auto}
+ .site .mvv-board .mvv-values li p{max-width:28em}
+ @media(min-width:900px){
+ .site .mvv-vision::before{content:"→";display:grid;place-items:center;border:0;top:50%;bottom:auto;width:32px;height:32px;transform:translate(-50%,-50%);border-radius:50%;background:#e9f2e3;color:var(--dg);font-size:19px}
+ }
+ @media(max-width:899px){.site .mvv-board .mvv-values>ol{gap:18px}.site .mvv-board .mvv-values li+li{border-top:1px solid var(--rule);padding-top:16px}.deal-chart th,.deal-chart td{font-size:14px}}
 </style>
 <script type="application/ld+json">
 {
@@ -2452,22 +2463,21 @@ a:hover{color:inherit}
 <section class="scene s2" id="strengths" data-name="ご相談の流れ" aria-labelledby="t2">
   <div class="panel"><div class="txt">
     <h2 id="t2" class="h-sm" tabindex="-1">ご相談から公開まで</h2>
-    <p class="flow-owner">ご相談から制作まで代表が担当します。</p>
-    <ol class="advisory-steps" role="list"><li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M26 27h29v19H44v8l-9-8h-9z"/><path fill="white" d="M7 10h36v25H25l-10 8v-8H7z"/><path d="M15 19h20m-20 7h12"/></svg><div><h3>ご相談</h3><p>事業のお話を伺って目標を一緒に決めます。</p></div></li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M19 12h32v45H19z"/><path fill="white" d="M12 6h33v44H12z"/><path d="M20 17h17M20 24h11M20 38h7"/><path fill="#9bd17a" d="m30 42 2-8 19-19 6 6-19 19z"/><path d="m47 19 6 6"/></svg><div><h3>ご提案とお見積もり</h3><p>制作や改善の内容と費用をご提案します。</p></div></li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="10" width="52" height="38" rx="3" fill="white"/><path d="M5 20h52M11 15h1m5 0h1M35 28h14m-14 7h8"/><path fill="#d7edd0" d="M11 27h18v14H11z"/><path fill="#9bd17a" d="m40 37 17 9-8 2 4 8-5 2-4-9-5 5z"/></svg><div><h3>制作</h3><p>お客さまが購入や相談に進むために必要な情報を選び、文章とデザインに落とし込みます。</p></div></li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="10" width="45" height="37" rx="3" fill="white"/><path d="M6 20h45M12 15h1m5 0h1M14 28h21m-21 8h13"/><circle cx="45" cy="43" r="14" fill="#d7edd0"/><path stroke="#398344" stroke-width="3" d="m38 43 5 5 9-11"/></svg><div><h3>ご確認と公開</h3><p>内容と動作をご確認いただき、必要な修正を加えて公開します。</p></div></li>
+    <p class="flow-owner">代表が担当します。</p>
+    <ol class="advisory-steps" role="list"><li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M26 27h29v19H44v8l-9-8h-9z"/><path fill="white" d="M7 10h36v25H25l-10 8v-8H7z"/><path d="M15 19h20m-20 7h12"/></svg><div><h3>ご相談</h3><p>事業の目標を一緒に決めます。</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path fill="#d7edd0" d="M19 12h32v45H19z"/><path fill="white" d="M12 6h33v44H12z"/><path d="M20 17h17M20 24h11M20 38h7"/><path fill="#9bd17a" d="m30 42 2-8 19-19 6 6-19 19z"/><path d="m47 19 6 6"/></svg><div><h3>ご提案とお見積もり</h3><p>支援の範囲と費用をお伝えします。</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="10" width="52" height="38" rx="3" fill="white"/><path d="M5 20h52M11 15h1m5 0h1M35 28h14m-14 7h8"/><path fill="#d7edd0" d="M11 27h18v14H11z"/><path fill="#9bd17a" d="m40 37 17 9-8 2 4 8-5 2-4-9-5 5z"/></svg><div><h3>制作</h3><p>購入や相談に必要な情報を選び、ページをつくります。</p></div></li>
+<li><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#193f79" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="10" width="45" height="37" rx="3" fill="white"/><path d="M6 20h45M12 15h1m5 0h1M14 28h21m-21 8h13"/><circle cx="45" cy="43" r="14" fill="#d7edd0"/><path stroke="#398344" stroke-width="3" d="m38 43 5 5 9-11"/></svg><div><h3>ご確認と公開</h3><p>内容と動作をご確認いただいたうえで公開します。</p></div></li>
 </ol>
   </div></div>
   <div class="side"><div class="work-overview"><h3>公開後の改善（PDCA）</h3>
-    <p>代表がアクセス解析ツールのデータを分析し、営業の方と目標に届かない原因を探ります。どこから手をつけるか、何を基準に効果を確かめるかを決めて改善計画を立てます。</p>
-    <table class="results-example">
-      <caption>広告から月10件の商談を目指す例</caption>
-      <thead><tr><td></td><th scope="col">前月</th><th scope="col">今月</th></tr></thead>
-      <tbody><tr><th scope="row">問い合わせ</th><td>20件</td><td>32件</td></tr><tr><th scope="row">商談</th><td>5件</td><td>5件</td></tr></tbody>
-    </table>
-    <p>問い合わせは増えたのに商談は月5件のままです。広告費を増やす前に、まず商談に進まなかった理由を調べます。</p>
-    <p>例えば営業の方に伺って、商談に進まなかった問い合わせの多くが対応地域外からだったと分かったとします。この場合は代表が貴社のWeb担当者として広告代理店との打ち合わせに同席し、配信地域を一緒に見直します。サイトにも対応地域を明記し、商談が月10件に近づいたかを確かめます。</p>
+    <p>代表がアクセス解析と営業の記録を照らし合わせ、改善の優先順位を決めます。</p>
+    <figure class="deal-chart"><figcaption>広告から月10件の商談を目指す例</figcaption>
+     <table><thead><tr><td></td><th scope="col">前月</th><th scope="col">今月</th></tr></thead><tbody>
+      <tr><th scope="row">問い合わせ</th><td>20件<i style="--length:62.5%"></i></td><td>32件<i style="--length:100%"></i></td></tr>
+      <tr><th scope="row">商談</th><td>5件<i style="--length:15.625%"></i></td><td>5件<i style="--length:15.625%"></i></td></tr>
+     </tbody></table></figure>
+    <p>商談は5件のまま。営業の方に理由を聞き、対応地域外からの相談が多ければ、代表も広告代理店との打ち合わせに同席します。配信地域を見直し、翌月の商談数で効果を確かめます。</p>
     <div class="work-links">
       <a class="work-pricing" href="#pricing" data-go="3">料金と支援例を見る<span aria-hidden="true">↓</span></a>
     </div>
@@ -2562,11 +2572,11 @@ a:hover{color:inherit}
         <p class="role">代表（筆名）</p>
         <p class="nm">芽芽斗 守<span>めめと・まもる</span></p>
       </div>
-      <p class="intro">大手IT企業に約16年勤務。デザイナーとして入社し、その後はプロジェクトマネージャーとしてサービスづくりを統括しました。</p>
+      <p class="intro">大手IT企業で約16年。デザイナーを経て、プロジェクトマネージャーとしてWebサービスの企画・制作を統括。</p>
       <ul class="hl">
         <li>オンラインストアの立ち上げ</li>
         <li>会員サービスの新規入会促進と継続率の改善</li>
-        <li>働きながらMBAを取得</li>
+        <li>MBA（経営管理修士）取得</li>
       </ul>
       <div class="prof-act">
         <button class="btn btn-white" type="button" data-career="toggle" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog"><span class="tg-o">詳しい経歴を見る</span><span class="tg-x">経歴を閉じる</span></button>
@@ -2599,10 +2609,8 @@ a:hover{color:inherit}
   </div>
   <div class="panel"><div class="txt">
     <h2 id="t4" class="h-sec" tabindex="-1">考える人が<br>そのままつくる。</h2>
-    <p class="lead">私はデザイナーとしてキャリアをスタートしました。働きながら大学院で経営を学び、その後はWebサービスの企画や新規事業の立ち上げにも携わってきました。</p>
-    <p class="lead">貴社の事業についてお話を伺うのも、サイトを企画してつくるのも私です。公開後も一緒に成果を確かめながら改善を続けます。</p>
+    <p class="lead">事業のお話を伺うのも、画面を設計するのも私です。公開後も一緒に成果を確かめます。</p>
     <div class="founding-entry">
-      <p>生まれ育った神戸で妻と小さな会社を始めます。社名のYNOTは「Why not?」に由来します。</p>
       <button class="btn btn-blue" type="button" data-story="founding" aria-haspopup="dialog" aria-expanded="false" aria-controls="detail-dialog">創業の想いと社名の由来<span aria-hidden="true">→</span></button>
       <svg class="kobe-horizon" viewBox="0 0 360 86" fill="none" aria-hidden="true" focusable="false"><use href="#kobe-waterfront"/> </svg>
     </div>
@@ -2649,20 +2657,18 @@ a:hover{color:inherit}
       <div class="mvv-mission">
         <p class="mvv-label"><span class="en" lang="en">MISSION</span><span>私たちの使命</span></p>
         <h2 id="t6" tabindex="-1"><span>伝わりにくいものを</span><span>伝わるかたちにする。</span></h2>
-        <p class="mvv-description">社内では当たり前になっている工夫が、お客さまにとってはその会社を選ぶ理由になることがあります。そうしたお話を伺い、初めての方にも分かる言葉やデザインで紹介します。</p>
       </div>
       <div class="mvv-vision">
         <p class="mvv-label"><span class="en" lang="en">VISION</span><span>目指す未来</span></p>
         <h3><span>企業の技術や経験が</span><span>Webを通じて</span><span>新しい仕事に</span><span>結びつく社会へ。</span></h3>
-        <p class="mvv-description">長年の取引先にはよく知られている技術も、ほかの業界の方にはなじみがないかもしれません。どんな場面で役に立つのかを具体的に紹介し、その技術を必要とする方が貴社に相談できるようにします。</p>
       </div>
     </div>
     <div class="mvv-values">
       <p class="mvv-label"><span class="en" lang="en">VALUES</span><span>大切にする行動</span></p>
       <ol>
-        <li><span class="mvv-number en" aria-hidden="true">01</span><h3>まず、事業を知る。</h3><p>どんなお客さまがいて、何を期待して貴社に仕事を依頼するのか。普段どのような工夫をされているのか。Webで何をするかを考える前に、貴社の事業を理解することから始めます。</p></li>
-        <li><span class="mvv-number en" aria-hidden="true">02</span><h3>同じ目標を持つ。</h3><p>私たちも貴社の事業を支える一員です。Web担当者として目標を共有し、どうすれば達成できるかを一緒に考えます。ご要望とは別の方法がよいと考えたときは、理由を添えて率直にご提案します。</p></li>
-        <li><span class="mvv-number en" aria-hidden="true">03</span><h3>つくらない提案もする。</h3><p>リニューアルのご相談でも、今のサイトを活かせるならその方法をご提案します。その分の時間や予算をどこに使うとよいかも一緒に考えます。</p></li>
+        <li><h3>まず、事業を知る。</h3><p>お客さまが貴社を選ぶ理由を伺います。</p></li>
+        <li><h3>同じ目標を持つ。</h3><p>貴社の一員として考え、よりよい方法があれば率直にお伝えします。</p></li>
+        <li><h3>つくらない提案もする。</h3><p>今のサイトを活かせるなら、その方法をご提案します。</p></li>
       </ol>
     </div>
   </div></div></div>
