@@ -1525,10 +1525,28 @@ a:hover{color:inherit}
  html:has(.site.js:not(.mode-paged)){scroll-snap-type:y proximity}
  .site.js:not(.mode-paged) .scene{scroll-snap-align:start;scroll-snap-stop:always}
 }
- .contact-invite{width:100%;display:grid;justify-items:start;gap:14px}
- .contact-invite p{font-size:14px;line-height:1.75}
- @media(min-width:900px){.site .scene.s5>.side{justify-content:center}}
- @media(max-width:899px){.contact-invite .btn{width:100%;min-height:52px}}
+ .contact-invite{display:grid;justify-items:start;gap:12px;margin-top:12px}
+ .contact-invite p,.contact-company .cr{font-size:13px;line-height:1.7}
+ .contact-company{width:100%;max-width:660px}
+ .contact-company h3{font-size:clamp(23px,2vw,32px);line-height:1.45;margin-bottom:24px;color:var(--bl)}
+ .contact-company .co{max-width:none;border-top:1px solid var(--bl)}
+ .contact-company .co>div{padding-block:16px;grid-template-columns:6em 1fr}
+ .contact-company .cr{margin-top:24px;color:#586057}
+ @media(min-width:900px){
+  .site .scene.s5 .txt,.site .scene.s5>.side{justify-content:flex-start;padding-block:clamp(100px,24vh,250px) 40px}
+  .site .scene.s5 .txt .lead{max-width:30em}
+  .site .s5 .contact-invite .btn{background:white;color:var(--bl)}
+ }
+ @media(max-width:899px){
+  .site .scene.s5{padding-top:0}
+  .site .scene.s5 .panel{display:block;order:0;background:var(--bl);color:white;clip-path:none}
+  .site .scene.s5 .panel .txt{display:flex;height:auto;gap:18px;padding:var(--section-space) var(--mobile-gutter)}
+  .site .s5 #t5,.site .s5 .lead{padding:0;margin:0;color:white}
+  .site .s5 .contact-invite{width:100%;margin-top:6px}
+  .site .s5 .contact-invite .btn{width:100%;min-height:52px;background:white;color:var(--bl)}
+  .site:not(.mode-paged) .scene.s5:not(.s0):not(.s6):not(.s7)>.side{order:1;padding-block:36px var(--section-space);margin:0}
+  .contact-company h3{margin-bottom:20px}
+ }
 </style>
 <script type="application/ld+json">
 {
@@ -2688,16 +2706,16 @@ a:hover{color:inherit}
 </section>
 
 <section class="scene s5" id="contact" data-name="お問い合わせ・会社概要" aria-labelledby="t5">
-  <div class="side">
+  <div class="panel"><div class="txt">
+    <h2 id="t5" class="h-sec" tabindex="-1">お問い合わせ</h2>
+    <p class="lead">今お困りのことやこれからやってみたいことをお聞かせください。ご予算が決まっていない段階でもご相談いただけます。</p>
     <div class="contact-invite">
       <a class="btn btn-blue" href="https://docs.google.com/forms/d/e/1FAIpQLSfydMc0Tq2JBdXHc_dDASVfqUgLstg2t5ojQ6c7nKNZBH0WqQ/viewform">相談フォームを開く <span aria-hidden="true">↗</span></a>
       <p>Googleフォームが開きます。ログインは不要です。</p>
     </div>
-  </div>
-  <div class="panel"><div class="txt">
-    <h2 id="t5" class="h-sec" tabindex="-1">お問い合わせ</h2>
-    <p class="lead">今お困りのことやこれからやってみたいことをお聞かせください。ご予算が決まっていない段階でもご相談いただけます。</p>
-    <div class="foot company-block"><h3 class="company-brand">YNOT ! KOBE</h3><p class="company-meaning">あなたの課題に私たちの考える力を。<span class="origin">神戸から。</span></p>
+  </div></div>
+  <div class="side"><div class="contact-company">
+    <h3>会社概要</h3>
     <dl class="co">
       <div><dt>会社名</dt><dd>YNOT KOBE合同会社</dd></div>
       <div><dt>拠点</dt><dd>兵庫県神戸市</dd></div>
@@ -2705,7 +2723,6 @@ a:hover{color:inherit}
       <div><dt>設立予定日</dt><dd>2027年1月4日</dd></div>
     </dl>
     <p class="cr"><span class="en">© YNOT ! KOBE</span></p>
-  </div>
   </div></div>
 </section>
 
