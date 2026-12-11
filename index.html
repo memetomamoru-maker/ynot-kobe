@@ -1651,6 +1651,14 @@ a:hover{color:inherit}
  .deal-results tbody td{font-size:19px}.deal-results tbody th{font-size:16px;font-weight:500}
  .deal-results tbody tr:last-child{background:#edf4e7;color:#1d406c}.deal-results tbody tr:last-child>*{font-weight:700}
  .deal-followup h4{font-size:clamp(18px,1.55vw,25px);line-height:1.5}.site #strengths .deal-followup p{margin:8px 0 0;font-size:16px;line-height:1.8}
+@media(max-width:640px){
+ .site .scene:is(.s4,.s6,.s7,.s5){--section-space:24px}
+ .site .scene.s6 .txt.mvv-board{padding-block:16px 24px}
+ .site .scene.s7 .txt.faq-board{padding-block:28px 20px}
+ .site .scene.s5 .panel .txt{padding-block:28px}
+ .site:not(.mode-paged) .scene.s5:not(.s0):not(.s6):not(.s7)>.side{padding-top:24px}
+ .site .faq-list .faq-item summary,.site .faq-list .faq-item[open] summary{padding-block:16px;min-height:48px}
+}
 </style>
 <script type="application/ld+json">
 {
