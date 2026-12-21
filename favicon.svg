@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><path fill="#1F4788" d="M0 0H40V17H18V63H62V39H80V80H0Z"/><path fill="#55A04A" d="M44 0H80V35H62V17H44Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="YNOT KOBE合同会社">
+<title>YNOT KOBE合同会社</title>
+<g id="latin" fill="#1F4788" fill-rule="evenodd">
+<path id="O" d="M0 100L100 100L100 21L79 21L79 0L0 0ZM79 81.5L21 81.5L21 18.5L79 18.5Z"/>
+</g>
+<g id="accent" fill="#55A04A" fill-rule="evenodd">
+<path id="O-accent" d="M100 0L100 21L79 21L79 0Z"/>
+</g>
+</svg>
