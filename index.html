@@ -1673,6 +1673,53 @@ header>a:has(.company-sign){text-decoration:none}
 @media(max-width:319px){.site .hd .logo .company-sign svg,header .company-sign svg{width:44vw}}
 
 .site .s0 .lead{text-wrap:pretty}
+/* Shared type scale and right column */
+.site{--display-size:clamp(21px,6.7vw,34px);--section-size:clamp(20px,5.85vw,30px);--growth:clamp(0px,calc((100vw - 1600px)/275),4px)}
+.site :is(#t0,#t1,#t4,#t6){font-size:var(--display-size);letter-spacing:.01em}
+.site .scene :is(#t2,#t3,#t-faq,#t5),.site #strengths .work-overview h3{font-size:var(--section-size)}
+.site .s0 .lead span{white-space:nowrap}
+@media(min-width:900px){
+ .site{--display-size:calc(clamp(26px,min(3.08vw,7.4vh),49.28px) + var(--growth) * 3);--section-size:calc(min(2.5vw,40px) + var(--growth) * 2.5)}
+ .site .scene:not(.s0)>.side>:is(.say,.prof,.pricing-examples,.contact-company){align-self:flex-start;margin-inline:0}
+ .site #strengths .work-overview{justify-self:start}
+}
+/* Principles */
+.site #principles,.site #principles>.panel{background:#1F4788;color:white;overflow:hidden}
+.site #principles .txt{position:relative;width:100%;justify-content:center;gap:clamp(42px,9vh,154px);padding-right:calc(var(--page-gutter) + 44px)}
+#principles .vision-mark{position:absolute;width:min(43vw,78vh);right:max(-4vw,-7vh);top:14%;pointer-events:none}
+#principles .vision-copy,#principles .values{position:relative;width:100%;flex:none}
+#principles .principle-label{font-size:calc(14px + var(--growth));font-weight:600;letter-spacing:.12em;line-height:1.6}
+#principles #t6{margin:1.5rem 0 0;line-height:1.44;color:white}
+#t6>span{display:block}
+#principles .values{border-top:1px solid rgb(255 255 255 / 45%);padding-top:clamp(20px,3.2vh,52px)}
+#principles ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin:clamp(20px,3vh,48px) 0 0;padding:0;list-style:none}
+#principles li h3{font-size:calc(clamp(19px,1.78vw,28px) + var(--growth) * 1.75);line-height:1.55;letter-spacing:0}
+#principles li p{font-size:calc(16px + var(--growth));line-height:1.85;margin-top:.65em;max-width:26em;text-wrap:balance}
+@media(max-width:899px){
+ .site #principles .txt{padding:52px max(var(--mobile-gutter),var(--sr)) 52px max(var(--mobile-gutter),var(--sl));gap:36px}
+ #principles .vision-mark{width:32vw;right:-2vw;top:36px}
+ #principles #t6{margin-top:18px;line-height:1.5}
+ #t6 .vision-end{display:block}
+ #principles .principle-label{font-size:13px}
+ #principles ol{grid-template-columns:1fr;gap:22px;margin-top:20px}
+ #principles li h3{font-size:21px}
+ #principles li p{font-size:15px;max-width:none;margin-top:4px}
+}
+@media(width > 1600px){
+ .site .scene :is(.say-b,.intro,.hl li,.work-overview p,.co dt,.co dd,.answer-lead),.site #contact .lead{font-size:calc(16px + var(--growth))}
+ .site .scene :is(.lead,.pricing-lead,.pricing-caption,.hero-tagline),.site .faq-item summary span:last-of-type{font-size:calc(17px + var(--growth))}
+ .site .scene :is(.btn,.path-open,.next-flow,.work-pricing,.prof-act .tl,.advisory-steps p,.deal-results caption),.site #strengths .flow-owner,.site .faq-answer p+p{font-size:calc(15px + var(--growth))}
+ .site .scene :is(.pricing-terms p,.pricing-caption span,.tier .tg,.faq-scroll-footer,.deal-results thead th,.who .role),.site .gnav a{font-size:calc(14px + var(--growth))}
+ .site #strengths .advisory-steps h3{font-size:calc(22px + var(--growth))}
+ .site .scene .tiers .tier h3{font-size:calc(21px + var(--growth))}
+ .site .scene .tier .amt .n{font-size:calc(56px + 3 * var(--growth))}
+ .site .scene .prof .nm{font-size:calc(28px + 2 * var(--growth))}
+ .site .scene .contact-company h3{font-size:calc(32px + 2 * var(--growth))}
+ .site .faq-topics button{font-size:calc(17px + var(--growth))}
+ .site .scene .deal-results td{font-size:calc(19px + var(--growth))}
+ .site .scene :is(.say,.prof,.contact-company,.work-overview){max-width:calc(var(--base-width) + 50 * var(--growth))}
+ .say{--base-width:580px}.prof{--base-width:640px}.contact-company{--base-width:660px}.work-overview{--base-width:510px}
+}
 .detail-dialog .letter-mark .company-sign svg{width:min(62%,148px);height:auto;margin:0 auto 20px}
 </style>
 </head>
@@ -2479,7 +2526,7 @@ header>a:has(.company-sign){text-decoration:none}
   </div>
   <div class="panel" id="hero-details"><div class="txt">
     <h1 id="t0" class="h-top" tabindex="-1"><span class="ln">伝わりにくいものを</span><br><span class="ln">伝わるかたちにする。</span></h1>
-    <p class="lead">神戸を拠点に企業のWeb顧問を務めます。<br class="wide-break">サイトの企画や制作から公開後の改善まで代表が直接担当します。</p>
+    <p class="lead">神戸を拠点に企業のWeb顧問を務めます。<br class="wide-break">サイトの企画や制作から公開後の改善まで<span>代表が直接担当します。</span></p>
     <div class="btns">
       <a class="btn btn-solid" href="#contact" data-go="7">相談する</a>
       <a class="btn btn-line" href="#advisor" data-go="1">Web顧問について</a>
@@ -2731,26 +2778,24 @@ header>a:has(.company-sign){text-decoration:none}
 <!-- 6 私たちの考え方 -->
 <section class="scene s6" id="principles" data-name="私たちの考え方" aria-labelledby="t6">
   <div class="side mvv-backdrop" aria-hidden="true"></div>
-  <div class="panel"><div class="txt mvv-board"><div class="mvv-sheet">
-    <div class="mvv-top">
-      <div class="mvv-mission">
-        <p class="mvv-label"><span class="en" lang="en">MISSION</span><span>私たちの使命</span></p>
-        <h2 id="t6" tabindex="-1"><span>伝わりにくいものを</span><span>伝わるかたちにする。</span></h2>
-      </div>
-      <div class="mvv-vision">
-        <p class="mvv-label"><span class="en" lang="en">VISION</span><span>目指す未来</span></p>
-        <h3><span>企業の技術や経験が</span><span>Webを通じて</span><span>新しい仕事に</span><span>結びつく社会へ。</span></h3>
-      </div>
+  <div class="panel"><div class="txt">
+    <svg class="vision-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <path fill="#305693" fill-rule="evenodd" d="M0 100H100V18.5H79V0H0ZM79 81.5H21V18.5H79Z"/>
+      <path fill="#55A04A" d="M79 0H100V18.5H79Z"/>
+    </svg>
+    <div class="vision-copy">
+      <p class="principle-label">目指す未来</p>
+      <h2 id="t6" tabindex="-1"><span>企業の技術や経験が</span><span>Webを通じて</span><span>新しい仕事に<span class="vision-end">結びつく社会へ。</span></span></h2>
     </div>
-    <div class="mvv-values">
-      <p class="mvv-label"><span class="en" lang="en">VALUES</span><span>大切にする行動</span></p>
+    <div class="values">
+      <p class="principle-label">大切にする行動</p>
       <ol>
         <li><h3>まず、事業を知る。</h3><p>お客さまが貴社を選ぶ理由を伺います。</p></li>
         <li><h3>同じ目標を持つ。</h3><p>貴社の一員として考え、よりよい方法があれば率直にお伝えします。</p></li>
         <li><h3>つくらない提案もする。</h3><p>今のサイトを活かせるなら、その方法をご提案します。</p></li>
       </ol>
     </div>
-  </div></div></div>
+  </div></div>
 </section>
 
 <!-- FAQ -->
