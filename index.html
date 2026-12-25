@@ -1684,27 +1684,74 @@ header>a:has(.company-sign){text-decoration:none}
  .site #strengths .work-overview{justify-self:start}
 }
 /* Principles */
-.site #principles,.site #principles>.panel{background:#1F4788;color:white;overflow:hidden}
-.site #principles .txt{position:relative;width:100%;justify-content:center;gap:clamp(42px,9vh,154px);padding-right:calc(var(--page-gutter) + 44px)}
-#principles .vision-mark{position:absolute;width:min(43vw,78vh);right:max(-4vw,-7vh);top:14%;pointer-events:none}
-#principles .vision-copy,#principles .values{position:relative;width:100%;flex:none}
-#principles .principle-label{font-size:calc(14px + var(--growth));font-weight:600;letter-spacing:.12em;line-height:1.6}
-#principles #t6{margin:1.5rem 0 0;line-height:1.44;color:white}
-#t6>span{display:block}
-#principles .values{border-top:1px solid rgb(255 255 255 / 45%);padding-top:clamp(20px,3.2vh,52px)}
-#principles ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin:clamp(20px,3vh,48px) 0 0;padding:0;list-style:none}
-#principles li h3{font-size:calc(clamp(19px,1.78vw,28px) + var(--growth) * 1.75);line-height:1.55;letter-spacing:0}
-#principles li p{font-size:calc(16px + var(--growth));line-height:1.85;margin-top:.65em;max-width:26em;text-wrap:balance}
+.site #principles,.site #principles>.panel{background:#1F4788;color:#242923;overflow:hidden}
+/* 枠の右上の緑。「相談する」のボタンを囲む正方形 */
+.site #principles>.panel::before{content:"";position:absolute;top:0;right:0;width:var(--pr-corner);aspect-ratio:1;background:#38803F}
+.site #principles .txt{position:relative;display:block;width:100%;height:100%;gap:0;
+  /* 内側の用紙の四辺：ヘッダーの下端 / 本文の右端 / 左と同じ / ロゴの左端 */
+  padding:84px calc(var(--page-gutter) + 44px) var(--page-gutter) var(--page-gutter)}
+#principles .pr-sheet{display:flex;flex-direction:column;width:100%;height:100%;background:#FCFDF8}
+#principles .pr-row{flex:1 1 0;display:grid;grid-template-columns:var(--pr-label) minmax(0,1fr);align-items:baseline;align-content:center;padding:0 var(--pr-pad)}
+#principles .pr-row+.pr-row{border-top:var(--pr-rule) solid #1F4788}
+#principles .pr-label{margin:0;font-size:max(13px,calc(var(--pr-unit) * 14));font-weight:600;letter-spacing:.12em;line-height:1.6;color:#38803F;white-space:nowrap}
+.site #principles .pr-statement{margin:0;font-size:calc(var(--pr-unit) * 60);font-weight:700;line-height:1.4;letter-spacing:.01em;color:#1F4788}
+#principles .pr-statement>span{display:block}
+#principles .pr-statement>span>span,#principles .pr-values li p span{display:inline-block}
+#principles .pr-values{flex:none;padding-block:calc(var(--pr-unit) * 54);background:#F3F9EA}
+#principles .pr-values ol{display:grid;grid-template-columns:372fr 372fr 281fr;margin:0;padding:0;list-style:none}
+#principles .pr-values li{position:relative;min-width:0;padding-right:calc(var(--pr-gap) + 4px)}
+#principles .pr-values li:last-child{padding-right:0}
+#principles .pr-values h3{margin:0;font-size:calc(var(--pr-unit) * 24);font-weight:700;line-height:1.5;letter-spacing:.01em;color:#1F4788;white-space:nowrap}
+#principles .pr-comma{letter-spacing:-.28em}
+#principles .pr-values li p{margin:calc(var(--pr-unit) * 4) 0 0;font-size:max(14px,calc(var(--pr-unit) * 16));line-height:1.75;color:#242923}
+#principles .pr-values li p .pr-line{display:block}
+/* 行動の区切り線。上18.5%が緑（ロゴの「O」の右辺と同じ比率） */
+#principles .pr-values li+li::before{content:"";position:absolute;left:calc(var(--pr-gap) * -1);top:calc(var(--pr-unit) * 5);bottom:calc(var(--pr-unit) * 5);width:calc(var(--pr-unit) * 5);background:linear-gradient(#55A04A 18.5%,#1F4788 0)}
+
+@media(min-width:900px){
+ .site #principles{
+  --pr-unit:min(.0695vw,.124vh);      /* 1440×900で約1px、2700×1520で約1.88px */
+  --pr-pad:calc(var(--pr-unit) * 48);
+  --pr-label:calc(var(--pr-unit) * 160);
+  --pr-gap:calc(var(--pr-unit) * 28);
+  --pr-rule:max(1px,calc(var(--pr-unit) * 1));
+  --pr-corner:calc(var(--page-gutter) + 60px + (14px + var(--growth)) * 4.07)}
+}
+/* この幅ではヘッダーがオフホワイトの帯になるので、枠の上辺をその下に出す */
+@media(min-width:900px) and (max-width:1199px){
+ .site #principles .txt{padding-top:calc(84px + var(--page-gutter))}
+ .site #principles>.panel::before{top:84px;width:calc(var(--page-gutter) * 2 + 44px)}
+ .site #principles{--pr-label:max(116px,calc(var(--pr-unit) * 172))}
+ #principles .pr-values ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* 高さが足りず通常スクロールになる場合も、ヘッダーは帯になる */
+@media(min-width:1200px){
+ .site:not(.mode-paged) #principles .txt{height:auto;padding-top:calc(84px + var(--page-gutter))}
+ .site:not(.mode-paged) #principles>.panel::before{top:84px}
+ .site:not(.mode-paged) #principles .pr-row{padding-block:calc(var(--pr-unit) * 48)}
+}
 @media(max-width:899px){
- .site #principles .txt{min-height:calc(100svh - 64px);padding:52px max(var(--mobile-gutter),var(--sr)) 52px max(var(--mobile-gutter),var(--sl));gap:36px}
- .site #top .wide-break{display:block}
- #principles .vision-mark{width:32vw;right:-2vw;top:36px}
- #principles #t6{margin-top:18px;line-height:1.5}
- #t6 .vision-end{display:block}
- #principles .principle-label{font-size:13px}
- #principles ol{grid-template-columns:1fr;gap:22px;margin-top:20px}
- #principles li h3{font-size:21px}
- #principles li p{font-size:15px;max-width:none;margin-top:4px}
+ .site #top .wide-break{display:block} /* トップの改行。既存の指定なので消さない */
+ .site #principles{--pr-unit:1px;--pr-pad:calc(var(--mobile-gutter) - 8px);--pr-rule:1px;--pr-corner:120px}
+ .site #principles>.panel{position:relative}
+ .site #principles>.panel::before{background:#55A04A}
+ .site #principles .txt{height:auto;min-height:0;padding:8px}
+ #principles .pr-sheet{height:auto}
+ #principles .pr-row{display:block;flex:none;padding:48px max(var(--pr-pad),calc(var(--sr) - 8px)) 48px max(var(--pr-pad),calc(var(--sl) - 8px))}
+ #principles .pr-label{font-size:13px}
+ .site #principles .pr-statement{margin-top:16px;font-size:clamp(26px,8.46vw,52px);line-height:1.45}
+ #principles .pr-values{padding-block:40px}
+ #principles .pr-values ol{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:24px}
+ #principles .pr-values li{padding-right:0}
+ #principles .pr-values li+li{padding-top:28px}
+ #principles .pr-values h3{font-size:22px}
+ #principles .pr-values li p{font-size:16px}
+ /* 縦に積むので、区切りは「O」の上辺と同じ配色の横線 */
+ #principles .pr-values li+li::before{left:0;right:0;top:0;bottom:auto;width:auto;height:4px;background:linear-gradient(90deg,#1F4788 79%,#55A04A 0)}
+}
+@media(min-width:900px) and (prefers-reduced-motion:no-preference){
+ .mode-paged .is-cur#principles>.panel::before{animation:pr-corner-in .6s cubic-bezier(.7,0,.2,1) .35s both}
+ @keyframes pr-corner-in{from{opacity:0;transform:translate(28px,-28px)}to{opacity:1;transform:none}}
 }
 @media(width > 1600px){
  .site .scene :is(.say-b,.intro,.hl li,.work-overview p,.co dt,.co dd,.answer-lead),.site #contact .lead{font-size:calc(16px + var(--growth))}
@@ -2784,21 +2831,23 @@ header>a:has(.company-sign){text-decoration:none}
 <section class="scene s6" id="principles" data-name="私たちの考え方" aria-labelledby="t6">
   <div class="side mvv-backdrop" aria-hidden="true"></div>
   <div class="panel"><div class="txt">
-    <svg class="vision-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-      <path fill="#305693" fill-rule="evenodd" d="M0 100H100V18.5H79V0H0ZM79 81.5H21V18.5H79Z"/>
-      <path fill="#55A04A" d="M79 0H100V18.5H79Z"/>
-    </svg>
-    <div class="vision-copy">
-      <p class="principle-label">目指す未来</p>
-      <h2 id="t6" tabindex="-1"><span>企業の技術や経験が</span><span>Webを通じて</span><span>新しい仕事に<span class="vision-end">結びつく社会へ。</span></span></h2>
-    </div>
-    <div class="values">
-      <p class="principle-label">大切にする行動</p>
-      <ol>
-        <li><h3>まず、事業を知る。</h3><p>お客さまが貴社を選ぶ理由を伺います。</p></li>
-        <li><h3>同じ目標を持つ。</h3><p>貴社の一員として考え、よりよい方法があれば率直にお伝えします。</p></li>
-        <li><h3>つくらない提案もする。</h3><p>今のサイトを活かせるなら、その方法をご提案します。</p></li>
-      </ol>
+    <div class="pr-sheet">
+      <div class="pr-row">
+        <p class="pr-label">私たちの使命</p>
+        <h2 id="t6" class="pr-statement" tabindex="-1"><span>伝わりにくいものを</span><span>伝わるかたちにする。</span></h2>
+      </div>
+      <div class="pr-row">
+        <p class="pr-label">目指す未来</p>
+        <h2 class="pr-statement"><span><span>企業の技術や経験が</span><span>Webを通じて</span></span><span><span>新しい仕事に</span><span>結びつく社会へ。</span></span></h2>
+      </div>
+      <div class="pr-row pr-values">
+        <p class="pr-label">大切にする行動</p>
+        <ol>
+          <li><h3>まず<span class="pr-comma">、</span>事業を知る。</h3><p><span>お客さまが</span><span>貴社を選ぶ理由を</span><span>伺います。</span></p></li>
+          <li><h3>同じ目標を持つ。</h3><p><span class="pr-line">貴社の一員として考え、</span><span>よりよい方法があれば</span><span>率直にお伝えします。</span></p></li>
+          <li><h3>つくらない提案もする。</h3><p><span class="pr-line">今のサイトを活かせるなら、</span><span>その方法をご提案します。</span></p></li>
+        </ol>
+      </div>
     </div>
   </div></div>
 </section>
