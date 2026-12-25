@@ -1676,7 +1676,7 @@ header>a:has(.company-sign){text-decoration:none}
 /* Shared type scale and right column */
 .site{--display-size:clamp(21px,6.7vw,34px);--section-size:clamp(20px,5.85vw,30px);--growth:clamp(0px,calc((100vw - 1600px)/275),4px)}
 .site :is(#t0,#t1,#t4,#t6){font-size:var(--display-size);letter-spacing:.01em}
-.site .scene :is(#t2,#t3,#t-faq,#t5),.site #strengths .work-overview h3{font-size:var(--section-size)}
+.site .scene :is(#t2,#t3,#t-faq,#t5),.site #strengths :is(#t2,.work-overview h3){font-size:var(--section-size)}
 .site .s0 .lead span{white-space:nowrap}
 @media(min-width:900px){
  .site{--display-size:calc(clamp(26px,min(3.08vw,7.4vh),49.28px) + var(--growth) * 3);--section-size:calc(min(2.5vw,40px) + var(--growth) * 2.5)}
@@ -1696,7 +1696,8 @@ header>a:has(.company-sign){text-decoration:none}
 #principles li h3{font-size:calc(clamp(19px,1.78vw,28px) + var(--growth) * 1.75);line-height:1.55;letter-spacing:0}
 #principles li p{font-size:calc(16px + var(--growth));line-height:1.85;margin-top:.65em;max-width:26em;text-wrap:balance}
 @media(max-width:899px){
- .site #principles .txt{padding:52px max(var(--mobile-gutter),var(--sr)) 52px max(var(--mobile-gutter),var(--sl));gap:36px}
+ .site #principles .txt{min-height:calc(100svh - 64px);padding:52px max(var(--mobile-gutter),var(--sr)) 52px max(var(--mobile-gutter),var(--sl));gap:36px}
+ .site #top .wide-break{display:block}
  #principles .vision-mark{width:32vw;right:-2vw;top:36px}
  #principles #t6{margin-top:18px;line-height:1.5}
  #t6 .vision-end{display:block}
@@ -1716,7 +1717,11 @@ header>a:has(.company-sign){text-decoration:none}
  .site .scene .prof .nm{font-size:calc(28px + 2 * var(--growth))}
  .site .scene .contact-company h3{font-size:calc(32px + 2 * var(--growth))}
  .site .faq-topics button{font-size:calc(17px + var(--growth))}
+ .site #strengths .deal-followup p,.site #strengths .deal-results tbody th,.site .contact-company .co>div{font-size:calc(16px + var(--growth))}
+ .site #strengths .deal-followup h4{font-size:calc(24.8px + var(--growth))}
  .site .scene .deal-results td{font-size:calc(19px + var(--growth))}
+ .site .scene .contact-invite p,.site .scene .cr{font-size:calc(13px + var(--growth))}
+ .site .scene .tier .amt .u{font-size:calc(15px + var(--growth))}
  .site .scene :is(.say,.prof,.contact-company,.work-overview){max-width:calc(var(--base-width) + 50 * var(--growth))}
  .say{--base-width:580px}.prof{--base-width:640px}.contact-company{--base-width:660px}.work-overview{--base-width:510px}
 }
