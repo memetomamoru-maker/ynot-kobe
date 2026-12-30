@@ -2626,8 +2626,7 @@ header>a:has(.company-sign){text-decoration:none}
 <path fill="#398453" d="m272 196 54-18 2 3-54 18-8-1z"/>
 </svg>
       <p class="say-b advisor-summary">事業の目標を伺い、代表がWebサイトの企画から制作まで担当します。公開後も売上や問い合わせを見ながら改善を続けます。</p>
-      <div class="path-links"><button class="path-open" type="button" data-story="routes" aria-expanded="false" aria-controls="detail-dialog" aria-haspopup="dialog">導線設計の例<span aria-hidden="true">＋</span></button>
-      <a class="next-flow" href="#strengths" data-go="2">ご相談の流れ　↓</a></div>
+      <div class="path-links"><a class="path-open" href="#strengths" data-go="2">ご相談の流れ<span aria-hidden="true">↓</span></a></div>
     </div>
   </div>
   <div class="panel"><div class="txt">
@@ -2954,25 +2953,6 @@ header>a:has(.company-sign){text-decoration:none}
 
 
 
-<template id="routes-example">
-  <div class="journeys">
-    <p class="detail-lead">お客さまが来店・予約するまで</p>
-    <p>例えば花屋さんなら、今日お店に来てほしいのか、母の日の予約を増やしたいのかで案内先が変わります。</p>
-    <section><h3>近所の方に来店してほしい</h3>
-      <div class="journey"><span>お店のサイト</span><i aria-hidden="true">→</i><span>SNS</span><i aria-hidden="true">→</i><strong>来店</strong></div>
-      <p>その日に入荷した花をお店の方がSNSで紹介しているなら、サイトの営業時間や地図のそばに「今日の入荷を見る」というリンクを設けます。お店に出かける前にどんな花が並んでいるかを確認できます。</p>
-    </section>
-    <section><h3>母の日の花束の予約を増やしたい</h3>
-      <div class="journey"><span>SNS</span><i aria-hidden="true">→</i><span>予約ページ</span><i aria-hidden="true">→</i><strong>予約完了</strong></div>
-      <p>母の日の花束を紹介するSNSの投稿から、お店の予約ページに直接案内します。花束の写真や価格を見ながら受け取り日を選び、その場で予約できるようにします。</p>
-    </section>
-    <section><h3>商品を見た方に取扱店を案内したい</h3>
-      <div class="journey"><span>商品ページ</span><i aria-hidden="true">→</i><span>取扱店の地図</span><i aria-hidden="true">→</i><strong>来店</strong></div>
-      <p>「実物はどこで見られますか」という問い合わせが多ければ、商品ページから近くの取扱店を探せるようにします。公開後は店頭の方に、サイトを見て来店したお客さまがいたかを伺います。</p>
-    </section>
-    <p class="journey-end">店頭の案内やチラシも含めてお客さまとの接点を一つずつ書き出します。今ある予約の仕組みで足りるなら新しいサイトはつくりません。</p>
-  </div>
-</template>
 <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
  <div class="detail-head"><h2 id="detail-title">支援内容の例</h2><button type="button" class="detail-close">閉じる ×</button></div>
  <div class="detail-body"></div>
@@ -3411,8 +3391,6 @@ header>a:has(.company-sign){text-decoration:none}
         showDetail(t, doc.getElementById('tier-more-' + k), '月額' + labels[k] + 'の支援例', budgets[k]);
       } else if (t.getAttribute('data-career') === 'toggle') {
         showDetail(t, doc.getElementById('career'), '代表の経歴', null);
-      } else if (t.getAttribute('data-story') === 'routes') {
-        showDetail(t, doc.getElementById('routes-example'), '導線設計の例', null);
       } else if (t.getAttribute('data-story') === 'founding') {
         showDetail(t, doc.getElementById('founding-story'), '創業の想いと社名の由来', null);
       }
